@@ -8121,5 +8121,4 @@ PAGE_STRINGS["mallabia"].update({'<h3 class="route-card-name">Trabakua – Casca
 PAGE_STRINGS['gereaiturzuri'].update({
     '<span>Pista y sendero</span>': '<span>Pista eta bidezidorra</span>',
     '<span>Circuito</span>': '<span>Zirkuitua</span>',
-    'Senderismo de dificultad media, con una subida corta y empinada tras la cascada y un sendero estrecho en la bajada a Gerea.': 'Zailtasun ertaineko ibilbidea oinez, ur-jauziaren ondoren aldapa labur eta piko batekin eta Gerearako jaitsieran bidezidor estu batekin.',
 })
