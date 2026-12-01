@@ -3,15 +3,27 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://trabakutik.com/</loc>
-    <lastmod>2026-11-07</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://trabakutik.com/"/>
     <xhtml:link rel="alternate" hreflang="eu" href="https://trabakutik.com/index.eu.html"/>
   </url>
   <url>
     <loc>https://trabakutik.com/index.eu.html</loc>
-    <lastmod>2026-11-07</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://trabakutik.com/"/>
     <xhtml:link rel="alternate" hreflang="eu" href="https://trabakutik.com/index.eu.html"/>
+  </url>
+  <url>
+    <loc>https://trabakutik.com/gereaiturzuri.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://trabakutik.com/gereaiturzuri.html"/>
+    <xhtml:link rel="alternate" hreflang="eu" href="https://trabakutik.com/gereaiturzuri.eu.html"/>
+  </url>
+  <url>
+    <loc>https://trabakutik.com/gereaiturzuri.eu.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://trabakutik.com/gereaiturzuri.html"/>
+    <xhtml:link rel="alternate" hreflang="eu" href="https://trabakutik.com/gereaiturzuri.eu.html"/>
   </url>
   <url>
     <loc>https://trabakutik.com/elgetabira.html</loc>
