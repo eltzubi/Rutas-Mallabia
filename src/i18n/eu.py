@@ -7528,10 +7528,7 @@ PAGE_STRINGS['gereaiturzuri'] = {'<title>Cascada de Gerea · 2,46 km · 689 m</t
                                                                                                                                                                                                                                     '<span '
                                                                                                                                                                                                                                     'class="elev-legend-item"><span '
                                                                                                                                                                                                                                     'class="num">3</span>Gerea</span>',
- 'Trabakua – Cascadas de Gerea<br><em>Hayedo de Iturzuri – Bajada nueva a Gerea</em>': 'Trabakua – Gereako '
-                                                                                       'ur-jauziak<br><em>Iturzuriko '
-                                                                                       'pagadia – Gerearako jaitsiera '
-                                                                                       'berria</em>',
+ 'Trabakua, cascadas de Gerea<br><em>hayedo de Iturzuri y bajada nueva a Gerea</em>': 'Trabakua, Gereako ur-jauziak<br><em>Iturzuriko pagadia eta Gerearako jaitsiera berria</em>',
  'Ruta circular a pie desde Trabakua por las cascadas de Gerea y el hayedo de Iturzuri, con una variante en la bajada a Gerea.': 'Oinezko '
                                                                                                                                  'ibilbide '
                                                                                                                                  'zirkularra '
@@ -7545,19 +7542,11 @@ PAGE_STRINGS['gereaiturzuri'] = {'<title>Cascada de Gerea · 2,46 km · 689 m</t
                                                                                                                                  'jaitsieran '
                                                                                                                                  'aldaera '
                                                                                                                                  'batekin.',
- 'Foto ampliada del recorrido de Trabakua – Cascadas de Gerea – Hayedo de Iturzuri – Bajada nueva a Gerea': 'Ibilbideko '
+ 'Foto ampliada del recorrido de Trabakua, cascadas de Gerea, hayedo de Iturzuri y bajada nueva a Gerea': 'Ibilbideko '
                                                                                                             'argazkia '
                                                                                                             'handituta',
- 'download="Trabakua – Cascadas de Gerea – Hayedo de Iturzuri – Bajada nueva a Gerea.gpx"': 'download="Trabakua – '
-                                                                                            'Gereako ur-jauziak – '
-                                                                                            'Iturzuriko pagadia – '
-                                                                                            'Gerearako jaitsiera '
-                                                                                            'berria.gpx"',
- 'download="Trabakua – Cascadas de Gerea – Hayedo de Iturzuri – Bajada nueva a Gerea.kml"': 'download="Trabakua – '
-                                                                                            'Gereako ur-jauziak – '
-                                                                                            'Iturzuriko pagadia – '
-                                                                                            'Gerearako jaitsiera '
-                                                                                            'berria.kml"',
+ 'download="Trabakua, cascadas de Gerea, hayedo de Iturzuri y bajada nueva a Gerea.gpx"': 'download="Trabakua, Gereako ur-jauziak, Iturzuriko pagadia eta Gerearako jaitsiera berria.gpx"',
+ 'download="Trabakua, cascadas de Gerea, hayedo de Iturzuri y bajada nueva a Gerea.kml"': 'download="Trabakua, Gereako ur-jauziak, Iturzuriko pagadia eta Gerearako jaitsiera berria.kml"',
  '<span>Cascadas de Gerea e Iturzuri</span>': '<span>Gereako ur-jauziak eta Iturzuri</span>',
  '&mdash; <b>Distancia</b>, calculada a partir del track GPX real. <b>Desnivel</b>, +516 m seg&uacute;n Garmin, publicado en Wikiloc. El GPX puede dar una cifra algo distinta seg&uacute;n el suavizado de cada aplicaci&oacute;n.': '&mdash; '
                                                                                                                                                                                                                                       '<b>Distantzia</b> '
@@ -7992,20 +7981,9 @@ PAGE_STRINGS['gereaiturzuri'] = {'<title>Cascada de Gerea · 2,46 km · 689 m</t
                                                                                                                                                                                                                                    'puntura '
                                                                                                                                                                                                                                    'itzuli '
                                                                                                                                                                                                                                    'aurretik.</p>'}
-TITLES['gereaiturzuri'] = 'Trabakua – Gereako ur-jauziak – Iturzuriko pagadia – Gerearako jaitsiera berria · Oinezko ibilbidea — Herriko ibilbideak'
+TITLES['gereaiturzuri'] = 'Trabakua, Gereako ur-jauziak, Iturzuriko pagadia eta Gerearako jaitsiera berria · Oinezko ibilbidea — Herriko ibilbideak'
 DESCRIPTIONS['gereaiturzuri'] = 'Oinezko ibilbide zirkularra Trabakuatik, Gereako ur-jauzietatik eta Iturzuriko pagaditik, Gerearako jaitsieran aldaera batekin.'
-PAGE_STRINGS["mallabia"].update({'<h3 class="route-card-name">Trabakua – Cascadas de Gerea – Hayedo de Iturzuri – Bajada nueva a Gerea</h3>': '<h3 '
-                                                                                                              'class="route-card-name">Trabakua '
-                                                                                                              '– '
-                                                                                                              'Gereako '
-                                                                                                              'ur-jauziak '
-                                                                                                              '– '
-                                                                                                              'Iturzuriko '
-                                                                                                              'pagadia '
-                                                                                                              '– '
-                                                                                                              'Gerearako '
-                                                                                                              'jaitsiera '
-                                                                                                              'berria</h3>',
+PAGE_STRINGS["mallabia"].update({'<h3 class="route-card-name">Trabakua, cascadas de Gerea, hayedo de Iturzuri y bajada nueva a Gerea</h3>': '<h3 class="route-card-name">Trabakua, Gereako ur-jauziak, Iturzuriko pagadia eta Gerearako jaitsiera berria</h3>',
  '<p class="route-card-desc">Ruta circular a pie desde Trabakua por las cascadas de Gerea y el hayedo de Iturzuri, con una variante en la bajada a Gerea.</p>': '<p '
                                                                                                                                                                 'class="route-card-desc">Oinezko '
                                                                                                                                                                 'ibilbide '
