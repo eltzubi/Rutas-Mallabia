@@ -7606,8 +7606,7 @@ PAGE_STRINGS['gereaiturzuri'] = {'<title>Cascada de Gerea · 2,46 km · 689 m</t
  'alt="Sendero junto a la alambrada, con el valle abierto al fondo"': 'alt="Alanbradaren ondoko bidezidorra, harana '
                                                                       'atzean"',
  'alt="Bajada por la ladera hacia el valle"': 'alt="Jaitsiera mendi-hegaletik haranerantz"',
- 'alt="Paso del arroyo entre rocas, junto al sendero"': 'alt="Erreka igarotzeko tokia, harkaitzen artean, '
-                                                        'bidezidorraren ondoan"',
+ 'alt="Arroyo entre rocas y helechos, junto al sendero"': 'alt="Erreka harkaitzen eta iratzeen artean, bidezidorraren ondoan"',
  'alt="Salida del sendero a la pista de abajo"': 'alt="Bidezidorra beheko pistara irteten den tokia"',
  'alt="Vista de la ladera boscosa al otro lado del valle"': 'alt="Haranaren beste aldeko mendi-hegal basotsua"',
  'alt="Carretera de regreso con la ladera de Oiz al fondo"': 'alt="Itzulerako errepidea, Oizko mendi-hegala atzean"',
