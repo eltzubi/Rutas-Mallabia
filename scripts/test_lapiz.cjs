@@ -21,6 +21,26 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const root = path.resolve(__dirname, '..');
+
+// El empaquetado de Playwright ha cambiado de carpeta mas de una vez en este
+// contenedor ("chrome-linux" -> "chrome-linux64", y el numero de version
+// cambia con cada actualizacion), asi que una ruta fija se queda obsoleta.
+// Mismo arreglo que .claude/skills/run-rutas-mallabia/driver.py.
+function rutaChromium() {
+  if (process.env.CHROMIUM_PATH) return process.env.CHROMIUM_PATH;
+  const base = '/opt/pw-browsers';
+  if (!fs.existsSync(base)) return undefined;
+  const candidatos = [];
+  for (const carpeta of fs.readdirSync(base)) {
+    if (!carpeta.startsWith('chromium')) continue;
+    for (const sub of ['chrome-linux64', 'chrome-linux']) {
+      const p = path.join(base, carpeta, sub, 'chrome');
+      if (fs.existsSync(p)) candidatos.push(p);
+    }
+  }
+  candidatos.sort().reverse(); // la version mas reciente primero
+  return candidatos[0];
+}
 const tipos = { '.html': 'text/html', '.js': 'text/javascript',
   '.json': 'application/json', '.css': 'text/css', '.woff2': 'font/woff2',
   '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png',
@@ -46,7 +66,7 @@ const SOBRE_RUTA = [[43.18117, -2.53896], [43.17174, -2.52374]];
     await new Promise(r => server.listen(0, r));
     const base = 'http://127.0.0.1:' + server.address().port + '/';
     browser = await chromium.launch({
-      executablePath: process.env.CHROMIUM_PATH || '/opt/pw-browsers/chromium-1194/chrome-linux/chrome',
+      executablePath: rutaChromium(),
       args: ['--no-sandbox'] });
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
     // Ni teselas ni tiempo: esto mide el lapiz, no la red del que lo prueba.

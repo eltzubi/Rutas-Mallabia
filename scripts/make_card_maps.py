@@ -119,7 +119,12 @@ mapa.on('load', () => {
 
 
 def navegador():
-    for pat in ("/opt/pw-browsers/chromium-*/chrome-linux/chrome",
+    # El empaquetado de Playwright ha cambiado de carpeta mas de una vez en
+    # este contenedor ("chrome-linux" -> "chrome-linux64"), asi que se buscan
+    # las dos, mismo arreglo que en driver.py y test_lapiz.cjs.
+    for pat in ("/opt/pw-browsers/chromium-*/chrome-linux64/chrome",
+                "/opt/pw-browsers/chromium-*/chrome-linux/chrome",
+                "/opt/pw-browsers/chromium_headless_shell-*/chrome-linux64/headless_shell",
                 "/opt/pw-browsers/chromium_headless_shell-*/chrome-linux/headless_shell"):
         hit = sorted(glob.glob(pat))
         if hit:
