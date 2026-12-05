@@ -3,15 +3,27 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://trabakutik.com/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://trabakutik.com/"/>
     <xhtml:link rel="alternate" hreflang="eu" href="https://trabakutik.com/index.eu.html"/>
   </url>
   <url>
     <loc>https://trabakutik.com/index.eu.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://trabakutik.com/"/>
     <xhtml:link rel="alternate" hreflang="eu" href="https://trabakutik.com/index.eu.html"/>
+  </url>
+  <url>
+    <loc>https://trabakutik.com/gereaiturzuriebike.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://trabakutik.com/gereaiturzuriebike.html"/>
+    <xhtml:link rel="alternate" hreflang="eu" href="https://trabakutik.com/gereaiturzuriebike.eu.html"/>
+  </url>
+  <url>
+    <loc>https://trabakutik.com/gereaiturzuriebike.eu.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://trabakutik.com/gereaiturzuriebike.html"/>
+    <xhtml:link rel="alternate" hreflang="eu" href="https://trabakutik.com/gereaiturzuriebike.eu.html"/>
   </url>
   <url>
     <loc>https://trabakutik.com/gereaiturzuri.html</loc>

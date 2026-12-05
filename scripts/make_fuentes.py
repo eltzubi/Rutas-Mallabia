@@ -105,7 +105,7 @@ FUENTES = [
         "punto": ("iturrizuri", 1),
         "nota_es": "Junto al refugio, en lo alto.",
         "nota_eu": "Aterpearen ondoan, goialdean.",
-        "rutas": ["gereaiturzuri", "iturrizuri", "axmakuriturrizuri", "zengotitaiturzuri", "longa", "betzun",
+        "rutas": ["gereaiturzuriebike", "gereaiturzuri", "iturrizuri", "axmakuriturrizuri", "zengotitaiturzuri", "longa", "betzun",
                   "sarrimendi", "oiz", "axmakurandikoa", "maguna", "sancristobal", "hirutxikiak", "7pago", "garaimaguna", "zengotitamaguna"],
     },
     {
