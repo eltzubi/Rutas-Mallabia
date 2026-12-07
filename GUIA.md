@@ -167,10 +167,16 @@ Esto es lo que se hizo con las dos últimas. En orden:
       del GPS lee las alturas **por posición** dentro de cada ruta, así que tienen que salir de este mismo
       `trailhead.json`; si no cuadran, el workflow de sincronización no escribe nada.
     - `python3 scripts/make_caminos.py --rehaz-lo-grabado` y luego `python3 scripts/check_caminos.py`:
-      rehace `data/caminos-zona.json` sumando los trozos de la ruta nueva que OpenStreetMap no tiene (sin
-      volver a bajar OSM). Sin esto, el creador de la app dice «No hay un camino suficientemente cerca» y
-      ofrece unir en recta encima de un track tuyo. Mira que la cobertura a 25 m de la ruta nueva sea del
-      99 % o más.
+      rehace `data/caminos-zona.json` sumando los trozos de la ruta nueva que OpenStreetMap no tiene y
+      **empalmándolos con la red** (se parte el camino más cercano, a menos de 25 m, y se funde en un nudo: sin
+      esos nudos, dos rutas que se cruzan no se podían unir y el creador daba rodeos de 200-370 m). Parte
+      SIEMPRE de `data/caminos-osm.json` (el OpenStreetMap sin tocar: **se versiona, pesa 1,6 MB y no se edita
+      a mano**), así que se puede pasar las veces que haga falta con el mismo resultado; `python3
+      scripts/make_caminos.py --comprueba-idempotencia` lo demuestra (dos pasadas, `check_caminos.py` en 0 las
+      dos y fichero idéntico). Tarda unos 2 minutos. Sin esto, el creador de la app dice «No hay un camino
+      suficientemente cerca» y ofrece unir en recta encima de un track tuyo. Mira que la cobertura a 25 m de la
+      ruta nueva sea del 99 % o más. **Ojo:** si algún día se vuelve a bajar OpenStreetMap de Overpass
+      (ejecución completa), la base pura se regenera sola.
 11. `make_eu.py`, `build.py`, `check_site.py`, `driver.py verifica`.
 12. Commit y push a `main`. **Las alturas llegan al repositorio del GPS** (`trabakutik-gps-pruebas`) con
     su workflow `sincronizar-rutas.yml`, que copia `trailhead.json`, `rutas.json` y `alturas.json` **cada hora
