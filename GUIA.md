@@ -94,6 +94,9 @@ Cada una hace una cosa y se pasa cuando toca:
 | `make_card_maps.py` | la miniatura de mapa de cada tarjeta | al meter una ruta nueva |
 | `make_places.py` | los nombres por los que se puede buscar cada ruta | al meter o cambiar una ruta |
 | `make_fuentes.py` | `data/fuentes.json`, la página del agua | al tocar las fuentes |
+| `make_alturas.py` | `data/alturas.json`: la altura de cada punto del mapa de la portada, que el editor del GPS lee por posición | **después de `make_map_data.py`**, siempre |
+| `make_caminos.py --rehaz-lo-grabado` | `data/caminos-zona.json`: la red de caminos del lápiz y del creador de la app, sumándole los trozos de las rutas que OSM no tiene (sin volver a bajar OSM) | **al meter una ruta nueva** |
+| `check_caminos.py` | en cuántos trozos está la red y qué cobertura da | después de rehacer la red |
 | `check_site.py` | 26.451 comprobaciones sobre el sitio ya construido | **antes de publicar** |
 
 Dos avisos que cuestan caros si se olvidan:
@@ -159,8 +162,22 @@ Esto es lo que se hizo con las dos últimas. En orden:
 8. **La tarjeta** en `src/mallabia_tail.html`, **la primera de la rejilla**, y
    cambiar `ULTIMA_ENTRADA` en `build.py` (eso le pone la pastilla «Nueva»).
 9. `make_places.py`, `make_card_maps.py`, `make_kml.py`, `bundle_gpx.py`.
-10. `make_eu.py`, `build.py`, `check_site.py`, `driver.py verifica`.
-11. Commit y push a `main`.
+10. **Las alturas y la red de caminos** (dos pasos que se olvidaron al publicar y la app del GPS lo pagó):
+    - `python3 scripts/make_alturas.py` **después de `make_map_data.py`**: rehace `data/alturas.json`. El editor
+      del GPS lee las alturas **por posición** dentro de cada ruta, así que tienen que salir de este mismo
+      `trailhead.json`; si no cuadran, el workflow de sincronización no escribe nada.
+    - `python3 scripts/make_caminos.py --rehaz-lo-grabado` y luego `python3 scripts/check_caminos.py`:
+      rehace `data/caminos-zona.json` sumando los trozos de la ruta nueva que OpenStreetMap no tiene (sin
+      volver a bajar OSM). Sin esto, el creador de la app dice «No hay un camino suficientemente cerca» y
+      ofrece unir en recta encima de un track tuyo. Mira que la cobertura a 25 m de la ruta nueva sea del
+      99 % o más.
+11. `make_eu.py`, `build.py`, `check_site.py`, `driver.py verifica`.
+12. Commit y push a `main`. **Las alturas llegan al repositorio del GPS** (`trabakutik-gps-pruebas`) con
+    su workflow `sincronizar-rutas.yml`, que copia `trailhead.json`, `rutas.json` y `alturas.json` **cada hora
+    (minuto 23)**; si hace falta ya, el botón «Run workflow» de ese repositorio. Comprueba allí que
+    `data/alturas.json` ya trae la ruta nueva. La red (`caminos-zona.json`) no se copia: la app la baja de
+    este repositorio, la **guarda y la renueva en segundo plano**, así que en el móvil hay que abrir el
+    creador **una vez con cobertura, cerrarlo y volver a abrirlo**: la segunda vez ya usa la red nueva.
 
 ---
 
