@@ -22,10 +22,12 @@ sección 2, dilo antes de tocar nada.
 
 Los mensajes de commit van **en castellano**.
 
-Los dos están enlazados: `.github/workflows/sincronizar-rutas.yml` copia
-automáticamente `trailhead.json` al repositorio del GPS cada 15 minutos.
-**`rutas.json` NO lo copia nadie: hay que llevarlo a mano.** Es un fallo
-conocido y sin arreglar.
+Los dos están enlazados: `.github/workflows/sincronizar-rutas.yml` (del repositorio del GPS) copia
+automáticamente `trailhead.json`, `rutas.json` y `alturas.json` al repositorio del GPS **cada hora, en el
+minuto 23** (y con el botón «Run workflow» al momento). Antes de escribir nada comprueba que los tres cuadran:
+si las alturas no tienen la misma longitud que los puntos de su ruta, **no escribe ninguno**. La red de caminos
+(`caminos-zona.json`) no se copia: la app del GPS la baja de este repositorio y la renueva en segundo plano.
+*(Actualizado el 7 de dic de 2026: antes decía «cada 15 minutos» y que `rutas.json` no lo copiaba nadie.)*
 
 ---
 
@@ -342,7 +344,7 @@ Vale la pena leerlas: todas costaron tiempo.
 - 13 originales de `zaldutrail` están en `img/` en vez de en `img/orig/`.
 - Las cabeceras de las rutas siguen poniendo «Mallabia · Bizkaia» con el punto.
 - Rama sin fusionar: `codex/gps-installable-review-20261031`.
-- `rutas.json` no entra en el workflow de sincronización automática.
+- *(Resuelto: `rutas.json` y `alturas.json` ya entran en el workflow de sincronización, cada hora.)*
 
 **Del navegador**
 

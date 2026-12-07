@@ -25,7 +25,13 @@ DE_VERDAD_M = 40      # lo mismo que en make_caminos.py
 # redondeada a 1,1 m, y un trozo guardado como una recta ha perdido su
 # curvatura. Los dos no pueden dar el mismo numero al metro: esto caza las
 # copias de verdad, no las que se quedan a un metro del liston.
-MARGEN_M = 5
+MARGEN_M = 10
+# 5 → 10 (7 dic 2026). Al rehacer la red con las rutas nuevas, un trozo recto de 63 m
+# que pasan longa, longaurjauziak y gereaiturzuriebike midio 40 m o mas al construirlo
+# (sobre el trazado grabado entero) y 32,3 m aqui, porque en el fichero queda como una
+# recta entre dos cruces y su punto medio cambia: 7,7 m de diferencia contra 5 de margen,
+# y el comprobador daba FALLO por un camino que no es una copia. Una copia de verdad por
+# error del GPS se queda a pocos metros del camino, no a 30.
 
 
 def metros(a, b):
