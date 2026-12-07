@@ -14,6 +14,16 @@
     <xhtml:link rel="alternate" hreflang="eu" href="https://trabakutik.com/index.eu.html"/>
   </url>
   <url>
+    <loc>https://trabakutik.com/garaimatiena.html</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://trabakutik.com/garaimatiena.html"/>
+    <xhtml:link rel="alternate" hreflang="eu" href="https://trabakutik.com/garaimatiena.eu.html"/>
+  </url>
+  <url>
+    <loc>https://trabakutik.com/garaimatiena.eu.html</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://trabakutik.com/garaimatiena.html"/>
+    <xhtml:link rel="alternate" hreflang="eu" href="https://trabakutik.com/garaimatiena.eu.html"/>
+  </url>
+  <url>
     <loc>https://trabakutik.com/gereaiturzuriebike.html</loc>
     <lastmod>2026-12-05</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://trabakutik.com/gereaiturzuriebike.html"/>
