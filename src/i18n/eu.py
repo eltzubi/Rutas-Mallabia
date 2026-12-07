@@ -8485,11 +8485,11 @@ PAGE_STRINGS['garaimatiena'] = {'<p>Al llegar junto al río, enlazamos con la ca
                                                                                                                                                                                                             'pixka '
                                                                                                                                                                                                             'bat '
                                                                                                                                                                                                             'luzatzeko.</p>',
- '<p>Aquí giramos a la derecha y cogimos el camino de cemento que sube hacia Oiz, aunque lo recorrimos cuesta abajo. Aproximadamente un kilómetro más adelante lo abandonamos por la izquierda para bordear la cima de Askako.</p>': '<p>Hemen '
+ '<p>Aquí giramos a la derecha y cogimos el camino de cemento que sube hacia Iturzuri, aunque lo recorrimos cuesta abajo. Aproximadamente un kilómetro más adelante lo abandonamos por la izquierda para bordear la cima de Askako.</p>': '<p>Hemen '
                                                                                                                                                                                                                                      'eskuinera '
                                                                                                                                                                                                                                      'biratu '
                                                                                                                                                                                                                                      'eta '
-                                                                                                                                                                                                                                     'Oiz '
+                                                                                                                                                                                                                                     'Iturzuri '
                                                                                                                                                                                                                                      'aldera '
                                                                                                                                                                                                                                      'igotzen '
                                                                                                                                                                                                                                      'den '
@@ -9105,3 +9105,10 @@ PAGE_STRINGS["mallabia"].update({'Campas y caseríos con vistas al valle': 'Zela
                                                                                                                                                                                       'Andikoatik '
                                                                                                                                                                                       'itzulita.',
  'Trabakua – Zengotitagane – Askako – Garai – Matiena': 'Trabakua – Zengotitagane – Askako – Garai – Matiena'})
+
+PAGE_STRINGS['garaimatiena'].update({
+    '<title>Dolmen de Iturzurigaina': '<title>Iturzurigainako trikuharria',
+    '<span class="num">2</span>Dolmen de Iturzurigaina': '<span class="num">2</span>Iturzurigainako trikuharria',
+    '<title>Dolmen de Ama Birjinen Baso II': '<title>Ama Birjinen Baso II trikuharria',
+    '<span class="num">3</span>Dolmen de Ama Birjinen Baso II': '<span class="num">3</span>Ama Birjinen Baso II trikuharria',
+})
