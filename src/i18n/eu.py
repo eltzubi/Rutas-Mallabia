@@ -364,8 +364,8 @@ ROUTE = {
     # lo que ya decia su propio campo «Salida». El pie llevaba copiada la
     # linea de las fichas que si salen del puerto, a 2,17 km de alli.
     '<b>&middot; Ermita de Zengotita</b>': '<b>&middot; Zengotitako ermita</b>',
-    'Circuito — vuelve casi al mismo punto': 'Zirkuitua — ia puntu berera itzultzen da',
-    'Circuito &mdash; vuelve casi al mismo punto': 'Zirkuitua &mdash; ia puntu berera itzultzen da',
+    'Circuito — vuelve casi al mismo punto': 'Zirkuitua — puntu berera itzultzen da',
+    'Circuito &mdash; vuelve casi al mismo punto': 'Zirkuitua &mdash; puntu berera itzultzen da',
     'data-marker-title="Trabakua (salida y llegada)"':
         'data-marker-title="Trabakua (irteera eta helmuga)"',
     'aria-label="Ampliar mapa"': 'aria-label="Handitu mapa"',
@@ -7300,9 +7300,9 @@ HOME.update({k: ZENGOTITAGARAI[k] for k in (
 ZENGOTITAGARAI.update({
     'Circuito': 'Zirkuitua',
     'alt="Foto ampliada"': 'alt="Argazki handitua"',
-    '<span>Circuito — vuelve al punto de salida</span>': '<span>Zirkuitua — ia puntu berera itzultzen da</span>',
+    '<span>Circuito — vuelve al punto de salida</span>': '<span>Zirkuitua — puntu berera itzultzen da</span>',
 })
-ARTETABERANOARANDONO['<span>Circuito — vuelve al punto de salida</span>'] = '<span>Zirkuitua — ia puntu berera itzultzen da</span>'
+ARTETABERANOARANDONO['<span>Circuito — vuelve al punto de salida</span>'] = '<span>Zirkuitua — puntu berera itzultzen da</span>'
 
 
 # ---------------------------------------------------------------------------
@@ -7333,7 +7333,7 @@ LEJARRETA = {
     'Circuito': 'Zirkuitua',
     'alt="Foto ampliada"': 'alt="Argazki handitua"',
     '<span>Circuito — vuelve al punto de salida</span>':
-        '<span>Zirkuitua — ia puntu berera itzultzen da</span>',
+        '<span>Zirkuitua — puntu berera itzultzen da</span>',
 
     # para quién es
     'Para que los ni&ntilde;os empiecen a andar por senderos y vayan cogiendo confianza con la bici, sin prisa y a su ritmo.':
