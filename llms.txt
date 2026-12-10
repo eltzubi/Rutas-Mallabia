@@ -2,48 +2,98 @@
 
 > Rutas de senderismo y BTT por los barrios, montes y pueblos de Mallabia (Bizkaia) y el Duranguesado. Documentadas sobre el terreno por su autor, con tracks GPX reales, fotos propias y datos verificados — no generadas ni copiadas de un folleto. Sitio bilingüe (castellano / euskera).
 
-Casi todas las rutas salen (o pasan) por Trabakua, el puerto/collado que hace de punto de encuentro de la red de senderos, a 5,7 km del pueblo de Mallabia. Cada ficha de ruta incluye: distancia y desnivel reales medidos sobre el track (no estimados), perfil de elevación, waypoints numerados con nombre y ubicación, fotos propias del recorrido, un track GPX descargable y un mapa interactivo. La portada permite filtrar las 32 rutas por actividad (a pie / en bici), distancia y dificultad.
+Casi todas las rutas salen (o pasan) por Trabakua, el puerto/collado que hace de punto de encuentro de la red de senderos, a 5,7 km del pueblo de Mallabia. Cada ficha de ruta incluye: distancia y desnivel reales medidos sobre el track (no estimados), perfil de elevación, waypoints numerados con nombre y ubicación, fotos propias del recorrido, un track GPX descargable y un mapa interactivo. La portada permite filtrar las 80 rutas por actividad (a pie / en bici), distancia y dificultad.
 
 Idiomas: cada página existe en castellano (`nombre.html`) y en euskera (`nombre.eu.html`), generada automáticamente a partir de la versión en castellano — el contenido es equivalente en ambos idiomas.
 
 ## Rutas
 
-- [Trabakua, Zengotita, Aitzu, Mallabia y Osmagain](https://trabakutik.com/trabakuamallabia.html): 19,44 km, desnivel +769 m, dificultad difícil, BTT/e-bike
-- [Arteta, Asuntza y los pasos entre ambos](https://trabakutik.com/artetaasuntza.html): 21,78 km, desnivel +962 m, dificultad difícil, BTT/e-bike
-- [Trabakua, Zengotitagane, Erdella, Intxorta y Egoarbitza](https://trabakutik.com/intxorta.html): 36,31 km, desnivel +1.750 m, dificultad difícil, Senderismo
-- [Trabakua, Goierri, Aixola y Eitzaga](https://trabakutik.com/aixola.html): 36,24 km, desnivel +829 m, dificultad difícil, BTT/e-bike
-- [Trabakua, Muniozguren, Oiz y San Kristobal Txiki](https://trabakutik.com/potrera.html): 20,43 km, desnivel +660 m, dificultad difícil, BTT/e-bike
-- [Asuntza bira](https://trabakutik.com/trabakua.html): 16,5 km, desnivel +712 m, dificultad media, BTT/e-bike
-- [Iturzuri, Zengotitagane subida por la cascada de Gerea](https://trabakutik.com/iturrizuri.html): 10,76 km, desnivel +627 m, dificultad fácil, Senderismo
-- [Zenarruza, San Kristobal y Zengotitagane](https://trabakutik.com/zenarruza.html): 31,7 km, desnivel +1.161 m, dificultad difícil, BTT/e-bike
-- [Trabakua, Elgeta y Argiñeta](https://trabakutik.com/osma.html): 36,8 km, desnivel +1.002 m, dificultad difícil, BTT/e-bike
-- [Ur Jauziak Gerea](https://trabakutik.com/gerea.html): 5,7 km, desnivel +415 m, dificultad fácil, Senderismo
-- [Zengotitagane, Iturzurigana y San Cristóbal Txiki](https://trabakutik.com/zengotitagane.html): 22,4 km, desnivel +1.029 m, dificultad media, BTT/e-bike
-- [Zengotitagane, Axmakur y Oiz](https://trabakutik.com/oiz.html): 11,1 km, desnivel +752 m, dificultad media, Senderismo
-- [Osmagain y Arietzu](https://trabakutik.com/arietzu.html): 4,3 km, desnivel +235 m, dificultad fácil, Senderismo
-- [Trabakua, Asuntza y Urko](https://trabakutik.com/urko.html): 15,3 km, desnivel +873 m, dificultad media, Senderismo
-- [Zengotitagane, Askako y San Cristóbal](https://trabakutik.com/sancristobal.html): 26,9 km, desnivel +1.248 m, dificultad media, BTT/e-bike
-- [Trabakua, Barinaga y Iturreta](https://trabakutik.com/iturreta.html): 19,65 km, desnivel +975 m, dificultad media, BTT/e-bike
-- [Urko, Egoarbitza, Santamañesar y Zengotitagane](https://trabakutik.com/egoarbitza.html): 34,1 km, desnivel +2.201 m, dificultad difícil, Senderismo
-- [Iturreta, Markina y Urregarai](https://trabakutik.com/urregarai.html): 30,5 km, desnivel +1.163 m, dificultad difícil, Senderismo · BTT/e-bike
-- [Urko, Kalamua, San Migel y Mendibil](https://trabakutik.com/kalamua.html): 36,0 km, desnivel +1.676 m, dificultad difícil, Senderismo
-- [Asuntza y Mundioko Koba](https://trabakutik.com/mundiokokoba.html): 13,0 km, desnivel +404 m, dificultad fácil, Senderismo
-- [Trabakua, Iturreta e Iruzubieta](https://trabakutik.com/iruzubieta.html): 19,22 km, desnivel +769 m, dificultad media, Senderismo · BTT/e-bike
+- [Trabakua – Bajada directa a Barinaga – Iturreta – Carretera vieja](https://trabakutik.com/barinagazuzen.html): 19,40 km, desnivel +787 m, dificultad media, E-bike
+- [Trabakua – Zengotitagane – Askako – Garai – Matiena](https://trabakutik.com/garaimatiena.html): 31,01 km, desnivel +1.143 m, dificultad media, E-bike
+- [Trabakua – Zengotitagane – Hayedo de Iturzuri – Bajada a Gerea y más (e-bike)](https://trabakutik.com/gereaiturzuriebike.html): 18,19 km, desnivel +794 m, dificultad media, E-bike
+- [Trabakua, cascadas de Gerea, hayedo de Iturzuri y bajada nueva a Gerea](https://trabakutik.com/gereaiturzuri.html): 9,66 km, desnivel +516 m, dificultad media, Senderismo
+- [Trabakua, Aixola, Elgeta, San Asentzio e Intxorta](https://trabakutik.com/elgetabira.html): 38,16 km, desnivel +1.110 m, dificultad difícil, E-bike
+- [Cascada de Uguna y hayedo de Otzarreta desde Barazar](https://trabakutik.com/ugunaotzarreta.html): 11,05 km, desnivel +273 m, dificultad fácil, Senderismo
+- [Trabakua, Baldaburu, Akarregi y Bolibar](https://trabakutik.com/baldaburuakarregi.html): 35,88 km, desnivel +1.350 m, dificultad difícil, E-bike
+- [Vuelta al monte Oiz](https://trabakutik.com/vueltaoiz.html): 39,20 km, desnivel +1.311 m, dificultad media, E-bike
+- [Garai, los canales de Arrierreka y la ermita de Urdaixa](https://trabakutik.com/garaiurdaixa.html): 7,14 km, desnivel +245 m, dificultad fácil, Senderismo
+- [Circuito Iñaki Lejarreta de Berriz](https://trabakutik.com/lejarreta.html): 5,37 km, desnivel +72 m, dificultad fácil, BTT
+- [Trabakua, Mendibil, Mallukitoki, Urregarai, Bedartzandi y Lekeitio](https://trabakutik.com/lekeitio.html): 32,74 km, desnivel +1.533 m, dificultad difícil, Senderismo
+- [Zengotitagane y bajada interesante hacia Garai](https://trabakutik.com/zengotitagarai.html): 31,07 km, desnivel +1.077 m, dificultad media, E-bike
+- [Arteta, Berano Nagusi y Arandoño](https://trabakutik.com/artetaberanoarandono.html): 12,50 km, desnivel +600 m, dificultad media, Senderismo
+- [Zengotitagane, los dólmenes, Maguna y San Kristobal Txiki](https://trabakutik.com/zengotitamaguna.html): 32,46 km, desnivel +1.218 m, dificultad difícil, E-bike
+- [Zaldutrail: una ruta exigente por los montes de Zaldibar](https://trabakutik.com/zaldutrail.html): 19,62 km, desnivel +1.178 m, dificultad media, Senderismo
+- [Aixola, Santamañazar, Erdella, Intxorta y Egoarbitza](https://trabakutik.com/aixolaintxorta.html): 19,61 km, desnivel +1.093 m, dificultad media, Senderismo
+- [Tramos del Asto Trail de Garai, por Askako, Santa Kataline y Andikoa](https://trabakutik.com/askakosantakataline.html): 29,56 km, desnivel +1.029 m, dificultad media, E-bike
+- [Trabakua, Aginaga, Ixua, Kalamua y bajada a Barinaga](https://trabakutik.com/ixuakalamua.html): 29,12 km, desnivel +1.346 m, dificultad media, E-bike
+- [Paseo por Garai y el antiguo canal de agua](https://trabakutik.com/garaikanala.html): 4,07 km, desnivel +95 m, dificultad fácil, Senderismo
+- [Trabakua, Longa y las cascadas de Gerea](https://trabakutik.com/longaurjauziak.html): 9,75 km, desnivel +368 m, dificultad media, Senderismo
+- [Trabakua, Andikoa, Garai y Gaztelu](https://trabakutik.com/garaigaztelu.html): 35,92 km, desnivel +1.100 m, dificultad media, E-bike
+- [Ahuntzen Mendi Lasterketa](https://trabakutik.com/ahuntzen.html): 15,02 km, desnivel +870 m, dificultad media, Senderismo
+- [Markina-Xemein, Bolibar, Muniozguren y las cascadas de Gerea](https://trabakutik.com/markinaurjauziak.html): 17,33 km, desnivel +908 m, dificultad media, Senderismo
+- [Trabakua, Elgeta, Galdaramiño y Eibar por Ipurua](https://trabakutik.com/galdaraminio.html): 36,92 km, desnivel +1.136 m, dificultad difícil, E-bike
+- [Trabakua, Atxagarai, Kurutzegana y Ondarroa](https://trabakutik.com/trabakuaondarroa.html): 32,04 km, desnivel +859 m, dificultad difícil, Senderismo
+- [Trabakua, Urko, Kalamua, Arno y Deba](https://trabakutik.com/trabakuadeba.html): 28,38 km, desnivel +1.080 m, dificultad difícil, Senderismo
+- [Trabakua, Elgeta, Karabieta y Eibar por Unbe](https://trabakutik.com/karabieta.html): 39,54 km, desnivel +1.011 m, dificultad media, E-bike
+- [Trabakua, Astorkigane, Zenarruza y Bolibar](https://trabakutik.com/astorkigane.html): 38,90 km, desnivel +1.400 m, dificultad difícil, E-bike
+- [Markina-Xemein, Santa Eufemia](https://trabakutik.com/santaeufemia.html): 18,16 km, desnivel +662 m, dificultad fácil, Senderismo
+- [Markina-Xemein, Mallukitoko, Zapola y Puente Bolu](https://trabakutik.com/mallukitoko.html): 9,30 km, desnivel +467 m, dificultad media, Senderismo
+- [Markina, Kobaria koba, Berriatua y Larruskain](https://trabakutik.com/markinakobau.html): 27,80 km, desnivel +1.050 m, dificultad difícil, Senderismo
+- [Trabakua, Santamañazar, Mendraka y Andikoa](https://trabakutik.com/santamanazarandikoa.html): 35,90 km, desnivel +1.200 m, dificultad difícil, E-bike
+- [Zengotita, Iturzuri y Zengotitagane](https://trabakutik.com/zengotitaiturzuri.html): 7,31 km, desnivel +435 m, dificultad fácil, Senderismo
+- [Trabakua, San Kristobal Txiki, Garai y Andikoa](https://trabakutik.com/sancristobalgaraiandikoa.html): 25,83 km, desnivel +957 m, dificultad media, E-bike
+- [Gerea, las rutas desconocidas](https://trabakutik.com/gereaoculta.html): 15,13 km, desnivel +630 m, dificultad difícil, E-bike
+- [Asuntza bira por Arteta](https://trabakutik.com/asuntzabira.html): 17,44 km, desnivel +589 m, dificultad fácil, E-bike
+- [Zenarruza, Zeinka, Urregarai y Markina](https://trabakutik.com/markinabolibar.html): 38,47 km, desnivel +1.204 m, dificultad difícil, E-bike
+- [Zengotitagane, Axmakur y Andikoa](https://trabakutik.com/axmakurandikoa.html): 26,19 km, desnivel +841 m, dificultad media, E-bike
+- [San Kristobal (Oiz), Zenarruza y Muniozguren](https://trabakutik.com/sancristobaloiz.html): 30,89 km, desnivel +1.028 m, dificultad media, E-bike
+- [Arteta, Drogeten Iturria y San Pedro de Bidarte](https://trabakutik.com/sanpedrobidarte.html): 14,12 km, desnivel +521 m, dificultad media, Senderismo · Trail running
+- [Garai, Maguna, Axmakur y Zengotitagane](https://trabakutik.com/garaimaguna.html): 33,69 km, desnivel +1.288 m, dificultad media, E-bike
+- [Cascada y Astarloko Atxa](https://trabakutik.com/astarlokoatxa.html): 12,67 km, desnivel +540 m, dificultad fácil, Senderismo · Trail running
+- [Amaraune Mendi Lasterketa](https://trabakutik.com/amaraune.html): 19,52 km, desnivel +930 m, dificultad media, Senderismo · Trail running
+- [Axmakur, Iturzuri y Zengotitagane](https://trabakutik.com/axmakuriturrizuri.html): 15,08 km, desnivel +563 m, dificultad media, E-bike
+- [Trabakua, Zengotita, Osmagain y Arietzu](https://trabakutik.com/zengotitaosmagain.html): 13,30 km, desnivel +411 m, dificultad fácil, Senderismo
+- [Trabakua, Zengotitagane, Iturzuri y Longa](https://trabakutik.com/longa.html): 8,80 km, desnivel +580 m, dificultad fácil, Senderismo
+- [Oiz, Sarrionamendia, Arietzu y Mendibil](https://trabakutik.com/sarrimendi.html): 28,35 km, desnivel +1.366 m, dificultad difícil, Senderismo · Trail running
+- [Zengotita, Iturzurigaina y Betzun](https://trabakutik.com/betzun.html): 10,10 km, desnivel +577 m, dificultad media, Senderismo · Trail running
+- [Trabakua, Zengotita, Aitzu, Mallabia y Osmagain](https://trabakutik.com/trabakuamallabia.html): 19,46 km, desnivel +769 m, dificultad difícil, E-bike
+- [Arteta, Asuntza y los pasos entre ambos](https://trabakutik.com/artetaasuntza.html): 20,56 km, desnivel +962 m, dificultad difícil, E-bike
+- [Trabakua, Zengotitagane, Erdella, Intxorta y Egoarbitza](https://trabakutik.com/intxorta.html): 38,01 km, desnivel +1.750 m, dificultad difícil, Senderismo · Trail running
+- [Trabakua, Goierri, Aixola y Eitzaga](https://trabakutik.com/aixola.html): 37,06 km, desnivel +829 m, dificultad difícil, E-bike
+- [Muniozguren, Oiz y San Kristobal Txiki por la Potrera](https://trabakutik.com/potrera.html): 20,66 km, desnivel +660 m, dificultad difícil, E-bike
+- [Trabakua, Barinaga, Iturreta, Bolibar, Zenarruza, Oiz y Zengotitagane](https://trabakutik.com/exigente.html): 39,63 km, desnivel +1.700 m, dificultad difícil, E-bike
+- [Trabakua, Longa, Muniozguren](https://trabakutik.com/muniozguren.html): 10,97 km, desnivel +282 m, dificultad fácil, Senderismo · E-bike
+- [Trabakua, Urko, Kalamua, Barinaga, Iturreta y Mendibil](https://trabakutik.com/barinaga.html): 26,46 km, desnivel +1.453 m, dificultad difícil, Senderismo · Trail running
+- [7 Pago Mendi Lasterketa 16K](https://trabakutik.com/7pago16.html): 15,70 km, desnivel +750 m, dificultad media, Senderismo · Trail running
+- [7 Pago Mendi Lasterketa 25km](https://trabakutik.com/7pago.html): 25,01 km, desnivel +1.400 m, dificultad difícil, Senderismo · Trail running
+- [Trabakua, Zengotitagane y Maguna](https://trabakutik.com/maguna.html): 34,41 km, desnivel +1.215 m, dificultad difícil, E-bike
+- [Trabakua, Aixola y Berriz](https://trabakutik.com/zaldibar.html): 42,33 km, desnivel +1.115 m, dificultad media, E-bike
+- [Hiru Txikiak, Urko, Oiz y Egoarbitza desde Ermua](https://trabakutik.com/hirutxikiak.html): 43,96 km, desnivel +2.291 m, dificultad difícil, Senderismo · Trail running
+- [Trabakua, paseo por el barrio Goita](https://trabakutik.com/goita.html): 6,25 km, desnivel +200 m, dificultad fácil, Senderismo · E-bike
+- [Trabakua, Mendibil, Olamendi y Arteta](https://trabakutik.com/arteta.html): 10,70 km, desnivel +565 m, dificultad fácil, Senderismo · Trail running
 - [Trabakua Mendibil](https://trabakutik.com/mendibil.html): 6,08 km, desnivel +432 m, dificultad fácil, Senderismo
-- [Trabakua, Mendibil, Olamendi y Arteta](https://trabakutik.com/arteta.html): 11,38 km, desnivel +565 m, dificultad fácil, Senderismo
-- [Trabakua, paseo por el barrio Goita](https://trabakutik.com/goita.html): 5,34 km, desnivel +200 m, dificultad fácil, Senderismo · BTT/e-bike
-- [Hiru Txikiak, Urko, Oiz y Egoarbitza desde Ermua](https://trabakutik.com/hirutxikiak.html): 43,91 km, desnivel +2.291 m, dificultad difícil, Senderismo · Trail running
-- [Trabakua, Aixola y Berriz](https://trabakutik.com/zaldibar.html): 42,35 km, desnivel +1.115 m, dificultad difícil, BTT/e-bike
-- [Trabakua, Zengotitagane y Maguna](https://trabakutik.com/maguna.html): 33,44 km, desnivel +1.215 m, dificultad difícil, BTT/e-bike
-- [7 Pago Mendi Lasterketa 25km](https://trabakutik.com/7pago.html): 25,5 km, desnivel +1.400 m, dificultad difícil, Senderismo · Trail running
-- [7 Pago Mendi Lasterketa 16K](https://trabakutik.com/7pago16.html): 16 km, desnivel +750 m, dificultad media, Senderismo · Trail running
-- [Trabakua, Urko, Kalamua, Barinaga, Iturreta y Mendibil](https://trabakutik.com/barinaga.html): 27,0 km, desnivel +1.453 m, dificultad difícil, Senderismo
-- [Trabakua, Longa, Muniozguren](https://trabakutik.com/muniozguren.html): 12,23 km, desnivel +250 m, dificultad fácil, Senderismo · BTT/e-bike
-- [Trabakua, Barinaga, Iturreta, Bolibar, Zenarruza, Oiz y Zengotitagane](https://trabakutik.com/exigente.html): 39,87 km, desnivel +1.700 m, dificultad difícil, BTT/e-bike
+- [Trabakua, Iturreta e Iruzubieta](https://trabakutik.com/iruzubieta.html): 18,39 km, desnivel +769 m, dificultad media, Senderismo · E-bike
+- [Asuntza y Mundioko Koba](https://trabakutik.com/mundiokokoba.html): 12,38 km, desnivel +404 m, dificultad fácil, Senderismo
+- [Urko, Kalamua, San Migel y Mendibil](https://trabakutik.com/kalamua.html): 35,61 km, desnivel +1.676 m, dificultad difícil, Senderismo · Trail running
+- [Iturreta, Markina y Urregarai](https://trabakutik.com/urregarai.html): 30,05 km, desnivel +1.163 m, dificultad difícil, Senderismo · Trail running · E-bike
+- [Urko, Egoarbitza, Santamañazar y Zengotitagane](https://trabakutik.com/egoarbitza.html): 33,77 km, desnivel +2.201 m, dificultad difícil, Senderismo · Trail running
+- [Trabakua, Barinaga y Iturreta](https://trabakutik.com/iturreta.html): 19,65 km, desnivel +975 m, dificultad media, E-bike
+- [Zengotitagane, Askako y Garai](https://trabakutik.com/sancristobal.html): 27,05 km, desnivel +1.248 m, dificultad media, E-bike
+- [Trabakua, Asuntza y Urko](https://trabakutik.com/urko.html): 14,90 km, desnivel +873 m, dificultad media, Senderismo · Trail running
+- [Osmagain y Arietzu desde Zengotita](https://trabakutik.com/arietzu.html): 4,30 km, desnivel +235 m, dificultad fácil, Senderismo
+- [Zengotitagane, Axmakur y Oiz](https://trabakutik.com/oiz.html): 10,68 km, desnivel +752 m, dificultad media, Senderismo · Trail running
+- [Zengotitagane, Iturzurigaina y San Kristobal Txiki](https://trabakutik.com/zengotitagane.html): 23,07 km, desnivel +1.029 m, dificultad media, E-bike
+- [Asuntza bira por Aginaga](https://trabakutik.com/trabakua.html): 15,65 km, desnivel +712 m, dificultad media, E-bike
+- [Iturzuri, Zengotitagane subida por la cascada de Gerea](https://trabakutik.com/iturrizuri.html): 10,41 km, desnivel +627 m, dificultad fácil, Senderismo · Trail running
+- [Zenarruza, San Kristobal y Zengotitagane](https://trabakutik.com/zenarruza.html): 30,61 km, desnivel +1.161 m, dificultad difícil, E-bike
+- [Trabakua, Elgeta y Argiñeta](https://trabakutik.com/argineta.html): 38,07 km, desnivel +1.002 m, dificultad difícil, E-bike
+- [Cascada de Gerea](https://trabakutik.com/gerea.html): 5,66 km, desnivel +415 m, dificultad fácil, Senderismo · Trail running
 
 ## Otras páginas
 
 - [Portada · buscador de rutas](https://trabakutik.com/index.html): filtro por actividad, distancia y dificultad; mapa conjunto de todas las salidas.
+- [Agua en ruta](https://trabakutik.com/agua.html): fuentes y puntos de agua sobre el mapa.
+- [Preguntas frecuentes](https://trabakutik.com/preguntas.html): cómo elegir ruta, agua, tracks y cómo montarse una propia.
 - [Todos los tracks GPX (ZIP)](https://trabakutik.com/src/todas-las-rutas.zip): descarga de un track GPX real por ruta.
 
 ## Optional

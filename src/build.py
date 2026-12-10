@@ -1411,6 +1411,7 @@ def main():
     write_404_page(versions)
     write_service_worker(versions)
     escribe_rutas(cards)
+    write_llms_txt(cards)
     write_sitemap()
     guarda_solapes()
     guarda_celdas()
@@ -1562,6 +1563,93 @@ def write_offline_page(versions):
     with open(os.path.join(ROOT, "offline.html"), "w", encoding="utf-8") as f:
         f.write(body)
     print("wrote offline.html")
+
+
+# llms.txt: el indice que leen los modelos de lenguaje (llmstxt.org). ANTES
+# ESTABA A MANO Y SE QUEDO VIEJO: enumeraba 33 rutas de 80, decia «las 32
+# rutas», daba 36,8 km donde son 38,07 y enlazaba osma.html, que dejo de
+# existir cuando esa ruta paso a llamarse argineta.html. Es el mismo fallo que
+# el numero de rutas escrito a mano en ocho sitios, y la misma cura: sale de
+# las tarjetas de la portada, que es lo unico que se toca al publicar una
+# ruta, asi que no puede volver a quedarse atras.
+LLMS_CABECERA = """# Trabakutik · Rutas Mallabia
+
+> Rutas de senderismo y BTT por los barrios, montes y pueblos de Mallabia (Bizkaia) y el Duranguesado. Documentadas sobre el terreno por su autor, con tracks GPX reales, fotos propias y datos verificados — no generadas ni copiadas de un folleto. Sitio bilingüe (castellano / euskera).
+
+Casi todas las rutas salen (o pasan) por Trabakua, el puerto/collado que hace de punto de encuentro de la red de senderos, a 5,7 km del pueblo de Mallabia. Cada ficha de ruta incluye: distancia y desnivel reales medidos sobre el track (no estimados), perfil de elevación, waypoints numerados con nombre y ubicación, fotos propias del recorrido, un track GPX descargable y un mapa interactivo. La portada permite filtrar las {n} rutas por actividad (a pie / en bici), distancia y dificultad.
+
+Idiomas: cada página existe en castellano (`nombre.html`) y en euskera (`nombre.eu.html`), generada automáticamente a partir de la versión en castellano — el contenido es equivalente en ambos idiomas.
+
+## Rutas
+
+"""
+
+LLMS_PIE = """
+## Otras páginas
+
+- [Portada · buscador de rutas](https://trabakutik.com/index.html): filtro por actividad, distancia y dificultad; mapa conjunto de todas las salidas.
+- [Agua en ruta](https://trabakutik.com/agua.html): fuentes y puntos de agua sobre el mapa.
+- [Preguntas frecuentes](https://trabakutik.com/preguntas.html): cómo elegir ruta, agua, tracks y cómo montarse una propia.
+- [Todos los tracks GPX (ZIP)](https://trabakutik.com/src/todas-las-rutas.zip): descarga de un track GPX real por ruta.
+
+## Optional
+
+- [Versión en euskera de la portada](https://trabakutik.com/index.eu.html): el resto de páginas en euskera siguen el mismo patrón, añadiendo `.eu` antes de `.html` (p. ej. `urko.eu.html`).
+- [Mapa del sitio](https://trabakutik.com/sitemap.xml)
+"""
+
+
+def _etiquetas_de_tarjeta():
+    """Actividad y dificultad tal como las ENSENA cada tarjeta.
+
+    Se leen de <p class="route-card-tags"> y no de data-activity porque ahi
+    estan las palabras del autor -«Trail running», «BTT», «E-bike»- y
+    data-activity solo distingue senderismo de bici. El ultimo <span> es la
+    dificultad; los de delante, la actividad.
+    """
+    texto = read("mallabia_tail.html")
+    fuera = {}
+    for href, bloque in re.findall(
+            r'<a class="route-card[^"]*" href="([^"]+)"[\s\S]*?'
+            r'<p class="route-card-tags">([\s\S]*?)</p>', texto):
+        trozos = [html.unescape(t).strip()
+                  for t in re.findall(r'<span class="v">(.*?)</span>', bloque)]
+        if not trozos:
+            continue
+        fuera[href] = (" \u00b7 ".join(trozos[:-1]) or trozos[-1], trozos[-1])
+    return fuera
+
+
+def _numero_es(valor, decimales=2):
+    """1143 -> «1.143»; 19.4 -> «19,40». Como se escriben aqui los numeros."""
+    texto = f"{valor:,.{decimales}f}" if decimales else f"{valor:,.0f}"
+    return texto.replace(",", "\x00").replace(".", ",").replace("\x00", ".")
+
+
+def write_llms_txt(cards):
+    """llms.txt, generado de las tarjetas de la portada."""
+    tarjetas = cards["es"]
+    etiquetas = _etiquetas_de_tarjeta()
+    lineas = []
+    for datos in tarjetas.values():
+        href = datos["href"]
+        actividad, dificultad = etiquetas.get(href, ("", ""))
+        if not actividad:
+            # Red por si alguna tarjeta se queda sin etiquetas: el dato basto
+            # de data-activity antes que dejar la ruta fuera del indice.
+            act = datos["activities"]
+            actividad = " \u00b7 ".join(
+                n for c, n in (("senderismo", "Senderismo"), ("bici", "E-bike")) if c in act)
+            dificultad = "?"
+        lineas.append(
+            f'- [{html.unescape(datos["name"])}](https://trabakutik.com/{href}): '
+            f'{_numero_es(datos["km"])} km, desnivel +{_numero_es(datos["desnivel"], 0)} m, '
+            f'dificultad {dificultad.lower()}, {actividad}')
+    texto = (LLMS_CABECERA.format(n=len(tarjetas)) + "\n".join(lineas) + "\n" + LLMS_PIE)
+    destino = os.path.join(ROOT, "llms.txt")
+    with open(destino, "w", encoding="utf-8") as f:
+        f.write(texto)
+    print(f"wrote {destino} ({len(texto)} bytes, {len(lineas)} rutas)")
 
 
 def write_404_page(versions):
