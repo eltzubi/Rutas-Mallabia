@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx creator="Wikiloc - https://www.wikiloc.com" version="1.1" xmlns="http://www.topografix.com/GPX/1/1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd">
   <metadata>
-    <name>Trabakua – Bajada directa a Barinaga – Iturreta – Carretera vieja</name>
+    <name>Trabakua – Bajada directa a Barinaga – Iturreta</name>
     <author>
       <name>Eltzubi_Natura</name>
       <link href="https://www.wikiloc.com/wikiloc/user.do?id=159328">
@@ -9,12 +9,12 @@
       </link>
     </author>
     <link href="https://www.wikiloc.com/wikiloc/open-trail-link.do?id=300107538">
-      <text>Trabakua – Bajada directa a Barinaga – Iturreta – Carretera vieja on Wikiloc</text>
+      <text>Trabakua – Bajada directa a Barinaga – Iturreta on Wikiloc</text>
     </link>
     <time>2026-12-08T10:42:44Z</time>
   </metadata>
   <trk>
-    <name>Trabakua – Bajada directa a Barinaga – Iturreta – Carretera vieja</name>
+    <name>Trabakua – Bajada directa a Barinaga – Iturreta</name>
     <trkseg>
       <trkpt lat="43.210377" lon="-2.546057">
         <ele>410.419</ele>

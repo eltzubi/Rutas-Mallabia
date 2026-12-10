@@ -9211,8 +9211,7 @@ PAGE_STRINGS['barinagazuzen'] = {'alt="Vacas, ovejas y caballos en una campa, co
  '<p>Continuamos bajando hacia el valle, pasando junto a un pequeño refugio. Un poco más abajo, donde normalmente giramos a la izquierda para comenzar la subida hacia Trabakua, esta vez seguimos de frente hasta salir a la carretera general. Con ello queremos dar a conocer otra variante de regreso.</p>': '<p>Haranerantz jaisten jarraitzen dugu, aterpe txiki baten ondotik pasatuz. Beheraxeago, normalean Trabakuara igotzen hasteko ezkerrera biratzen dugun lekuan, oraingoan aurrera jarraitzen dugu errepide nagusira irten arte. Horrekin itzultzeko beste aldaera bat ezagutzera eman nahi dugu.</p>',
  '<p>Giramos a la derecha en dirección a Markina y descendemos unos 400 metros hasta encontrar, a mano izquierda, el acceso a la carretera vieja. En este punto hay que respetar la señalización, extremar la precaución y cruzar únicamente cuando no haya tráfico.</p>': '<p>Eskuinera biratzen dugu Markinako norabidean eta 400 metro inguru jaisten gara, ezkerraldean errepide zaharrerako sarbidea aurkitu arte. Puntu honetan seinaleak errespetatu behar dira, kontu handiz ibili eta trafikorik ez dagoenean bakarrik gurutzatu.</p>',
  '<p>Una vez en la carretera vieja, solo nos queda subir tranquilamente hasta Trabakua, por una pendiente suave y prácticamente sin tráfico.</p>': '<p>Behin errepide zaharrean, Trabakuara lasai igotzea besterik ez zaigu geratzen, aldapa leun batetik eta praktikan trafikorik gabe.</p>',
- 'Trabakua – Bajada directa a Barinaga – Iturreta – Carretera vieja': 'Trabakua – Barinagara zuzen – Iturreta – '
-                                                                      'Errepide zaharra',
+ 'Trabakua – Bajada directa a Barinaga – Iturreta': 'Trabakua – Barinagara zuzen – Iturreta',
  'Circular en e-bike desde Trabakua por Arteta, con un descenso directo hasta Barinaga, subida a Iturreta y regreso nuevo por la carretera vieja.': 'E-bike '
                                                                                                                                                     'ibilbide '
                                                                                                                                                     'zirkularra '
@@ -9228,7 +9227,7 @@ PAGE_STRINGS['barinagazuzen'] = {'alt="Vacas, ovejas y caballos en una campa, co
                                                                                                                                                     'zaharretik '
                                                                                                                                                     'itzulita.',
  'Barinaga e Iturreta': 'Barinaga eta Iturreta',
- 'Foto ampliada del recorrido de Trabakua – Bajada directa a Barinaga – Iturreta – Carretera vieja': 'Ibilbideko '
+ 'Foto ampliada del recorrido de Trabakua – Bajada directa a Barinaga – Iturreta': 'Ibilbideko '
                                                                                                      'argazkia '
                                                                                                      'handituta',
  '<span class="v">Circuito</span>': '<span class="v">Zirkuitua</span>',
@@ -9237,7 +9236,7 @@ PAGE_STRINGS['barinagazuzen'] = {'alt="Vacas, ovejas y caballos en una campa, co
  'Circuito &mdash; vuelve casi al mismo punto': 'Ibilbide zirkularra',
  'Desnivel positivo indicado por el autor.': 'Egileak emandako desnibel positiboa.',
  'Pistas, senderos y carretera': 'Pistak, bidezidorrak eta errepidea'}
-TITLES['barinagazuzen'] = 'Trabakua – Barinagara zuzen – Iturreta – Errepide zaharra · E-bike ibilbidea — Herriko ibilbideak'
+TITLES['barinagazuzen'] = 'Trabakua – Barinagara zuzen – Iturreta · E-bike ibilbidea — Herriko ibilbideak'
 DESCRIPTIONS['barinagazuzen'] = 'E-bike ibilbide zirkularra Trabakuatik, Artetatik barrena, Barinagarantz zuzen jaitsi, Iturretara igo eta errepide zaharretik itzulita.'
 PAGE_STRINGS["mallabia"].update({'Circular en e-bike desde Trabakua por Arteta, con un descenso directo hasta Barinaga, subida a Iturreta y regreso nuevo por la carretera vieja.': 'E-bike '
                                                                                                                                                     'ibilbide '
@@ -9253,5 +9252,5 @@ PAGE_STRINGS["mallabia"].update({'Circular en e-bike desde Trabakua por Arteta, 
                                                                                                                                                     'errepide '
                                                                                                                                                     'zaharretik '
                                                                                                                                                     'itzulita.',
- 'Trabakua – Bajada directa a Barinaga – Iturreta – Carretera vieja': 'Trabakua – Barinagara zuzen – Iturreta – Errepide zaharra',
+ 'Trabakua – Bajada directa a Barinaga – Iturreta': 'Trabakua – Barinagara zuzen – Iturreta',
  'Vacas, ovejas y caballos en una campa, con el valle detrás': 'Behiak, ardiak eta zaldiak zelai batean, harana atzean'})

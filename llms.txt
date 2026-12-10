@@ -8,7 +8,7 @@ Idiomas: cada página existe en castellano (`nombre.html`) y en euskera (`nombre
 
 ## Rutas
 
-- [Trabakua – Bajada directa a Barinaga – Iturreta – Carretera vieja](https://trabakutik.com/barinagazuzen.html): 19,40 km, desnivel +787 m, dificultad media, E-bike
+- [Trabakua – Bajada directa a Barinaga – Iturreta](https://trabakutik.com/barinagazuzen.html): 19,40 km, desnivel +787 m, dificultad media, E-bike
 - [Trabakua – Zengotitagane – Askako – Garai – Matiena](https://trabakutik.com/garaimatiena.html): 31,01 km, desnivel +1.143 m, dificultad media, E-bike
 - [Trabakua – Zengotitagane – Hayedo de Iturzuri – Bajada a Gerea y más (e-bike)](https://trabakutik.com/gereaiturzuriebike.html): 18,19 km, desnivel +794 m, dificultad media, E-bike
 - [Trabakua, cascadas de Gerea, hayedo de Iturzuri y bajada nueva a Gerea](https://trabakutik.com/gereaiturzuri.html): 9,66 km, desnivel +516 m, dificultad media, Senderismo
