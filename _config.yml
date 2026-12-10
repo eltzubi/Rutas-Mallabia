@@ -31,6 +31,8 @@ exclude:
   - skills-lock.json
   - AGENTS.md
   - CLAUDE.md
+  # Notas de trabajo y borradores: el detalle de CLAUDE.md y textos sin publicar.
+  - docs
   - DESIGN.md
   - README.md
   - TRASPASO.md
