@@ -2,7 +2,7 @@
 
 > Rutas de senderismo y BTT por los barrios, montes y pueblos de Mallabia (Bizkaia) y el Duranguesado. Documentadas sobre el terreno por su autor, con tracks GPX reales, fotos propias y datos verificados — no generadas ni copiadas de un folleto. Sitio bilingüe (castellano / euskera).
 
-Casi todas las rutas salen (o pasan) por Trabakua, el puerto/collado que hace de punto de encuentro de la red de senderos, a 5,7 km del pueblo de Mallabia. Cada ficha de ruta incluye: distancia y desnivel reales medidos sobre el track (no estimados), perfil de elevación, waypoints numerados con nombre y ubicación, fotos propias del recorrido, un track GPX descargable y un mapa interactivo. La portada permite filtrar las 80 rutas por actividad (a pie / en bici), distancia y dificultad.
+Casi todas las rutas salen (o pasan) por Trabakua, el puerto/collado que hace de punto de encuentro de la red de senderos, a 5,7 km del pueblo de Mallabia. Cada ficha de ruta incluye: distancia y desnivel reales medidos sobre el track (no estimados), perfil de elevación, waypoints numerados con nombre y ubicación, fotos propias del recorrido, un track GPX descargable y un mapa interactivo. La portada permite filtrar las 81 rutas por actividad (a pie / en bici), distancia y dificultad.
 
 Idiomas: cada página existe en castellano (`nombre.html`) y en euskera (`nombre.eu.html`), generada automáticamente a partir de la versión en castellano — el contenido es equivalente en ambos idiomas.
 
@@ -12,8 +12,9 @@ Idiomas: cada página existe en castellano (`nombre.html`) y en euskera (`nombre
 - [Trabakua – Zengotitagane – Askako – Garai – Matiena](https://trabakutik.com/garaimatiena.html): 31,01 km, desnivel +1.143 m, dificultad media, E-bike
 - [Trabakua – Zengotitagane – Hayedo de Iturzuri – Bajada a Gerea y más (e-bike)](https://trabakutik.com/gereaiturzuriebike.html): 18,19 km, desnivel +794 m, dificultad media, E-bike
 - [Trabakua, cascadas de Gerea, hayedo de Iturzuri y bajada nueva a Gerea](https://trabakutik.com/gereaiturzuri.html): 9,66 km, desnivel +516 m, dificultad media, Senderismo
-- [Trabakua, Aixola, Elgeta, San Asentzio e Intxorta](https://trabakutik.com/elgetabira.html): 38,16 km, desnivel +1.110 m, dificultad difícil, E-bike
+- [Trabakua – Barinaga – Asta – Barandiku](https://trabakutik.com/astabarandiku.html): 15,13 km, desnivel +678 m, dificultad media, E-bike
 - [Cascada de Uguna y hayedo de Otzarreta desde Barazar](https://trabakutik.com/ugunaotzarreta.html): 11,05 km, desnivel +273 m, dificultad fácil, Senderismo
+- [Trabakua, Aixola, Elgeta, San Asentzio e Intxorta](https://trabakutik.com/elgetabira.html): 38,16 km, desnivel +1.110 m, dificultad difícil, E-bike
 - [Trabakua, Baldaburu, Akarregi y Bolibar](https://trabakutik.com/baldaburuakarregi.html): 35,88 km, desnivel +1.350 m, dificultad difícil, E-bike
 - [Vuelta al monte Oiz](https://trabakutik.com/vueltaoiz.html): 39,20 km, desnivel +1.311 m, dificultad media, E-bike
 - [Garai, los canales de Arrierreka y la ermita de Urdaixa](https://trabakutik.com/garaiurdaixa.html): 7,14 km, desnivel +245 m, dificultad fácil, Senderismo
