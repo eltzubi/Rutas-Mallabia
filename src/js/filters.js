@@ -79,7 +79,12 @@
     var name = (c.querySelector('.route-card-name') || {}).textContent || '';
     var desc = (c.querySelector('.route-card-desc') || {}).textContent || '';
     var places = c.dataset.places || '';
-    cardNames.set(c, ' ' + fold(name + ' ' + desc + ' ' + places) + ' ');
+    // Y el nombre y la descripcion del OTRO idioma, que los escribe el build
+    // en data-busca: sin eso, «Gereako» o «Trabakuatik» no encontraban nada
+    // en la pagina castellana -la palabra declinada es mas larga que la
+    // guardada, y esto busca por trozo-. No se ve en pantalla.
+    var otro = c.dataset.busca || '';
+    cardNames.set(c, ' ' + fold(name + ' ' + desc + ' ' + places + ' ' + otro) + ' ');
   });
   // Varias palabras: la ruta tiene que tenerlas todas, en cualquier orden
   // ("oiz zenarruza" encuentra las que pasan por los dos).

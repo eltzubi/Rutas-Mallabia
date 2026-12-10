@@ -1376,6 +1376,7 @@ def main():
             page_html = add_ultima_entrada(page_html, cards[lang], lang)
             if name == HOME:
                 page_html = add_card_shapes(page_html)
+                page_html = add_busca_bilingue(page_html, lang)
             if name != HOME:
                 page_html = add_weather(page_html, name, lang)
             page_html = add_fuentes(page_html, lang)
@@ -1937,6 +1938,51 @@ def mapa_de_la_tarjeta(href):
     rel = f"{rel}?v={_data_versions[rel]}"
     return (f'<img class="route-card-shape" src="{rel}" alt="" aria-hidden="true" '
             f'width="320" height="200" loading="lazy" decoding="async">')
+
+
+def _nombre_y_desc(src_suffix):
+    """Nombre y descripcion de cada tarjeta, en bruto, de un idioma."""
+    texto = read(f"mallabia_tail{src_suffix}.html")
+    fuera = {}
+    for href, cuerpo in re.findall(
+            r'<a class="route-card[^"]*" href="([^"]+)"[^>]*>([\s\S]*?)</a>', texto):
+        slug = href.replace(".eu.html", "").replace(".html", "")
+        n = re.search(r'<h3 class="route-card-name">(.*?)</h3>', cuerpo)
+        d = re.search(r'<p class="route-card-desc">(.*?)</p>', cuerpo)
+        fuera[slug] = html.unescape(
+            (n.group(1) if n else "") + " " + (d.group(1) if d else "")).strip()
+    return fuera
+
+
+def add_busca_bilingue(page_html, lang):
+    """Cada tarjeta busca tambien por el texto del OTRO idioma.
+
+    Los topones ya funcionaban en las dos lenguas -data-places es identico en
+    las 80 tarjetas y el buscador casa por trozo, asi que «gerea» encuentra
+    «Gerea»-. Lo que no funcionaba era la palabra DECLINADA: «Gereako»,
+    «Trabakuatik» o «Zaldibarko» daban cero en la pagina castellana, porque lo
+    tecleado es mas largo que lo guardado. Y las palabras comunes en euskera
+    -«zirkuitua», «ibilbide», «oinezko»- solo estaban en las tarjetas de su
+    idioma. Medido sobre la web construida: 229 palabras del euskera no
+    encontraban su ruta en castellano y 102 del castellano no la encontraban
+    en euskera.
+
+    La cura es que el pajar lleve los dos textos. No se ve en pantalla, como
+    data-places; solo alimenta la busqueda. Se hace aqui y no en filters.js
+    porque el build es el unico sitio donde estan los dos idiomas a la vez.
+    """
+    otro = "" if lang == "eu" else ".eu"
+    textos = _nombre_y_desc(otro)
+
+    def pon(m):
+        apertura, href = m.group(0), m.group(1)
+        slug = href.replace(".eu.html", "").replace(".html", "")
+        texto = textos.get(slug)
+        if not texto or "data-busca=" in apertura:
+            return apertura
+        return apertura[:-1] + f' data-busca="{html.escape(texto, quote=True)}">'
+
+    return re.sub(r'<a class="route-card[^"]*" href="([^"]+)"[^>]*>', pon, page_html)
 
 
 def add_card_shapes(page_html):
