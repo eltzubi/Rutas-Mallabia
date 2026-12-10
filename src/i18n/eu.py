@@ -3687,6 +3687,7 @@ TITLES = {
 }
 
 INTXORTA = {
+    '&middot; grabaci&oacute;n original, sin la vuelta a Trabakua, en': 'gainean &middot; jatorrizko grabazioa, Trabakurako itzulerarik gabe, Wikilocen:',
     # hero
     '<span>Mixta</span><span class="sep">/</span><span>Cinco cimas</span><span class="sep">/</span><span>Circuito</span>':
         '<span>Nahasia</span><span class="sep">/</span><span>Bost tontor</span><span class="sep">/</span><span>Zirkuitua</span>',
@@ -3776,8 +3777,8 @@ INTXORTA = {
         'Goierritik GRa hartuko dugu berriro Zengotita aldera. Zengotita zeharkatu ondoren, Trabakuara itzultzeko azken zatia egingo dugu, bertan ibilbideari amaiera emanez.',
 
     # --- para quien es ---
-    'Son 38,01 km y +1.750 m repartidos en cinco cimas, con mucha pista y camino ancho para rodar y tramos de sendero y monte en las subidas y bajadas de cada cumbre. No es una ruta t&eacute;cnica, pero es larga: la dificultad est&aacute; en encadenar una subida detr&aacute;s de otra sin que las piernas se queden por el camino.':
-        '38,01 km eta +1.750 m, bost tontorren artean banatuta: pista eta bide zabal ugari erritmoa hartzeko, eta bidezidor eta mendiko tarteak tontor bakoitzeko igoera-jaitsieretan. Ez da ibilbide teknikoa, baina luzea da: zailtasuna igoera bat bestearen atzetik kateatzean dago, hankak bidean gera ez daitezen.',
+    'Son 38,01 km y +1.950 m repartidos en cinco cimas, con mucha pista y camino ancho para rodar y tramos de sendero y monte en las subidas y bajadas de cada cumbre. No es una ruta t&eacute;cnica, pero es larga: la dificultad est&aacute; en encadenar una subida detr&aacute;s de otra sin que las piernas se queden por el camino.':
+        '38,01 km eta +1.950 m, bost tontorren artean banatuta: pista eta bide zabal ugari erritmoa hartzeko, eta bidezidor eta mendiko tarteak tontor bakoitzeko igoera-jaitsieretan. Ez da ibilbide teknikoa, baina luzea da: zailtasuna igoera bat bestearen atzetik kateatzean dago, hankak bidean gera ez daitezen.',
     'Funciona bien como salida larga de <b>trail running</b> o como jornada completa de monta&ntilde;a a pie. Hay tres fuentes repartidas por el recorrido &mdash; a la entrada de Zengotita, junto a la ermita de Goierri y en la ermita de San Salvador &mdash;, lo que permite salir sin cargar de m&aacute;s.':
         'Ibilbidea <b>trail running</b> irteera luze moduan, baita egun osoko mendi-ibilaldi moduan ere, oso ondo moldatzen da. Bidean hiru iturri daude &mdash; Zengotitako sarreran, Goierriko ermitaren ondoan eta San Salbador ermitan &mdash;, eta horri esker beharrezkoa baino gehiago kargatu gabe atera daiteke.',
 }
