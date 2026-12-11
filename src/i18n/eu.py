@@ -847,8 +847,8 @@ HOME = {
     'Vuelta al monte Oiz': 'Oiz mendiari itzulia',
     'En e-bike desde Trabakua por Zengotita, Andikoa, Garai, San Kristobal y Zenarruza': 'E-bikez Trabakuatik abiatuta, Zengotita, Andikoa, Garai, San Kristobal eta Zenarruzatik barrena',
     # garaiurdaixa card
-    'alt="El cielo encendido del amanecer sobre los montes, antes de salir"':
-        'alt="Egunsentiko zeru gorria mendien gainean, irten aurretik"',
+    'alt="La presa donde se recoge el agua del canal de arriba, con el monte al fondo"':
+        'alt="Goiko kanaleko ura biltzen den presa, mendia atzealdean"',
     '<h3 class="route-card-name">Garai, los canales de Arrierreka y la ermita de Urdaixa</h3>':
         '<h3 class="route-card-name">Garai, Arrierrekako kanalak eta Urdaixako ermita</h3>',
     '<p class="route-card-desc">Circuito desde Garai por el canal de arriba, el nacedero, la presa y la ermita de Urdaixa</p>':
