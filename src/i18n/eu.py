@@ -632,10 +632,8 @@ HOME = {
         '<span>Inguruko auzoak, mendiak eta herriak</span>',
     '<h1>Trabakutik<br><em><span class="pie">a pie</span> y <span class="bici">en e-bike</span></em></h1>':
         '<h1>Trabakutik<br><em><span class="pie">oinez</span> eta <span class="bici">e-bikez</span></em></h1>',
-    'Rutas por los barrios, montes y pueblos del entorno de Mallabia. '
-    'Documentadas sobre el terreno, con datos de verdad, no de folleto.':
-        'Mallabia inguruko auzoak, mendiak eta herriak zeharkatzen dituzten ibilbideak. '
-        'Bertatik bertara dokumentatuak, benetako datuekin, ez liburuxka batekoak.',
+    'Rutas por los barrios, montes y pueblos del entorno de Mallabia. Poco a poco vamos tejiendo una telaraña de caminos, senderos y pistas que nos permite descubrir nuevos recorridos y enlazar los que ya conocemos. Todo documentado sobre el terreno, con datos de verdad, no de folleto.':
+        'Mallabia inguruko auzoak, mendiak eta herriak zeharkatzen dituzten ibilbideak. Apurka-apurka bide, bidezidor eta pisten sare bat ehuntzen ari gara, ibilbide berriak ezagutzeko eta lehendik ezagutzen ditugunak elkarrekin lotzeko. Dena bertatik bertara dokumentatuta, benetako datuekin, ez liburuxka batekoekin.',
 
     # readout
 
