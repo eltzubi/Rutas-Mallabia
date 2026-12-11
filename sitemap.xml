@@ -14,6 +14,16 @@
     <xhtml:link rel="alternate" hreflang="eu" href="https://trabakutik.com/index.eu.html"/>
   </url>
   <url>
+    <loc>https://trabakutik.com/astabarandiku.html</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://trabakutik.com/astabarandiku.html"/>
+    <xhtml:link rel="alternate" hreflang="eu" href="https://trabakutik.com/astabarandiku.eu.html"/>
+  </url>
+  <url>
+    <loc>https://trabakutik.com/astabarandiku.eu.html</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://trabakutik.com/astabarandiku.html"/>
+    <xhtml:link rel="alternate" hreflang="eu" href="https://trabakutik.com/astabarandiku.eu.html"/>
+  </url>
+  <url>
     <loc>https://trabakutik.com/barinagazuzen.html</loc>
     <xhtml:link rel="alternate" hreflang="es" href="https://trabakutik.com/barinagazuzen.html"/>
     <xhtml:link rel="alternate" hreflang="eu" href="https://trabakutik.com/barinagazuzen.eu.html"/>
