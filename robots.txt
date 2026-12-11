@@ -9,6 +9,7 @@ Allow: /src/*.kml
 Allow: /src/*.zip
 Disallow: /scripts/
 Disallow: /CLAUDE.md
+Disallow: /docs/
 Disallow: /DESIGN.md
 Disallow: /README.md
 Disallow: /TRASPASO.md

@@ -59,7 +59,7 @@ Idiomas: cada página existe en castellano (`nombre.html`) y en euskera (`nombre
 - [Zengotita, Iturzurigaina y Betzun](https://trabakutik.com/betzun.html): 10,10 km, desnivel +577 m, dificultad media, Senderismo · Trail running
 - [Trabakua, Zengotita, Aitzu, Mallabia y Osmagain](https://trabakutik.com/trabakuamallabia.html): 19,46 km, desnivel +769 m, dificultad difícil, E-bike
 - [Arteta, Asuntza y los pasos entre ambos](https://trabakutik.com/artetaasuntza.html): 20,56 km, desnivel +962 m, dificultad difícil, E-bike
-- [Trabakua, Zengotitagane, Erdella, Intxorta y Egoarbitza](https://trabakutik.com/intxorta.html): 38,01 km, desnivel +1.750 m, dificultad difícil, Senderismo · Trail running
+- [Trabakua, Zengotitagane, Erdella, Intxorta y Egoarbitza](https://trabakutik.com/intxorta.html): 38,01 km, desnivel +1.950 m, dificultad difícil, Senderismo · Trail running
 - [Trabakua, Goierri, Aixola y Eitzaga](https://trabakutik.com/aixola.html): 37,06 km, desnivel +829 m, dificultad difícil, E-bike
 - [Muniozguren, Oiz y San Kristobal Txiki por la Potrera](https://trabakutik.com/potrera.html): 20,66 km, desnivel +660 m, dificultad difícil, E-bike
 - [Trabakua, Barinaga, Iturreta, Bolibar, Zenarruza, Oiz y Zengotitagane](https://trabakutik.com/exigente.html): 39,63 km, desnivel +1.700 m, dificultad difícil, E-bike
