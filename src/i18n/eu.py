@@ -632,8 +632,8 @@ HOME = {
         '<span>Inguruko auzoak, mendiak eta herriak</span>',
     '<h1>Trabakutik<br><em><span class="pie">a pie</span> y <span class="bici">en e-bike</span></em></h1>':
         '<h1>Trabakutik<br><em><span class="pie">oinez</span> eta <span class="bici">e-bikez</span></em></h1>',
-    'Rutas por los barrios, montes y pueblos del entorno de Mallabia. Poco a poco vamos tejiendo una telaraña de caminos, senderos y pistas que nos permite descubrir nuevos recorridos y enlazar los que ya conocemos. Todo documentado sobre el terreno, con datos de verdad, no de folleto.':
-        'Mallabia inguruko auzoak, mendiak eta herriak zeharkatzen dituzten ibilbideak. Apurka-apurka bide, bidezidor eta pisten sare bat ehuntzen ari gara, ibilbide berriak ezagutzeko eta lehendik ezagutzen ditugunak elkarrekin lotzeko. Dena bertatik bertara dokumentatuta, benetako datuekin, ez liburuxka batekoekin.',
+    'Rutas por los barrios, montes y pueblos del entorno de Mallabia, donde vamos tejiendo una telaraña de caminos, senderos y pistas que nos permite descubrir nuevos recorridos y enlazar los que ya conocemos. Todo documentado sobre el terreno, con datos de verdad, no de folleto.':
+        'Mallabia inguruko auzoak, mendiak eta herriak zeharkatzen dituzten ibilbideak. Bertan bide, bidezidor eta pisten sare bat ehuntzen ari gara, ibilbide berriak ezagutzeko eta lehendik ezagutzen ditugunak elkarrekin lotzeko. Dena bertatik bertara dokumentatuta, benetako datuekin, ez liburuxka batekoekin.',
 
     # readout
 
@@ -3449,8 +3449,7 @@ DESCRIPTIONS = {
     'astorkigane': 'E-bike zirkuitu luzea Trabakuatik, Kortaguren, Astorkigane lepoa, Munitibar, Zenarruza eta Bolibartik barrena',
     'longaurjauziak': 'Oinezko zirkuitua Trabakuatik, Longatik gora eta behera, Gereako ur-jauzietaraino',
     'ahuntzen': 'Ahuntzen Mendi Lasterketaren ibilbidean oinarritutako zirkuitua: 15,02 km eta +870 m, Elgetatik abiatu eta Goikomendi, Erdella eta Intxortatik igarota.',
-    'mallabia': 'Oinezko eta e-bike ibilbideak Mallabia inguruko auzo, mendi eta herrietan. '
-        'Bertatik bertara dokumentatuak, benetako datuekin, ez liburuxka batekoak.',
+    'mallabia': 'Oinezko eta e-bike ibilbideak Mallabia inguruan. Bertako bide, bidezidor eta pisten sare bat ehuntzen ari gara, benetako datuekin dokumentatuta.',
     'trabakua': 'Zirkuitua e-bikez: Trabakua, Asuntzako lepoa eta San Juan Artetako ermita',
     'iturrizuri': 'Oinezko zirkuitua: Iturzuri, Probazelaiburu II.a tumulua eta Zengotitagane Trabakuatik',
     'zenarruza': 'Zirkuitua e-bikez: Zenarruzako monasterioa, San Kristobal ermita eta Zengotitagane Trabakuatik',
