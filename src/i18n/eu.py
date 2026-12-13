@@ -9262,3 +9262,50 @@ PAGE_STRINGS['astabarandiku'].update({'<span class="v">Circuito</span>': '<span 
 # Galería Asta–Barandiku
 PAGE_STRINGS["astabarandiku"].update({'alt="Pista de piedra con vistas al valle"': 'alt="Harrizko pista haranerako bistekin"', 'alt="Camino de hierba junto a la bicicleta"': 'alt="Bizikleta ondoko belarrezko bidea"', 'alt="Camino entre prados y árboles"': 'alt="Zelai eta zuhaitzen arteko bidea"', 'alt="Cruce: Barinaga de frente y Aginaga a la derecha"': 'alt="Bidegurutzea: Barinaga zuzen eta Aginaga eskuinera"', 'alt="Sendero cubierto de hojas en el bosque"': 'alt="Hostoz estalitako basoko bidezidorra"', 'alt="Caseríos y prados del valle"': 'alt="Haraneko baserriak eta zelaiak"', 'alt="Camino de cemento entre caseríos"': 'alt="Baserrien arteko hormigoizko bidea"', 'alt="Subida por una pista de piedra"': 'alt="Harrizko pistako igoera"', 'alt="Vistas del valle entre arbustos"': 'alt="Haranaren ikuspegia zuhaixken artetik"', 'alt="Panorámica del valle y sus caseríos"': 'alt="Haranaren eta baserrien panoramika"', 'alt="Camino estrecho con vistas a la ladera"': 'alt="Bide estua mendi-hegalerako bistekin"', 'alt="Camino entre arbustos sobre el valle"': 'alt="Haranaren gaineko bidea zuhaixken artean"', 'alt="Pista ancha de tierra y piedra"': 'alt="Lurrezko eta harrizko pista zabala"', 'alt="Cruce de caminos"': 'alt="Bidegurutzea"', 'alt="Camino de hierba con vistas a las montañas"': 'alt="Belarrezko bidea mendietarako bistekin"', 'alt="Ladera de hierba y montañas"': 'alt="Belarrezko mendi-hegala eta mendiak"', 'alt="Camino cubierto de hojas entre árboles"': 'alt="Zuhaitzen arteko hostoz estalitako bidea"', 'alt="Sendero de hojas por la ladera"': 'alt="Mendi-hegaleko hostozko bidezidorra"', 'alt="Pista con vistas abiertas al valle"': 'alt="Haranerako ikuspegi zabaleko pista"', 'alt="Panorámica del valle bajo las nubes"': 'alt="Haranaren panoramika hodeien azpian"'})
 PAGE_STRINGS["mallabia"].update({'alt="Pista de piedra con vistas al valle"': 'alt="Harrizko pista haranerako bistekin"'})
+
+PAGE_STRINGS['trabakuaastarlokoatxa'] = {
+    '<p>En esta ocasión subimos a Astarloko Atxa desde Trabakua por el camino más directo, atravesando el barrio de Gerea, entre caseríos y prados y disfrutando de las vistas sobre todo el barrio. Para el regreso recorreremos la ladera de Oiz por una pista que discurre por encima de la carretera, en plena montaña y sin grandes pendientes, hasta regresar a Gerea.</p>': '<p>Oraingoan Trabakuatik Astarloko Atxara igoko gara biderik zuzenenetik. Gerea auzoa zeharkatuko dugu, baserri eta belardi artean, auzo osoaren ikuspegiaz gozatuz. Itzuleran, errepidearen gainetik doan pista bat hartuko dugu. Mendi betean, aldapa handirik gabe, Oizko magala zeharkatuko dugu Gereara itzuli arte.</p>',
+    '<p>Salimos de Trabakua y, entre los dos bares, cogemos la carretera que lleva al barrio de Gerea. Sin abandonarla en ningún momento, recorremos aproximadamente seis kilómetros entre caseríos y prados. Vamos ganando altura poco a poco, con una pendiente muy llevadera, ideal para caminar con niños y disfrutar de los diferentes núcleos de caseríos que forman el barrio.</p>': '<p>Trabakuatik abiatuta, bi tabernen artetik Gereara doan errepidea hartuko dugu. Errepide horretatik irten gabe, sei bat kilometro egingo ditugu baserri eta belardi artean. Altuera pixkanaka irabaziko dugu, aldapa samurrean. Tarte aproposa da umeekin ibiltzeko eta auzoko baserri-guneak ezagutzeko.</p>',
+    '<p>Pasamos por la zona de Longa y continuamos hasta Muniozguren, en la parte más alta del barrio. Aquí giramos a mano derecha para afrontar la subida a Astarloko Atxa, con una pendiente fuerte pero corta.</p>': '<p>Longa ingurutik igaro eta Muniozgurenera iritsiko gara, auzoaren goialdera. Han, eskuinera joko dugu Astarloko Atxara igotzeko. Aldapa gogorra da, baina laburra.</p>',
+    '<p>Una vez arriba, nos encontramos con unas espectaculares vistas de 360 grados. Podemos contemplar todo el cordal de Oiz, los montes de los alrededores y las vistas hacia la costa.</p>': '<p>Tontorretik 360 graduko ikuspegi ederra izango dugu. Oizko mendilerro osoa eta inguruko mendiak ikusiko ditugu, baita kostalderantz zabaltzen den paisaia ere.</p>',
+    '<p>Tras disfrutar de las vistas, bajamos nuevamente a Muniozguren y continuamos por detrás del caserío hasta el fondo, donde cogemos la pista que sale a mano izquierda. Si queremos hacer la vuelta aún más cómoda, también podemos regresar por el mismo camino por el que hemos venido, aunque ambas opciones son muy llevaderas.</p>': '<p>Tontorretik Muniozgurenera jaitsiko gara berriro. Baserriaren atzetik aurrera egingo dugu, eta bidearen amaieran ezkerrera ateratzen den pista hartuko dugu. Itzulera are erosoagoa egin nahi badugu, etorritako bidetik ere jaits gaitezke. Bi aukerak egingarriak dira.</p>',
+    '<p>La pista nos lleva en dirección a Trabakua, perdiendo algo de altura hasta enlazar con el camino que viene de Longa.</p>': '<p>Pistak Trabakua aldera eramango gaitu. Pixka bat jaitsiko gara, Longatik datorren bidearekin bat egin arte.</p>',
+    '<p>Comenzamos a bajar por él, pero enseguida lo abandonamos girando a mano derecha por un pequeño sendero. Una corta subida nos sitúa en la pista por la que continuaremos recorriendo la ladera de Oiz, prácticamente en horizontal.</p>': '<p>Bide horretatik behera hasi eta berehala, eskuinera doan bidezidor estua hartuko dugu. Igoera labur baten ondoren, Oizko magala ia gorabeherarik gabe zeharkatzen duen pistara iritsiko gara.</p>',
+    '<p>Pasamos junto a una borda de piedra y seguimos hacia el arroyo, donde podemos disfrutar de sus pequeños saltos de agua. Un poco más adelante, después de una curva, cogemos la pista que sale a mano izquierda y que, en descenso, nos lleva de nuevo al barrio de Gerea.</p>': '<p>Harrizko borda baten ondotik igaro eta errekara jarraituko dugu. Han, ur-jauzi txikiez gozatzeko aukera izango dugu. Aurreraxeago, bihurgune baten ondoren, ezkerrera ateratzen den pista hartuko dugu. Handik behera eginda, Gereara itzuliko gara.</p>',
+    '<p>Una vez en el barrio, retomamos la carretera hacia Trabakua, al que llegamos tras recorrer algo más de un kilómetro.</p>': '<p>Behin auzoan, Trabakuarako errepidea hartuko dugu berriro, eta kilometro bat baino zertxobait gehiago egin ondoren iritsiko gara abiatu garen tokira.</p>',
+    '<p class="full-name">Una vuelta muy agradable para hacer con niños, disfrutando de los caseríos, los prados, las buenas vistas y los caminos de la ladera de Oiz.</p>': '<p class="full-name">Umeekin egiteko ibilbide atsegina da, baserriak, belardiak, ikuspegi zabalak eta Oizko magaleko bideak uztartzen dituena.</p>',
+    '<p>Si queremos acortar el recorrido, también podemos aparcar en el propio barrio de Gerea, junto a los contenedores, y realizar una vuelta completamente circular, evitando así el tramo de ida y vuelta por carretera desde Trabakua.</p>': '<p>Ibilbidea laburtu nahi badugu, Gerean bertan aparkatu dezakegu, edukiontzien ondoan. Handik ibilbide zirkularra egin daiteke, Trabakuatik errepidez egin beharreko joan-etorria saihestuz.</p>',
+    'Trabakua – Astarloko Atxa': 'Trabakuatik Astarloko Atxara',
+    'Distancia y perfil del GPX adjunto. Desnivel positivo según Wikiloc.': 'GPX fitxategiko distantzia eta profila. Desnibel positiboa Wikilocen arabera.',
+    'Carretera, pista y sendero': 'Errepidea, pista eta bidezidorra',
+    'Gerea y Oiz': 'Gerea eta Oiz',
+}
+TITLES['trabakuaastarlokoatxa'] = 'Trabakuatik Astarloko Atxara · Oinezko ibilbidea — Herriko ibilbideak'
+DESCRIPTIONS['trabakuaastarlokoatxa'] = 'Ibilbide zirkularra Trabakuatik, Gerea eta Muniozgurenetik barrena, eta Oizko magaletik itzulita.'
+PAGE_STRINGS["mallabia"].update({ 'Trabakua – Astarloko Atxa': 'Trabakuatik Astarloko Atxara', 'Ruta circular de senderismo desde Trabakua por Gerea y Muniozguren, con regreso por la ladera de Oiz.': 'Ibilbide zirkularra Trabakuatik, Gerea eta Muniozgurenetik barrena, eta Oizko magaletik itzulita.' })
+PAGE_STRINGS["trabakuaastarlokoatxa"].update({
+    'Senderismo': 'Mendi-ibilia',
+    'Circuito': 'Zirkuitua',
+})
+
+PAGE_STRINGS['trabakuaastarlokoatxa'].update({
+    'alt="Niebla entre las laderas arboladas"': 'alt="Lainoa basoz estalitako mendi-hegalen artean"',
+    'alt="Carretera bajo una ladera con aerogeneradores"': 'alt="Aerosorgailuak dituen mendi-hegalaren azpiko errepidea"',
+    'alt="Curva de la carretera con vistas a prados y caseríos"': 'alt="Errepideko bihurgunea, belardiak eta baserriak bistan"',
+    'alt="Caserío junto a un prado con niebla al fondo"': 'alt="Baserria belardi baten ondoan, lainoa atzean"',
+    'alt="Carretera en subida junto a un prado"': 'alt="Goranzko errepidea belardi baten ondoan"',
+    'alt="Prados y caseríos entre las montañas"': 'alt="Belardiak eta baserriak mendien artean"',
+    'alt="Ladera soleada con caseríos y una cima rocosa"': 'alt="Mendi-hegal eguzkitsua, baserriak eta tontor harritsua"',
+    'alt="Prados y bosque con niebla sobre el valle"': 'alt="Belardiak eta basoa, lainoa haranaren gainean"',
+    'alt="Camino junto a un prado con la sierra al fondo"': 'alt="Bidea belardi baten ondoan, mendilerroa atzean"',
+    'alt="Vista de la sierra sobre prados y nubes bajas"': 'alt="Mendilerroa belardi eta behe-lainoen gainetik"',
+    'alt="Panorámica de los montes y los valles cercanos"': 'alt="Inguruko mendien eta haranen panoramika"',
+    'alt="Pista que gira entre árboles"': 'alt="Zuhaitz artean bihurgunea egiten duen pista"',
+    'Vista ampliada de la ruta': 'Ibilbideko argazkia handituta',
+    'alt="Ladera de subida a Astarloko Atxa"': 'alt="Astarloko Atxara igotzeko malda"',
+    'alt="Sol sobre el valle cubierto de nubes"': 'alt="Eguzkia lainoz estalitako haranaren gainean"',
+})
+PAGE_STRINGS['trabakuaastarlokoatxa'].update({
+    'Moderada': 'Ertaina',
+    'Dificultad (Wikiloc)': 'Zailtasuna (Wikiloc)',
+})
