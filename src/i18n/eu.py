@@ -9309,7 +9309,3 @@ PAGE_STRINGS['trabakuaastarlokoatxa'].update({
     'alt="Ladera de subida a Astarloko Atxa"': 'alt="Astarloko Atxara igotzeko malda"',
     'alt="Sol sobre el valle cubierto de nubes"': 'alt="Eguzkia lainoz estalitako haranaren gainean"',
 })
-PAGE_STRINGS['trabakuaastarlokoatxa'].update({
-    'Moderada': 'Ertaina',
-    'Dificultad (Wikiloc)': 'Zailtasuna (Wikiloc)',
-})
