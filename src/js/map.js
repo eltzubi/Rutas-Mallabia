@@ -1123,6 +1123,12 @@
       });
       if (!caja || !caja.isValid()) return;
       userMoved = true;
+      // Leaflet guarda el tamano de la caja y no lo vuelve a mirar solo. Si
+      // el mapa estuvo oculto (vista de lista) se quedo con 0x0, y al volver
+      // al mapa con otro filtro fitBounds encuadraba en una caja de 0x0: zoom
+      // maximo, sin rutas a la vista y sin tira debajo. Lo vio el autor en el
+      // movil el 17 dic 2026 (mapa, lista, «E-bike», mapa).
+      map.invalidateSize({ animate: false });
       map.fitBounds(caja, { padding: [24, 24] });
     }
 
