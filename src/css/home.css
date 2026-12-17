@@ -778,6 +778,40 @@
   body.vista-mapa .finder-toolbar .activity-chip.active{ color:var(--ink); }
   body.vista-mapa .finder-toolbar .activity-chip[data-activity="senderismo"].active{ color:var(--violet); }
   body.vista-mapa .finder-toolbar .activity-chip[data-activity="bici"].active{ color:var(--teal); }
+  /* DOS PASTILLAS DE COLOR (el autor, 17 dic 2026: «A pie y e-bike no se
+     ven muy bien»; eligio la opcion B de las muestras). Dentro de la app ya
+     no esta «Todas», y sin nada elegido las dos salian apagadas, como
+     desactivadas. Ahora cada una lleva siempre su color -- el de sus
+     trazados en el mapa -- con el filo entero, y la elegida se rellena.
+     «Todas», donde sale, va en el color del texto. La fila crece de 28 a
+     44 px; los mandos del mapa bajan solos porque leen --fila-act. */
+  body.vista-mapa{ --fila-act:44px; }
+  body.vista-mapa .activity-filter{ padding:6px 14px; gap:10px; justify-content:center; }
+  body.vista-mapa .finder-toolbar .activity-chip{
+    max-width:170px; padding:0 6px; gap:6px;
+    border:1.5px solid currentColor; border-radius:999px;
+    font-size:12px; letter-spacing:.1em;
+  }
+  body.vista-mapa .finder-toolbar .activity-chip::before{ width:15px; height:15px; }
+  body.vista-mapa .finder-toolbar .activity-chip.active::after{ display:none; }
+  body.vista-mapa .finder-toolbar .activity-chip:not(.active){ background:none; color:var(--ink); }
+  body.vista-mapa .finder-toolbar .activity-chip[data-activity="senderismo"]:not(.active){ color:var(--violet); }
+  body.vista-mapa .finder-toolbar .activity-chip[data-activity="bici"]:not(.active){ color:var(--teal); }
+  body.vista-mapa .finder-toolbar .activity-chip.active{
+    color:var(--ground); background:var(--ink); border-color:var(--ink);
+  }
+  body.vista-mapa .finder-toolbar .activity-chip[data-activity="senderismo"].active{
+    color:var(--ground); background:var(--violet); border-color:var(--violet);
+  }
+  body.vista-mapa .finder-toolbar .activity-chip[data-activity="bici"].active{
+    color:var(--ground); background:var(--teal); border-color:var(--teal);
+  }
+  /* A 320, con las tres («Todas» fuera de la app) y en euskera, «GUZTIAK»
+     llegaba justo al filo: menos espaciado entre letras por debajo de 360. */
+  @media(max-width:359px){
+    body.vista-mapa .activity-filter{ padding:6px 10px; gap:8px; }
+    body.vista-mapa .finder-toolbar .activity-chip{ letter-spacing:.04em; gap:4px; }
+  }
   /* Los mandos de Leaflet (zoom, escala) y la pastilla de las capas bajan lo
      que mide la fila, que si no se los come. */
   body.vista-mapa .route-map-box:not(.ficha-pleno) .leaflet-top{ top:var(--fila-act, 28px); }
