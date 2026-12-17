@@ -247,6 +247,8 @@
 .filter-dialog .filter-reset{display:inline-flex;align-items:center;min-height:44px;}
 .filter-dialog .filter-reset:disabled{opacity:.45;cursor:default;}
 .filter-empty[hidden]{display:none;}
+/* El cajon «Navegador» de la app solo va en la barra del movil. */
+.vuelve-app{display:none;}
 @media(max-width:659px){
   #beforeYouGo{padding:0 16px; margin-top:8px; margin-bottom:8px;}
   .finder{margin-top:6px;padding:0 16px;}
@@ -330,6 +332,24 @@
   .finder-toolbar .activity-chip[data-activity="bici"]::before{ -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='5.6' cy='17.4' r='3.3'/%3E%3Ccircle cx='18.4' cy='17.4' r='3.3'/%3E%3Ccircle cx='15' cy='5' r='1.1'/%3E%3Cpath d='M12 17.4 9.2 9.2l2.9-2.9 2.9 3.9h2.8'/%3E%3C/svg%3E"); mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='5.6' cy='17.4' r='3.3'/%3E%3Ccircle cx='18.4' cy='17.4' r='3.3'/%3E%3Ccircle cx='15' cy='5' r='1.1'/%3E%3Cpath d='M12 17.4 9.2 9.2l2.9-2.9 2.9 3.9h2.8'/%3E%3C/svg%3E"); }
   .finder-toolbar .open-filters::before{ -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7h4M12 7h8M4 17h8M16 17h4'/%3E%3Ccircle cx='10' cy='7' r='2'/%3E%3Ccircle cx='14' cy='17' r='2'/%3E%3C/svg%3E"); mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7h4M12 7h8M4 17h8M16 17h4'/%3E%3Ccircle cx='10' cy='7' r='2'/%3E%3Ccircle cx='14' cy='17' r='2'/%3E%3C/svg%3E"); }
   .finder-toolbar .view-fab svg{ width:18px; height:18px; stroke-width:1.6; }
+  /* Dentro de la app Trabakutik Pro (html.en-app, lo pone filters.js) el
+     primer cajon es «Navegador», que vuelve al GPS, y «Todas» se va: se
+     vuelve a todas tocando otra vez «A pie» o «E-bike». En el navegador de
+     siempre nada de esto se ve. */
+  html.en-app .finder-toolbar .activity-chip[data-activity="all"]{ display:none; }
+  html.en-app .finder-toolbar .vuelve-app{
+    display:inline-flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
+    width:100%; min-width:0; margin:0; border:0; cursor:pointer;
+    border-radius:10px; padding:7px 2px 5px; min-height:44px;
+    font:600 9px/1 'IBM Plex Mono',monospace; letter-spacing:.11em; text-transform:uppercase;
+    color:#fff; background:#493de0;
+  }
+  html.en-app .finder-toolbar .vuelve-app::before{
+    content:""; width:18px; height:18px; flex-shrink:0; background-color:currentColor;
+    -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 11l18-8-8 18-2-8z'/%3E%3C/svg%3E") center/contain no-repeat;
+    mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 11l18-8-8 18-2-8z'/%3E%3C/svg%3E") center/contain no-repeat;
+  }
+  html.en-app body.vista-mapa .finder-toolbar{ grid-template-columns:repeat(3,1fr); }
   .finder-toolbar .activity-chip.active{
     background:none; box-shadow:none; color:var(--teal);
   }

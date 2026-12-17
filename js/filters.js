@@ -283,7 +283,37 @@
     apply();
   });
 
-  activityButtons.forEach(function(b){b.addEventListener('click',function(){state.activity=b.dataset.activity;apply();});});
+  // Dentro de la app Trabakutik Pro la barra de abajo cambia «Todas» por
+  // «Navegador», que vuelve al navegador GPS de la app. Se sabe que es la app
+  // porque esta mete el puente TrabakutikRoutes con volverAlNavegador; en un
+  // navegador normal no existe y la barra queda como siempre. Sin «Todas», se
+  // vuelve a ver todo tocando otra vez «A pie» o «E-bike». Lo pidio el autor
+  // el 17 de diciembre de 2026 (opcion A de las muestras).
+  var puenteApp = window.TrabakutikRoutes;
+  var enApp = !!(puenteApp && typeof puenteApp.volverAlNavegador === 'function');
+  activityButtons.forEach(function(b){b.addEventListener('click',function(){
+    var elegida = b.dataset.activity;
+    state.activity = (enApp && elegida !== 'all' && state.activity === elegida) ? 'all' : elegida;
+    apply();
+  });});
+  if (enApp) {
+    document.documentElement.classList.add('en-app');
+    var barraApp = finder.querySelector('.finder-toolbar');
+    var vuelveApp = document.createElement('button');
+    vuelveApp.type = 'button';
+    vuelveApp.className = 'vuelve-app';
+    vuelveApp.textContent = eu ? 'Nabigatzailea' : 'Navegador';
+    vuelveApp.addEventListener('click', function(){ puenteApp.volverAlNavegador(); });
+    if (barraApp) barraApp.insertBefore(vuelveApp, barraApp.firstChild);
+    // La app esconde su boton flotante mientras la barra lleve el suyo; en
+    // pantalla ancha la barra va arriba sin el, y entonces vuelve el flotante.
+    var avisaApp = function(){
+      if (typeof puenteApp.barraPropia !== 'function') return;
+      try { puenteApp.barraPropia(!!barraApp && getComputedStyle(vuelveApp).display !== 'none'); } catch (e) {}
+    };
+    avisaApp();
+    window.addEventListener('resize', avisaApp);
+  }
   distanceButtons.forEach(function(b){b.addEventListener('click',function(){state.distance=b.dataset.distancePreset;apply();});});
   difficulty.addEventListener('change',function(){state.difficulty=difficulty.value;apply();});
   elevation.addEventListener('change',function(){state.elevation=elevation.value;apply();});
