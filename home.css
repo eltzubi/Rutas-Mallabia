@@ -1714,6 +1714,28 @@ footer a:hover{ text-decoration:underline; }
    Las ondas no se tocan: salen del centro y no engordan el filo. */
 .masthead .aviso-boton{ animation:none; box-shadow:none; }
 .masthead .aviso-aro{ animation-name:avisoAroCabecera; }
+/* «NO SE SI SE VE CLARO QUE ES PARA PULSAR» (el autor, 17 dic 2026). En el
+   movil el boton media 19 px y no decia nada. Eligio la opcion B de las
+   muestras: el mismo boton, mas grande, con «INFO» debajo. El rotulo va
+   fuera del flujo, debajo del circulo, y el conjunto sube unos pixeles para
+   que el rotulo no pise el filo de la barra; asi la barra no crece. A lo
+   ancho solo crece el circulo, y se compensa quitando aire a su izquierda:
+   el hueco hasta «Bizkaia» era de 2 px a 344 (tabla de mas arriba). */
+@media(max-width:659px){
+  .masthead .aviso-pulso{ transform:translateY(-5px); }
+  .masthead .aviso-boton{ width:28px; height:28px; }
+  .masthead .aviso-boton svg{ width:16px; height:16px; }
+  .masthead .aviso-pulso::after{
+    content:"INFO"; position:absolute; left:50%; top:100%;
+    transform:translateX(-50%); margin-top:2px; pointer-events:none;
+    font:700 8px/1 'IBM Plex Mono',monospace; letter-spacing:.1em;
+    color:var(--violet);
+  }
+  .masthead .aviso-pulso.ya-visto::after{ color:var(--ink-dim); }
+}
+@media(max-width:479px){
+  .masthead .aviso-pulso{ margin-left:0; }
+}
 /* 44 px y no 54: desde que la insignia es lo primero de la barra, el aro
    tiene a su izquierda los 14 px del margen y nada mas. Con 54 se salia del
    filo de la barra y llegaba a tocar el borde de la pantalla. */
