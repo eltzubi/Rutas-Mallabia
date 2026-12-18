@@ -839,3 +839,29 @@
     });
   });
 })();
+
+/* Dentro de la app Trabakutik (su WebView lleva el puente TrabakutikRoutes):
+   en las fichas, la barra fija de abajo lleva «Navegador» entre Mapa y GPX, y
+   la app esconde su boton flotante mientras esa barra se vea. En pantalla
+   ancha la barra no sale y el flotante vuelve. Fuera de la app nada cambia. */
+(function(){
+  var puente = window.TrabakutikRoutes;
+  if (!puente || typeof puente.volverAlNavegador !== 'function') return;
+  var barra = document.querySelector('.quick-bar');
+  if (!barra) return;
+  var eu = (document.documentElement.lang || '').indexOf('eu') === 0;
+  var b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'quick-bar-btn quick-bar-nav';
+  b.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"' +
+    ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    '<path d="M3 11l18-8-8 18-2-8z"/></svg><span>' + (eu ? 'Nabigatzailea' : 'Navegador') + '</span>';
+  b.addEventListener('click', function(){ puente.volverAlNavegador(); });
+  barra.insertBefore(b, barra.children[1] || null);
+  function avisa(){
+    if (typeof puente.barraPropia !== 'function') return;
+    try { puente.barraPropia(getComputedStyle(barra).display !== 'none'); } catch (e) {}
+  }
+  avisa();
+  window.addEventListener('resize', avisa);
+})();
