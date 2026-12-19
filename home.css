@@ -1418,8 +1418,7 @@ footer a:hover{ text-decoration:underline; }
 
 /* Filas deslizables en el movil (19 dic 2026, opcion C; las monta
    filters.js). Solo por debajo de 660 px, que es donde la rejilla pasa a una
-   columna; de ahi para arriba no existen. Las tarjetas son la version corta:
-   foto, nombre en dos lineas y km/desnivel. */
+   columna; de ahi para arriba no existen. */
 .filas-rutas{ display:none; }
 @media (max-width:659px){
   .filas-rutas:not([hidden]){ display:block; margin:0 0 18px; }
@@ -1436,13 +1435,40 @@ footer a:hover{ text-decoration:underline; }
   .fila-tarjetas{ display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory;
     scrollbar-width:none; padding-bottom:4px; }
   .fila-tarjetas::-webkit-scrollbar{ display:none; }
-  .fila-tarjeta{ flex:0 0 calc((100% - 24px) / 2.25); scroll-snap-align:start; }
-  .fila-tarjeta .route-card-desc, .fila-tarjeta .route-card-chart, .fila-tarjeta .route-card-tags,
-  .fila-tarjeta .route-card-time, .fila-tarjeta .route-card-new{ display:none; }
-  .fila-tarjeta .route-card-body{ gap:4px; padding:10px 12px 12px; }
-  .fila-tarjeta .route-card-name{ font-size:15px; line-height:1.25; min-height:2.5em;
+  /* La tarjeta de la fila (19 dic 2026, la del grafico): foto grande con el
+     nombre, los km, el esfuerzo y el perfil de altura encima, en blanco sobre
+     un velo oscuro. Va en blanco en los dos temas porque va sobre la foto,
+     no sobre el fondo de la pagina. El mapita de la esquina no va: tapaba el
+     texto; sigue en la rejilla de «Ver todas». */
+  .fila-tarjeta{ position:relative; flex:0 0 80%; scroll-snap-align:start;
+    border:0; border-radius:20px; box-shadow:0 14px 30px -14px rgba(0,0,0,.7); }
+  .fila-tarjeta:hover{ transform:none; }
+  /* «Nueva» no llega al corazon: en euskera la fecha es larga y en un
+     movil estrecho pasa a dos lineas en vez de meterse debajo. */
+  .fila-tarjeta .route-card-new{ max-width:calc(100% - 76px); white-space:normal; line-height:1.35; }
+  /* Con 250 px de alto minimo caben dos lineas de nombre, los km y el
+     tiempo sin meterse debajo de «Nueva» tambien a 320 px. */
+  .fila-tarjeta .route-card-photo{ aspect-ratio:16/13; min-height:250px; }
+  .fila-tarjeta .route-card-shape, .fila-tarjeta .route-card-desc,
+  .fila-tarjeta .route-card-tags{ display:none; }
+  .fila-tarjeta .route-card-body{ position:absolute; inset:auto 0 0 0; gap:6px;
+    padding:48px 16px 76px; color:#fff;
+    background:linear-gradient(180deg, transparent 0, rgba(2,6,23,.55) 35%, rgba(2,6,23,.92) 100%); }
+  .fila-tarjeta .route-card-name{ font:700 22px/1.2 'Karla',sans-serif; color:#fff;
+    text-shadow:0 1px 8px rgba(0,0,0,.5);
     display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
-  .fila-tarjeta .route-card-stats{ font-size:13px; white-space:nowrap; }
+  .fila-tarjeta .route-card-stats{ font:700 15px/1.3 'Karla',sans-serif; color:#fff; white-space:nowrap; }
+  .fila-tarjeta .route-card-time{ font-size:13px; color:#e5e7eb; }
+  .fila-tarjeta .route-card-time .v{ color:#fff; }
+  .fila-tarjeta .route-card-chart{ position:absolute; left:0; right:0; bottom:0;
+    height:64px; margin:0; opacity:.6; }
+  .fila-tarjeta .route-card-chart path:first-child{ fill:rgba(255,255,255,.2); }
+  .fila-tarjeta .route-card-chart path:last-child{ stroke:#fff; }
+  .fila-esfuerzo{ display:inline-block; margin-left:10px; padding:3px 10px; border-radius:999px;
+    font:700 12px/1.4 'Karla',sans-serif; vertical-align:1px; }
+  .fila-tarjeta[data-difficulty="facil"] .fila-esfuerzo{ background:#A6FF4D; color:#0b1a03; }
+  .fila-tarjeta[data-difficulty="media"] .fila-esfuerzo{ background:#FFC94D; color:#2a1c00; }
+  .fila-tarjeta[data-difficulty="dificil"] .fila-esfuerzo{ background:#FF6B5B; color:#2a0500; }
 }
 
 

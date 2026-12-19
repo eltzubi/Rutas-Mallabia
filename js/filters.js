@@ -410,6 +410,10 @@
       botonesEsfuerzo.push(b); tira.appendChild(b);
     });
     caja.appendChild(tira);
+    var nombresEsfuerzo = {};
+    Array.prototype.forEach.call(difficulty.options, function(opt){
+      if (opt.value !== 'all') nombresEsfuerzo[opt.value] = opt.textContent.trim();
+    });
     ['senderismo', 'bici'].forEach(function(act){
       var cab = document.createElement('div');
       cab.className = 'fila-cabecera';
@@ -437,9 +441,18 @@
         copia.classList.remove('is-hidden');
         // El corazon lo pone despues app.js a todas las tarjetas, copias
         // incluidas, y va a la par con el de la rejilla (favs:change).
-        // La tarjeta de la fila mide casi la mitad de la pantalla: con
-        // «46vw» el movil se baja la talla de 450 u 800, no la de 1100.
-        copia.querySelectorAll('source[sizes], img[sizes]').forEach(function(x){ x.setAttribute('sizes', '46vw'); });
+        // La tarjeta de la fila mide el 80 % de la pantalla: con «80vw»
+        // un movil normal se baja la talla de 800, no la de 1100.
+        copia.querySelectorAll('source[sizes], img[sizes]').forEach(function(x){ x.setAttribute('sizes', '80vw'); });
+        // La pastilla del esfuerzo, con el texto del propio desplegable
+        // para que en euskera salga en euskera.
+        var est = copia.querySelector('.route-card-stats');
+        var nivel = nombresEsfuerzo[copia.dataset.difficulty];
+        if (est && nivel){
+          var pas = document.createElement('span');
+          pas.className = 'fila-esfuerzo'; pas.textContent = nivel;
+          est.appendChild(pas);
+        }
         copia.querySelectorAll('img').forEach(function(x){ x.setAttribute('loading', 'lazy'); });
         copia.__original = card;
         fila.appendChild(copia);
