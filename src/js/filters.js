@@ -388,7 +388,155 @@
   // son copias de las tarjetas de la rejilla (una ruta de las dos actividades
   // sale en las dos filas) y siguen su filtro de esfuerzo. Lo demas no cambia:
   // el ordenador (660 px o mas), el mapa, la busqueda y los demas filtros.
-  var filas = null, botonesEsfuerzo = [];
+  var filas = null, botonesEsfuerzo = [], nombresEsfuerzo = {};
+
+  /* «Desde Trabakua» (19 dic 2026): el trazado de cada ruta que sale de
+     Trabakua, todas desde el mismo punto y a escala, con aros cada 5 km.
+     Tocando cerca de una linea se elige esa ruta y sale su ficha debajo.
+     Los puntos vienen de data/rosa.json, que escribe build.py en pequeno
+     (unos kB) para no bajar data/trailhead.json en la portada. */
+  var rosa = null;
+  var SVG = 'http://www.w3.org/2000/svg';
+  function slugDe(href){ return (href || '').split('/').pop().split('?')[0].replace('.eu.html', '').replace('.html', ''); }
+  function nodo(tipo, attrs){
+    var n = document.createElementNS(SVG, tipo);
+    for (var k in attrs) n.setAttribute(k, attrs[k]);
+    return n;
+  }
+  function montaRosa(caja){
+    var url = results.dataset && results.dataset.rosa;
+    if (!url || typeof fetch !== 'function' || !document.createElementNS) return;
+    var bloque = document.createElement('div');
+    bloque.className = 'rosa'; bloque.hidden = true;
+    var cab = document.createElement('div');
+    cab.className = 'fila-cabecera';
+    var titulo = document.createElement('p');
+    titulo.className = 'fila-titulo';
+    titulo.setAttribute('role', 'heading'); titulo.setAttribute('aria-level', '2');
+    titulo.innerHTML = '<span class="fila-nombre"></span> <span class="fila-cuenta"></span>';
+    titulo.querySelector('.fila-nombre').textContent = eu ? 'Trabakutik' : 'Desde Trabakua';
+    var pista = document.createElement('span');
+    pista.className = 'rosa-pista';
+    pista.textContent = eu ? 'Ukitu marra bat' : 'Toca una línea';
+    cab.appendChild(titulo); cab.appendChild(pista);
+    var ficha = document.createElement('a');
+    ficha.className = 'rosa-ficha';
+    ficha.innerHTML = '<span class="rosa-nombre"></span><span class="rosa-datos"></span><span class="rosa-ir" aria-hidden="true">→</span>';
+    bloque.appendChild(cab);
+    caja.appendChild(bloque);
+    fetch(url).then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); }).then(function(datos){
+      var porSlug = {};
+      cards.forEach(function(c){ porSlug[slugDe(c.getAttribute('href'))] = c; });
+      // El dibujo se ajusta a donde llegan las rutas, no a un circulo
+      // entero: casi todas van al sur y al oeste, y un circulo dejaba media
+      // pantalla vacia. El aparcamiento sigue siendo el 0,0.
+      var x0 = 0, x1 = 0, y0 = 0, y1 = 0;
+      datos.t.forEach(function(t){
+        for (var i = 0; i < t[1].length; i += 2){
+          x0 = Math.min(x0, t[1][i]); x1 = Math.max(x1, t[1][i]);
+          y0 = Math.min(y0, t[1][i + 1]); y1 = Math.max(y1, t[1][i + 1]);
+        }
+      });
+      var mg = Math.max(x1 - x0, y1 - y0) * 0.05;
+      x0 -= mg; y0 -= mg; x1 += mg; y1 += mg;
+      var R = Math.max(x1 - x0, y1 - y0);
+      var dibujo = nodo('svg', { viewBox: [x0, y0, x1 - x0, y1 - y0].join(' '), class: 'rosa-dibujo', role: 'img',
+        'aria-label': eu ? 'Trabakutik abiatzen diren ibilbideen trazadura' : 'Trazado de las rutas que salen de Trabakua' });
+      for (var km = 5; km * 100 < datos.r + 500; km += 5){
+        dibujo.appendChild(nodo('circle', { cx: 0, cy: 0, r: km * 100, class: 'rosa-aro' }));
+        // La etiqueta, en la primera diagonal del aro que cae dentro.
+        var rr = km * 100, pos = null;
+        [[1, -1], [1, 1], [-1, 1], [-1, -1]].some(function(d){
+          var x = d[0] * rr * 0.7071, y = d[1] * rr * 0.7071;
+          if (x > x0 + R * 0.08 && x < x1 - R * 0.08 && y > y0 + R * 0.05 && y < y1 - R * 0.03){ pos = [x, y]; return true; }
+          return false;
+        });
+        if (!pos) continue;
+        var et = nodo('text', { x: pos[0], y: pos[1], class: 'rosa-km' });
+        et.textContent = km + ' km';
+        dibujo.appendChild(et);
+      }
+      var lineas = nodo('g', { class: 'rosa-lineas' });
+      dibujo.appendChild(lineas);
+      var rutas = [];
+      datos.t.forEach(function(t){
+        var card = porSlug[t[0]];
+        if (!card) return;
+        var p = t[1], d = 'M' + p[0] + ' ' + p[1];
+        for (var i = 2; i < p.length; i += 2) d += 'L' + p[i] + ' ' + p[i + 1];
+        var act = card.dataset.activity.split(',')[0] === 'bici' ? 'bici' : 'pie';
+        var path = nodo('path', { d: d, class: 'rosa-linea ' + act });
+        lineas.appendChild(path);
+        rutas.push({ card: card, puntos: p, path: path });
+      });
+      dibujo.appendChild(nodo('circle', { cx: 0, cy: 0, r: R * 0.022, class: 'rosa-origen' }));
+      var norte = nodo('text', { x: x1 - R * 0.04, y: y0 + R * 0.07, class: 'rosa-km rosa-n' });
+      norte.textContent = 'N';
+      dibujo.appendChild(norte);
+      bloque.appendChild(dibujo);
+      bloque.appendChild(ficha);
+      rosa = { bloque: bloque, rutas: rutas, cuenta: titulo.querySelector('.fila-cuenta'),
+               ficha: ficha, elegida: null, dibujo: dibujo, lineas: lineas };
+      dibujo.addEventListener('click', function(ev){
+        var m = dibujo.getScreenCTM && dibujo.getScreenCTM();
+        if (!m) return;
+        var pt = dibujo.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY;
+        pt = pt.matrixTransform(m.inverse());
+        var mejor = null, dmin = Infinity;
+        rosa.rutas.forEach(function(r){
+          if (r.path.style.display === 'none') return;
+          var p = r.puntos;
+          for (var i = 2; i < p.length; i += 2){
+            var d = distSegmento(pt.x, pt.y, p[i - 2], p[i - 1], p[i], p[i + 1]);
+            if (d < dmin){ dmin = d; mejor = r; }
+          }
+        });
+        // Solo si se toca cerca de una linea: 28 px de la pantalla.
+        if (mejor && dmin <= 28 / m.a) eligeRosa(mejor);
+      });
+      pintaRosa();
+    }).catch(function(){ /* sin la rosa, la portada sigue igual */ });
+  }
+  function distSegmento(px, py, ax, ay, bx, by){
+    var dx = bx - ax, dy = by - ay, l = dx * dx + dy * dy;
+    var t = l ? Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / l)) : 0;
+    return Math.hypot(px - ax - t * dx, py - ay - t * dy);
+  }
+  function eligeRosa(r){
+    if (rosa.elegida) rosa.elegida.path.classList.remove('elegida');
+    rosa.elegida = r;
+    r.path.classList.add('elegida');
+    rosa.lineas.appendChild(r.path);
+    var c = r.card, f = rosa.ficha;
+    f.href = c.getAttribute('href');
+    f.dataset.difficulty = c.dataset.difficulty;
+    f.querySelector('.rosa-nombre').textContent = c.querySelector('.route-card-name').textContent.trim();
+    var datos = f.querySelector('.rosa-datos');
+    datos.textContent = c.querySelector('.route-card-stats').textContent.trim();
+    var nivel = nombresEsfuerzo[c.dataset.difficulty];
+    if (nivel){
+      var pas = document.createElement('span');
+      pas.className = 'fila-esfuerzo'; pas.textContent = nivel;
+      datos.appendChild(pas);
+    }
+  }
+  function pintaRosa(){
+    if (!rosa) return;
+    var n = 0, primera = null;
+    rosa.rutas.forEach(function(r){
+      var ve = !r.card.classList.contains('is-hidden');
+      r.path.style.display = ve ? '' : 'none';
+      if (ve){ n++; if (!primera) primera = r; }
+    });
+    rosa.cuenta.textContent = '· ' + n;
+    rosa.bloque.hidden = !n;
+    if (!rosa.elegida || rosa.elegida.path.style.display === 'none'){
+      // La primera visible en el orden de la rejilla: la ultima que entro.
+      var orden = rosa.rutas.slice().sort(function(a, b){ return cards.indexOf(a.card) - cards.indexOf(b.card); });
+      primera = orden.filter(function(r){ return r.path.style.display !== 'none'; })[0];
+      if (primera) eligeRosa(primera);
+    }
+  }
   function etiquetaActividad(valor){
     return selectedLabel(activityButtons, 'activity', valor) || valor;
   }
@@ -410,10 +558,10 @@
       botonesEsfuerzo.push(b); tira.appendChild(b);
     });
     caja.appendChild(tira);
-    var nombresEsfuerzo = {};
     Array.prototype.forEach.call(difficulty.options, function(opt){
       if (opt.value !== 'all') nombresEsfuerzo[opt.value] = opt.textContent.trim();
     });
+    montaRosa(caja);
     ['senderismo', 'bici'].forEach(function(act){
       var cab = document.createElement('div');
       cab.className = 'fila-cabecera';
@@ -475,6 +623,7 @@
       var on = b.dataset.esfuerzo === state.difficulty;
       b.classList.toggle('active', on); b.setAttribute('aria-pressed', String(on));
     });
+    pintaRosa();
     filas.querySelectorAll('.fila-tarjetas').forEach(function(fila){
       var n = 0;
       Array.prototype.forEach.call(fila.children, function(copia){

@@ -1464,6 +1464,31 @@ footer a:hover{ text-decoration:underline; }
     height:64px; margin:0; opacity:.6; }
   .fila-tarjeta .route-card-chart path:first-child{ fill:rgba(255,255,255,.2); }
   .fila-tarjeta .route-card-chart path:last-child{ stroke:#fff; }
+  /* «Desde Trabakua»: la rosa de trazados (filters.js, montaRosa). */
+  .rosa[hidden]{ display:none; }
+  .rosa .fila-cabecera{ margin-bottom:4px; }
+  .rosa-pista{ font:500 12px 'IBM Plex Mono',monospace; color:var(--ink-dim); }
+  .rosa-dibujo{ display:block; width:100%; max-width:440px; height:auto; margin:0 auto; cursor:pointer;
+    -webkit-tap-highlight-color:transparent; }
+  .rosa-aro{ fill:none; stroke:var(--line); stroke-width:1; vector-effect:non-scaling-stroke; }
+  .rosa-km{ font:500 70px 'IBM Plex Mono',monospace; fill:var(--ink-dim); text-anchor:middle;
+    paint-order:stroke; stroke:var(--ground); stroke-width:4px; }
+  .rosa-n{ text-anchor:middle; }
+  .rosa-linea{ fill:none; stroke-width:1.3; stroke-linejoin:round; stroke-linecap:round;
+    vector-effect:non-scaling-stroke; opacity:.45; }
+  .rosa-linea.pie{ stroke:var(--violet); }
+  .rosa-linea.bici{ stroke:var(--teal); }
+  .rosa-linea.elegida{ stroke:var(--ink); stroke-width:3; opacity:1; }
+  .rosa-origen{ fill:var(--ink); }
+  .rosa-ficha{ display:grid; grid-template-columns:1fr auto; gap:4px 12px; align-items:center;
+    margin:6px 0 0; padding:14px 16px; border:1px solid var(--line); border-radius:16px;
+    background:var(--ground-raised); color:var(--ink); text-decoration:none; }
+  .rosa-nombre{ font:700 17px/1.25 'Karla',sans-serif; }
+  .rosa-datos{ grid-column:1; font:600 14px 'Karla',sans-serif; color:var(--ink-dim); }
+  .rosa-ir{ grid-column:2; grid-row:1 / span 2; font-size:22px; color:var(--link); }
+  .rosa-ficha[data-difficulty="facil"] .fila-esfuerzo{ background:#A6FF4D; color:#0b1a03; }
+  .rosa-ficha[data-difficulty="media"] .fila-esfuerzo{ background:#FFC94D; color:#2a1c00; }
+  .rosa-ficha[data-difficulty="dificil"] .fila-esfuerzo{ background:#FF6B5B; color:#2a0500; }
   .fila-esfuerzo{ display:inline-block; margin-left:10px; padding:3px 10px; border-radius:999px;
     font:700 12px/1.4 'Karla',sans-serif; vertical-align:1px; }
   .fila-tarjeta[data-difficulty="facil"] .fila-esfuerzo{ background:#A6FF4D; color:#0b1a03; }

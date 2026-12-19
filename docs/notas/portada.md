@@ -270,3 +270,20 @@ tiempo) y eligió **la del gráfico (C)**:
   Erraza/Ertaina/Zaila), el tiempo a pie y el **perfil de altura** abajo.
 - Sin el mapita de la esquina: tapaba el texto. En la rejilla sigue.
 - «Nueva» no llega al corazón: en euskera la fecha es larga y a 320 px pasa a dos líneas.
+
+## «Desde Trabakua» en el móvil (19 diciembre 2026)
+
+Una de cuatro ideas de una lámina (Cordillera, Desde Trabakua, Esfuerzo, La de hoy); el autor eligió esta. Va
+dentro del bloque de filas, debajo de Todas/Fácil/Media/Difícil y encima de «A pie»:
+
+- El trazado real de las rutas que **empiezan a menos de 1,5 km del aparcamiento** (64 de 82), todas desde el
+  mismo punto, con aros cada 5 km y la N. Verde a pie, naranja en bici; la elegida, en blanco y gruesa.
+- **Tocar cerca de una línea** (28 px) elige la ruta más cercana y sale su ficha debajo (nombre, km, desnivel,
+  pastilla de esfuerzo, enlace). Al entrar sale elegida la primera en el orden de la rejilla: la última que entró.
+- El esfuerzo de arriba también filtra la rosa (con Difícil, 23).
+- El dibujo se ajusta a donde llegan las rutas, no a un círculo entero: casi todas van al sur y al oeste.
+- **Los puntos salen de `data/rosa.json`, que escribe `build.py` (`escribe_rosa`)** desde `data/trailhead.json`:
+  decenas de metros respecto al aparcamiento, recortados a 30 m. 61 kB (21 kB comprimido). La portada **no** baja
+  `trailhead.json` (casi 600 kB) por esto; el test «la portada no se baja los tracks…» sigue pasando. Lleva su
+  `?v=` como los tracks (`data-rosa` en `#routeResults`, `add_data_cache_busting`).
+- Textos en euskera puestos por Claude, pendientes de que el autor los mire: «Trabakutik» y «Ukitu marra bat».

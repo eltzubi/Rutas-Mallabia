@@ -861,6 +861,58 @@ def escribe_rutas(cards):
     print(f"wrote {ruta} ({len(cuerpo)} bytes)")
 
 
+# La rosa de la portada del movil («Desde Trabakua», 19 dic 2026): el
+# trazado de cada ruta que sale de Trabakua, todas desde el mismo punto. Sale
+# de data/trailhead.json, pero la portada no puede pedir ese fichero (son
+# casi 600 kB y solo se baja al abrir el mapa), asi que aqui se escribe uno
+# pequeno: puntos en decenas de metros respecto al aparcamiento, recortados
+# a 30 m, que a ese tamano de dibujo no se ven.
+ROSA_RADIO_SALIDA = 1.5   # km: la que empieza mas lejos no «sale de Trabakua»
+ROSA_TOLERANCIA = 3       # decenas de metros
+
+
+def _simplifica(pts, tol):
+    if len(pts) < 3:
+        return pts
+    ax, ay = pts[0]; bx, by = pts[-1]
+    dx, dy = bx - ax, by - ay
+    largo = math.hypot(dx, dy)
+    peor, idx = -1, 0
+    for i in range(1, len(pts) - 1):
+        px, py = pts[i]
+        if largo == 0:
+            dist = math.hypot(px - ax, py - ay)
+        else:
+            dist = abs(dy * px - dx * py + bx * ay - by * ax) / largo
+        if dist > peor:
+            peor, idx = dist, i
+    if peor <= tol:
+        return [pts[0], pts[-1]]
+    return _simplifica(pts[:idx + 1], tol)[:-1] + _simplifica(pts[idx:], tol)
+
+
+def escribe_rosa():
+    with open(os.path.join(ROOT, "data", "trailhead.json")) as f:
+        lat0, lon0 = json.load(f)["marker"]["at"]
+    kx = 111.32 * math.cos(math.radians(lat0))
+    ky = 110.57
+    rutas, radio = [], 0
+    for t in _trailhead():
+        pts = [(round((lo - lon0) * kx * 100), round(-(la - lat0) * ky * 100))
+               for la, lo in t["points"]]
+        if not pts or math.hypot(*pts[0]) > ROSA_RADIO_SALIDA * 100:
+            continue
+        pts = _simplifica(pts, ROSA_TOLERANCIA)
+        radio = max(radio, max(math.hypot(x, y) for x, y in pts))
+        rutas.append([route_slug(t["href"]), [v for p in pts for v in p]])
+    datos = {"r": math.ceil(radio), "t": rutas}
+    ruta = os.path.join(ROOT, "data", "rosa.json")
+    cuerpo = json.dumps(datos, separators=(",", ":"))
+    with open(ruta, "w", encoding="utf-8") as f:
+        f.write(cuerpo)
+    print(f"wrote {ruta} ({len(cuerpo)} bytes, {len(rutas)} rutas)")
+
+
 def add_mis_rutas(page_html, lang):
     """El panel «Lo mio», en la barra de todas las paginas.
 
@@ -1296,7 +1348,7 @@ def add_data_cache_busting(page_html):
                 _data_versions[path] = hashlib.sha256(f.read()).hexdigest()[:8]
         return f'{attr}="{path}?v={_data_versions[path]}"'
 
-    return re.sub(r'(data-map-src|data-track)="(data/[\w.\-]+\.json)"', repl, page_html)
+    return re.sub(r'(data-map-src|data-track|data-rosa)="(data/[\w.\-]+\.json)"', repl, page_html)
 
 
 def sync_trailhead_colors(cards):
@@ -1359,6 +1411,7 @@ def main():
 
     cards = {lang: home_cards(src_suffix) for lang, (src_suffix, _) in LANGS.items()}
     sync_trailhead_colors(cards["es"])
+    escribe_rosa()
 
     for lang, (src_suffix, out_suffix) in LANGS.items():
         for name in PAGES:
