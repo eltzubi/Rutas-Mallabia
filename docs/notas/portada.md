@@ -271,25 +271,27 @@ tiempo) y eligió **la del gráfico (C)**:
 - Sin el mapita de la esquina: tapaba el texto. En la rejilla sigue.
 - «Nueva» no llega al corazón: en euskera la fecha es larga y a 320 px pasa a dos líneas.
 
-## «Alrededor de Trabakua» en el móvil (19 diciembre 2026)
+## «Elige un monte» en el móvil (19 diciembre 2026)
 
-Una de cuatro ideas de una lámina (Cordillera, Desde Trabakua, Esfuerzo, La de hoy); el autor eligió «Desde
-Trabakua». Va dentro del bloque de filas, debajo de Todas/Fácil/Media/Difícil y encima de «A pie»:
+Sustituye a «Alrededor de Trabakua» (la rosa de trazados, 81 rutas, que estuvo unas horas). El autor pidió «más
+propuestas, ideas poco novedosas» y luego «elige un monte, saca ideas de ahí». Va en el mismo sitio: dentro del
+bloque de filas, debajo de Todas/Fácil/Media/Difícil y encima de «A pie».
 
-- El trazado real de las rutas **a escala, con el aparcamiento de Trabakua en el centro**, aros cada 5 km y la N.
-  Verde a pie, naranja en bici; la elegida, en blanco y gruesa.
-- **Primero salió con 64** (las que empiezan a menos de 1,5 km) y el título «Desde Trabakua». El autor preguntó
-  «¿solo?» y eligió **81 con el título «Alrededor de Trabakua»**: entran todas las que pasan a menos de 12 km
-  (`ROSA_RADIO` en `build.py`), salgan de donde salgan. **Fuera queda Uguna–Otzarreta**, que sale de Barazar a
-  21 km y obligaría a dibujar todo a la mitad.
-- **Tocar cerca de una línea** (28 px) elige la ruta más cercana y sale su ficha debajo (nombre, km, desnivel,
-  pastilla de esfuerzo, enlace). Al entrar sale elegida la primera en el orden de la rejilla: la última que entró.
-  En el centro, donde se amontonan, el dedo elige la más cercana y no siempre la que se quería.
-- El esfuerzo de arriba también filtra la rosa.
-- El dibujo se ajusta a donde llegan las rutas, no a un círculo entero. La pista («Toca una línea») va debajo del
-  título, que es largo.
-- **Los puntos salen de `data/rosa.json`, que escribe `build.py` (`escribe_rosa`)** desde `data/trailhead.json`:
-  decenas de metros respecto al aparcamiento, recortados a 30 m (72 kB, ~25 kB comprimido). La portada **no** baja
-  `trailhead.json` (casi 600 kB) por esto; el test «la portada no se baja los tracks…» sigue pasando. Lleva su
-  `?v=` como los tracks (`data-rosa` en `#routeResults`, `add_data_cache_busting`).
-- Textos en euskera puestos por Claude, pendientes de que el autor los mire: «Trabakua inguruan» y «Ukitu marra bat».
+- **El horizonte que se ve desde Trabakua, 360°, deslizable con el dedo**. Cada monte que toca alguna ruta es un
+  punto a su altura y en su rumbo real; la silueta que los une **es dibujada** (curvas suaves), no el terreno real.
+- **El cielo cambia con la hora** (día, ocaso, noche) y **el sol sale en su sitio** (azimut y altura calculados en
+  el navegador, fórmulas de NOAA, hora de Madrid). Debajo del título: «El sol se pone a las HH:MM tras X», donde X es
+  el monte más cercano al punto de la puesta; de noche, la hora del amanecer.
+- **Tocar** elige el monte más cercano al dedo; debajo sale su ficha: altura, distancia y dirección desde Trabakua,
+  cuántas rutas suben y las 4 primeras (con «Ver las N ↓»). Al entrar sale elegido el más alto (Oiz), centrado.
+- El esfuerzo de arriba también filtra: los montes sin rutas de ese esfuerzo se apagan; si no queda ninguno, el
+  bloque se oculta.
+- **Datos: `data/montes.json` (~7 kB), lo escribe `build.py` (`escribe_montes`)** con las cimas de
+  `scripts/osm/pois.json` (OSM, `natural=peak` con altura). Una ruta «sube» un monte si su track pasa a menos de
+  120 m (`MONTE_TOCA_M`); cimas del mismo nombre o a menos de 300 m se juntan. La portada sigue **sin** bajar
+  `trailhead.json`; lleva su `?v=` (`data-montes` en `#routeResults`).
+- **Nombres**: `MONTE_NOMBRE` en `build.py` cambia el nombre de OSM por el que usan los títulos de la web (Oizgana →
+  Oiz, Zengotitagana → Zengotitagane, Axmakurra → Axmakur, Eguarbitza → Egoarbitza, Santamarinazar/Santamariñazar →
+  Santamañazar, Astarloako atxa → Astarloko Atxa). Puesto por Claude, **pendiente de que el autor lo mire**.
+- Textos en euskera puestos por Claude, pendientes de revisión: «Aukeratu mendi bat», «N ibilbidek igotzen dute»,
+  «Guztiak ikusi», «Eguzkia HH:MMetan sartzen da, X atzean», «Egunsentia:», las direcciones y I/E/H/M.

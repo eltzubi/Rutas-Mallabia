@@ -861,59 +861,77 @@ def escribe_rutas(cards):
     print(f"wrote {ruta} ({len(cuerpo)} bytes)")
 
 
-# La rosa de la portada del movil (19 dic 2026): el trazado de cada ruta
-# alrededor de Trabakua, a escala y con el aparcamiento en el centro. Sale
-# de data/trailhead.json, pero la portada no puede pedir ese fichero (son
-# casi 600 kB y solo se baja al abrir el mapa), asi que aqui se escribe uno
-# pequeno: puntos en decenas de metros respecto al aparcamiento, recortados
-# a 30 m, que a ese tamano de dibujo no se ven.
-# Desde el mismo dia, «Alrededor de Trabakua»: entran todas las que pasan a
-# menos de 12 km, salgan de donde salgan. Se queda fuera Uguna-Otzarreta, que
-# sale de Barazar a 21 km y obligaria a dibujar todo a la mitad.
-ROSA_RADIO = 12           # km
-ROSA_TOLERANCIA = 3       # decenas de metros
+# «Elige un monte» (portada del movil, 19 dic 2026; sustituye a la rosa de
+# trazados del mismo dia): las cimas por las que pasa alguna ruta, con su
+# altura y su rumbo desde el aparcamiento de Trabakua. Salen de la copia de
+# OpenStreetMap que ya usa la web (scripts/osm/pois.json) y de los tracks de
+# data/trailhead.json. La portada no puede pedir trailhead.json (casi 600 kB),
+# asi que aqui se escribe uno pequeno con lo justo.
+MONTE_TOCA_M = 120        # una ruta «sube» a una cima si pasa a menos de esto
+MONTE_MISMA_M = 300       # dos cimas mas cerca que esto son la misma (OSM duplica)
+# Nombres de OSM que no son los que usa la web en los titulos de sus rutas:
+# se pone el de la web. Pendiente de que el autor repase la lista.
+MONTE_NOMBRE = {
+    "Oizgana": "Oiz",
+    "Zengotitagana": "Zengotitagane",
+    "Axmakurra": "Axmakur",
+    "Eguarbitza": "Egoarbitza",
+    "Santamarinazar": "Santamañazar",
+    "Santamariñazar": "Santamañazar",
+    "Astarloako atxa": "Astarloko Atxa",
+}
 
 
-def _simplifica(pts, tol):
-    if len(pts) < 3:
-        return pts
-    ax, ay = pts[0]; bx, by = pts[-1]
-    dx, dy = bx - ax, by - ay
-    largo = math.hypot(dx, dy)
-    peor, idx = -1, 0
-    for i in range(1, len(pts) - 1):
-        px, py = pts[i]
-        if largo == 0:
-            dist = math.hypot(px - ax, py - ay)
-        else:
-            dist = abs(dy * px - dx * py + bx * ay - by * ax) / largo
-        if dist > peor:
-            peor, idx = dist, i
-    if peor <= tol:
-        return [pts[0], pts[-1]]
-    return _simplifica(pts[:idx + 1], tol)[:-1] + _simplifica(pts[idx:], tol)
-
-
-def escribe_rosa():
+def escribe_montes():
     with open(os.path.join(ROOT, "data", "trailhead.json")) as f:
         lat0, lon0 = json.load(f)["marker"]["at"]
-    kx = 111.32 * math.cos(math.radians(lat0))
-    ky = 110.57
-    rutas, radio = [], 0
-    for t in _trailhead():
-        pts = [(round((lo - lon0) * kx * 100), round(-(la - lat0) * ky * 100))
-               for la, lo in t["points"]]
-        if not pts or min(math.hypot(x, y) for x, y in pts) > ROSA_RADIO * 100:
+    with open(os.path.join(ROOT, "scripts", "osm", "pois.json")) as f:
+        elementos = json.load(f)["elements"]
+    tracks = _trailhead()
+    cimas = []
+    for e in elementos:
+        t = e.get("tags", {})
+        if t.get("natural") != "peak" or not t.get("name") or "lat" not in e:
             continue
-        pts = _simplifica(pts, ROSA_TOLERANCIA)
-        radio = max(radio, max(math.hypot(x, y) for x, y in pts))
-        rutas.append([route_slug(t["href"]), [v for p in pts for v in p]])
-    datos = {"r": math.ceil(radio), "t": rutas}
-    ruta = os.path.join(ROOT, "data", "rosa.json")
-    cuerpo = json.dumps(datos, separators=(",", ":"))
+        try:
+            ele = round(float(t.get("ele", "").replace(",", ".").split()[0]))
+        except (ValueError, IndexError):
+            continue
+        punto = (e["lat"], e["lon"])
+        rutas = [route_slug(tr["href"]) for tr in tracks
+                 if any(_metros(punto, q) < MONTE_TOCA_M for q in tr["points"])]
+        if rutas:
+            cimas.append({"n": MONTE_NOMBRE.get(t["name"], t["name"]), "e": ele,
+                          "p": punto, "r": rutas})
+    # Duplicados de OSM: se queda la que tocan mas rutas (y si empatan, la alta).
+    cimas.sort(key=lambda c: (-len(c["r"]), -c["e"]))
+    unicas = []
+    for c in cimas:
+        igual = next((u for u in unicas if u["n"] == c["n"]
+                      or _metros(c["p"], u["p"]) <= MONTE_MISMA_M), None)
+        if igual is None:
+            unicas.append(c)
+        elif igual["n"] == c["n"]:
+            # El mismo nombre en dos puntos (Santamañazar): una sola cima,
+            # con las rutas de las dos.
+            igual["r"] += [r for r in c["r"] if r not in igual["r"]]
+    origen = (lat0, lon0)
+    salida = []
+    for c in unicas:
+        la, lo = c["p"]
+        dy = (la - lat0) * 110.57
+        dx = (lo - lon0) * 111.32 * math.cos(math.radians(lat0))
+        salida.append({"n": c["n"], "e": c["e"],
+                       "d": round(_metros(origen, c["p"]) / 1000, 1),
+                       "b": round(math.degrees(math.atan2(dx, dy)) % 360, 1),
+                       "r": c["r"]})
+    salida.sort(key=lambda c: c["b"])
+    datos = {"lat": lat0, "lon": lon0, "c": salida}
+    ruta = os.path.join(ROOT, "data", "montes.json")
+    cuerpo = json.dumps(datos, ensure_ascii=False, separators=(",", ":"))
     with open(ruta, "w", encoding="utf-8") as f:
         f.write(cuerpo)
-    print(f"wrote {ruta} ({len(cuerpo)} bytes, {len(rutas)} rutas)")
+    print(f"wrote {ruta} ({len(cuerpo)} bytes, {len(salida)} cimas)")
 
 
 def add_mis_rutas(page_html, lang):
@@ -1351,7 +1369,7 @@ def add_data_cache_busting(page_html):
                 _data_versions[path] = hashlib.sha256(f.read()).hexdigest()[:8]
         return f'{attr}="{path}?v={_data_versions[path]}"'
 
-    return re.sub(r'(data-map-src|data-track|data-rosa)="(data/[\w.\-]+\.json)"', repl, page_html)
+    return re.sub(r'(data-map-src|data-track|data-montes)="(data/[\w.\-]+\.json)"', repl, page_html)
 
 
 def sync_trailhead_colors(cards):
@@ -1414,7 +1432,7 @@ def main():
 
     cards = {lang: home_cards(src_suffix) for lang, (src_suffix, _) in LANGS.items()}
     sync_trailhead_colors(cards["es"])
-    escribe_rosa()
+    escribe_montes()
 
     for lang, (src_suffix, out_suffix) in LANGS.items():
         for name in PAGES:

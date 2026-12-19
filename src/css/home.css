@@ -1464,32 +1464,56 @@ footer a:hover{ text-decoration:underline; }
     height:64px; margin:0; opacity:.6; }
   .fila-tarjeta .route-card-chart path:first-child{ fill:rgba(255,255,255,.2); }
   .fila-tarjeta .route-card-chart path:last-child{ stroke:#fff; }
-  /* «Alrededor de Trabakua»: la rosa de trazados (filters.js, montaRosa). */
-  .rosa[hidden]{ display:none; }
-  /* El titulo es largo: la pista va debajo, no al lado. */
-  .rosa .fila-cabecera{ flex-direction:column; align-items:flex-start; gap:2px; margin-bottom:4px; }
-  .rosa-pista{ font:500 12px 'IBM Plex Mono',monospace; color:var(--ink-dim); }
-  .rosa-dibujo{ display:block; width:100%; max-width:440px; height:auto; margin:0 auto; cursor:pointer;
-    -webkit-tap-highlight-color:transparent; }
-  .rosa-aro{ fill:none; stroke:var(--line); stroke-width:1; vector-effect:non-scaling-stroke; }
-  .rosa-km{ font:500 70px 'IBM Plex Mono',monospace; fill:var(--ink-dim); text-anchor:middle;
-    paint-order:stroke; stroke:var(--ground); stroke-width:4px; }
-  .rosa-n{ text-anchor:middle; }
-  .rosa-linea{ fill:none; stroke-width:1.3; stroke-linejoin:round; stroke-linecap:round;
-    vector-effect:non-scaling-stroke; opacity:.45; }
-  .rosa-linea.pie{ stroke:var(--violet); }
-  .rosa-linea.bici{ stroke:var(--teal); }
-  .rosa-linea.elegida{ stroke:var(--ink); stroke-width:3; opacity:1; }
-  .rosa-origen{ fill:var(--ink); }
-  .rosa-ficha{ display:grid; grid-template-columns:1fr auto; gap:4px 12px; align-items:center;
-    margin:6px 0 0; padding:14px 16px; border:1px solid var(--line); border-radius:16px;
-    background:var(--ground-raised); color:var(--ink); text-decoration:none; }
-  .rosa-nombre{ font:700 17px/1.25 'Karla',sans-serif; }
-  .rosa-datos{ grid-column:1; font:600 14px 'Karla',sans-serif; color:var(--ink-dim); }
-  .rosa-ir{ grid-column:2; grid-row:1 / span 2; font-size:22px; color:var(--link); }
-  .rosa-ficha[data-difficulty="facil"] .fila-esfuerzo{ background:#A6FF4D; color:#0b1a03; }
-  .rosa-ficha[data-difficulty="media"] .fila-esfuerzo{ background:#FFC94D; color:#2a1c00; }
-  .rosa-ficha[data-difficulty="dificil"] .fila-esfuerzo{ background:#FF6B5B; color:#2a0500; }
+  /* «Elige un monte»: el horizonte desde Trabakua (filters.js, montaMonte).
+     El cielo y la ficha van en sus propios colores, no en los del tema: el
+     cielo es cielo de dia, de atardecer o de noche, haya tema claro u oscuro. */
+  .monte[hidden]{ display:none; }
+  .monte{ border-radius:22px; overflow:hidden; background:#0a0f1d; color:#fff; margin:6px 0 4px; }
+  .monte-cabecera{ flex-direction:column; align-items:flex-start; gap:2px; margin:0; padding:16px 16px 0; }
+  .monte .fila-titulo{ color:#fff; }
+  .monte-sol{ font:500 12px 'IBM Plex Mono',monospace; color:#fde68a; }
+  .monte-cielo{ background:linear-gradient(180deg,#1d4ed8 0%,#60a5fa 55%,#bfdbfe 80%); }
+  .monte-cielo[data-fase="ocaso"]{ background:linear-gradient(180deg,#5b4170 0%,#c2607a 40%,#f59e5b 65%,#fcd9a0 80%); }
+  .monte-cielo[data-fase="noche"]{ background:linear-gradient(180deg,#020617 0%,#0f1b3d 60%,#1e2a52 80%); }
+  .monte:has(.monte-cielo[data-fase="dia"]) .monte-cabecera{ background:#1d4ed8; }
+  .monte:has(.monte-cielo[data-fase="ocaso"]) .monte-cabecera{ background:#5b4170; }
+  .monte:has(.monte-cielo[data-fase="noche"]) .monte-cabecera{ background:#020617; }
+  .monte-giro{ overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+  .monte-giro::-webkit-scrollbar{ display:none; }
+  .monte-dibujo{ display:block; width:1800px; height:auto; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+  .monte-tierra{ fill:#0a0f1d; stroke:rgba(255,255,255,.3); stroke-width:2; }
+  .monte-halo{ fill:#fde68a; opacity:.35; filter:blur(18px); }
+  .monte-cielo[data-fase="noche"] .monte-halo{ opacity:0; }
+  .monte-astro{ fill:#fff7d6; }
+  .monte-card{ font:500 20px 'IBM Plex Mono',monospace; fill:#94a3b8; text-anchor:middle; }
+  .monte-punto{ fill:#fff; }
+  .monte-palo{ stroke:rgba(255,255,255,.55); stroke-width:2; }
+  .monte-cima:not(.con-nombre) .monte-palo{ display:none; }
+  .monte-etiqueta{ font:700 22px 'Karla',sans-serif; fill:#fff; text-anchor:middle;
+    paint-order:stroke; stroke:rgba(10,15,29,.55); stroke-width:5px; }
+  .monte-cima.apagada{ opacity:.25; }
+  .monte-cima.elegida .monte-punto{ fill:#fde68a; r:11; }
+  .monte-cima.elegida .monte-palo{ display:inline; stroke:#fde68a; stroke-width:4; }
+  .monte-cima.elegida .monte-etiqueta{ fill:#fde68a; font-size:30px; }
+  .monte-ficha{ padding:14px 16px 16px; }
+  .monte-nombre{ margin:0; display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 10px; }
+  .monte-nombre b{ font:800 28px/1.1 'Karla',sans-serif; }
+  .monte-nombre span{ font:600 13px 'IBM Plex Mono',monospace; color:#fde68a; }
+  .monte-cuenta{ margin:8px 0 2px; font:600 12px 'IBM Plex Mono',monospace; letter-spacing:.06em;
+    text-transform:uppercase; color:#94a3b8; }
+  .monte-rutas{ list-style:none; margin:0; padding:0; }
+  .monte-ruta{ display:grid; grid-template-columns:1fr auto; gap:2px 10px; align-items:center;
+    padding:10px 0 10px 12px; border-top:1px solid rgba(255,255,255,.08); color:#fff; text-decoration:none;
+    border-left:3px solid var(--violet); }
+  .monte-ruta[data-act="bici"]{ border-left-color:var(--teal); }
+  .monte-ruta-nombre{ font:700 15px/1.25 'Karla',sans-serif; }
+  .monte-ruta-datos{ grid-column:1; font:500 12px 'IBM Plex Mono',monospace; color:#94a3b8; }
+  .monte-ruta .fila-esfuerzo{ grid-column:2; grid-row:1 / span 2; margin:0; }
+  .monte-ruta[data-difficulty="facil"] .fila-esfuerzo{ background:#A6FF4D; color:#0b1a03; }
+  .monte-ruta[data-difficulty="media"] .fila-esfuerzo{ background:#FFC94D; color:#2a1c00; }
+  .monte-ruta[data-difficulty="dificil"] .fila-esfuerzo{ background:#FF6B5B; color:#2a0500; }
+  .monte-mas{ margin-top:8px; border:0; background:none; padding:6px 0; cursor:pointer;
+    font:600 14px 'Karla',sans-serif; color:#fde68a; }
   .fila-esfuerzo{ display:inline-block; margin-left:10px; padding:3px 10px; border-radius:999px;
     font:700 12px/1.4 'Karla',sans-serif; vertical-align:1px; }
   .fila-tarjeta[data-difficulty="facil"] .fila-esfuerzo{ background:#A6FF4D; color:#0b1a03; }

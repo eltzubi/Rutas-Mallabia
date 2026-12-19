@@ -390,152 +390,210 @@
   // el ordenador (660 px o mas), el mapa, la busqueda y los demas filtros.
   var filas = null, botonesEsfuerzo = [], nombresEsfuerzo = {};
 
-  /* «Alrededor de Trabakua» (19 dic 2026): el trazado de cada ruta a
-     escala, con el aparcamiento en el centro y aros cada 5 km.
-     Tocando cerca de una linea se elige esa ruta y sale su ficha debajo.
-     Los puntos vienen de data/rosa.json, que escribe build.py en pequeno
-     (unos kB) para no bajar data/trailhead.json en la portada. */
-  var rosa = null;
+  /* «Elige un monte» (19 dic 2026; ocupa el sitio de la rosa de trazados):
+     el horizonte que se ve desde Trabakua, con cada cima por la que pasa
+     alguna ruta en su rumbo real y a su altura real. La silueta entre cima y
+     cima es un dibujo, no el terreno. El sol va donde esta ahora (se calcula
+     aqui, sin pedir nada fuera) y el cielo cambia con la hora. Tocando una
+     cima salen las rutas que suben a ella. Los datos vienen de
+     data/montes.json, que escribe build.py (escribe_montes). */
+  var monte = null;
   var SVG = 'http://www.w3.org/2000/svg';
+  var GRADO = 10, ALTO = 420, SUELO = 330;       // unidades del dibujo
   function slugDe(href){ return (href || '').split('/').pop().split('?')[0].replace('.eu.html', '').replace('.html', ''); }
   function nodo(tipo, attrs){
     var n = document.createElementNS(SVG, tipo);
     for (var k in attrs) n.setAttribute(k, attrs[k]);
     return n;
   }
-  function montaRosa(caja){
-    var url = results.dataset && results.dataset.rosa;
+  function yDe(ele){ return SUELO - (ele - 250) / 800 * 250; }
+  // Posicion del sol (formulas de la NOAA; un minuto de error sobra para
+  // esto): azimut y altura en grados, y salida y puesta en minutos UTC.
+  function sol(fecha, lat, lon){
+    var rad = Math.PI / 180;
+    var dia = Math.floor((fecha - Date.UTC(fecha.getUTCFullYear(), 0, 1)) / 864e5) + 1;
+    var horaUTC = fecha.getUTCHours() + fecha.getUTCMinutes() / 60;
+    var g = 2 * Math.PI / 365 * (dia - 1 + (horaUTC - 12) / 24);
+    var eq = 229.18 * (0.000075 + 0.001868 * Math.cos(g) - 0.032077 * Math.sin(g) - 0.014615 * Math.cos(2 * g) - 0.040849 * Math.sin(2 * g));
+    var dec = 0.006918 - 0.399912 * Math.cos(g) + 0.070257 * Math.sin(g) - 0.006758 * Math.cos(2 * g) + 0.000907 * Math.sin(2 * g) - 0.002697 * Math.cos(3 * g) + 0.00148 * Math.sin(3 * g);
+    var ha = ((horaUTC * 60 + eq + 4 * lon) / 4 - 180) * rad;
+    var cosz = Math.sin(lat * rad) * Math.sin(dec) + Math.cos(lat * rad) * Math.cos(dec) * Math.cos(ha);
+    var zen = Math.acos(Math.max(-1, Math.min(1, cosz)));
+    var a = Math.acos(Math.max(-1, Math.min(1, (Math.sin(lat * rad) * Math.cos(zen) - Math.sin(dec)) / (Math.cos(lat * rad) * Math.sin(zen))))) / rad;
+    var az = ha > 0 ? (a + 180) % 360 : (540 - a) % 360;
+    var arco = Math.acos(Math.cos(90.833 * rad) / (Math.cos(lat * rad) * Math.cos(dec)) - Math.tan(lat * rad) * Math.tan(dec)) / rad;
+    var medio = 720 - 4 * lon - eq;
+    return { az: az, alt: 90 - zen / rad, sale: medio - 4 * arco, pone: medio + 4 * arco,
+             azPuesta: 360 - Math.acos(Math.sin(dec) / Math.cos(lat * rad)) / rad };
+  }
+  function horaLocal(minUTC, fecha){
+    var d = new Date(Date.UTC(fecha.getUTCFullYear(), fecha.getUTCMonth(), fecha.getUTCDate()) + minUTC * 6e4);
+    return d.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: 'Europe/Madrid' });
+  }
+  function rumbo(b){
+    var es = ['al norte', 'al nordeste', 'al este', 'al sureste', 'al sur', 'al suroeste', 'al oeste', 'al noroeste'];
+    var ek = ['iparraldera', 'ipar-ekialdera', 'ekialdera', 'hego-ekialdera', 'hegoaldera', 'hego-mendebaldera', 'mendebaldera', 'ipar-mendebaldera'];
+    return (eu ? ek : es)[Math.round(b / 45) % 8];
+  }
+  function montaMonte(caja){
+    var url = results.dataset && results.dataset.montes;
     if (!url || typeof fetch !== 'function' || !document.createElementNS) return;
     var bloque = document.createElement('div');
-    bloque.className = 'rosa'; bloque.hidden = true;
-    var cab = document.createElement('div');
-    cab.className = 'fila-cabecera';
-    var titulo = document.createElement('p');
-    titulo.className = 'fila-titulo';
-    titulo.setAttribute('role', 'heading'); titulo.setAttribute('aria-level', '2');
-    titulo.innerHTML = '<span class="fila-nombre"></span> <span class="fila-cuenta"></span>';
-    titulo.querySelector('.fila-nombre').textContent = eu ? 'Trabakua inguruan' : 'Alrededor de Trabakua';
-    var pista = document.createElement('span');
-    pista.className = 'rosa-pista';
-    pista.textContent = eu ? 'Ukitu marra bat' : 'Toca una línea';
-    cab.appendChild(titulo); cab.appendChild(pista);
-    var ficha = document.createElement('a');
-    ficha.className = 'rosa-ficha';
-    ficha.innerHTML = '<span class="rosa-nombre"></span><span class="rosa-datos"></span><span class="rosa-ir" aria-hidden="true">→</span>';
-    bloque.appendChild(cab);
+    bloque.className = 'monte'; bloque.hidden = true;
+    bloque.innerHTML = '<div class="fila-cabecera monte-cabecera"><p class="fila-titulo" role="heading" aria-level="2"></p>' +
+      '<span class="monte-sol"></span></div><div class="monte-cielo"><div class="monte-giro"></div></div>' +
+      '<div class="monte-ficha"><p class="monte-nombre"><b></b> <span></span></p><p class="monte-cuenta"></p><ul class="monte-rutas"></ul>' +
+      '<button type="button" class="monte-mas" hidden></button></div>';
+    bloque.querySelector('.fila-titulo').textContent = eu ? 'Aukeratu mendi bat' : 'Elige un monte';
     caja.appendChild(bloque);
     fetch(url).then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); }).then(function(datos){
       var porSlug = {};
       cards.forEach(function(c){ porSlug[slugDe(c.getAttribute('href'))] = c; });
-      // El dibujo se ajusta a donde llegan las rutas, no a un circulo
-      // entero: casi todas van al sur y al oeste, y un circulo dejaba media
-      // pantalla vacia. El aparcamiento sigue siendo el 0,0.
-      var x0 = 0, x1 = 0, y0 = 0, y1 = 0;
-      datos.t.forEach(function(t){
-        for (var i = 0; i < t[1].length; i += 2){
-          x0 = Math.min(x0, t[1][i]); x1 = Math.max(x1, t[1][i]);
-          y0 = Math.min(y0, t[1][i + 1]); y1 = Math.max(y1, t[1][i + 1]);
-        }
-      });
-      var mg = Math.max(x1 - x0, y1 - y0) * 0.05;
-      x0 -= mg; y0 -= mg; x1 += mg; y1 += mg;
-      var R = Math.max(x1 - x0, y1 - y0);
-      var dibujo = nodo('svg', { viewBox: [x0, y0, x1 - x0, y1 - y0].join(' '), class: 'rosa-dibujo', role: 'img',
-        'aria-label': eu ? 'Trabakua inguruko ibilbideen trazadura' : 'Trazado de las rutas alrededor de Trabakua' });
-      for (var km = 5; km * 100 < datos.r + 500; km += 5){
-        dibujo.appendChild(nodo('circle', { cx: 0, cy: 0, r: km * 100, class: 'rosa-aro' }));
-        // La etiqueta, en la primera diagonal del aro que cae dentro.
-        var rr = km * 100, pos = null;
-        [[1, -1], [1, 1], [-1, 1], [-1, -1]].some(function(d){
-          var x = d[0] * rr * 0.7071, y = d[1] * rr * 0.7071;
-          if (x > x0 + R * 0.08 && x < x1 - R * 0.08 && y > y0 + R * 0.05 && y < y1 - R * 0.03){ pos = [x, y]; return true; }
-          return false;
-        });
-        if (!pos) continue;
-        var et = nodo('text', { x: pos[0], y: pos[1], class: 'rosa-km' });
-        et.textContent = km + ' km';
-        dibujo.appendChild(et);
+      var cimas = datos.c.map(function(c){
+        return { n: c.n, e: c.e, d: c.d, b: c.b, rutas: c.r.map(function(s){ return porSlug[s]; }).filter(Boolean) };
+      }).filter(function(c){ return c.rutas.length; });
+      var W = 360 * GRADO;
+      var dibujo = nodo('svg', { viewBox: '0 0 ' + W + ' ' + ALTO, class: 'monte-dibujo', role: 'img',
+        'aria-label': eu ? 'Trabakutik ikusten diren mendiak' : 'Los montes que se ven desde Trabakua' });
+      var ahora = new Date(), s = sol(ahora, datos.lat, datos.lon);
+      var minAhora = ahora.getUTCHours() * 60 + ahora.getUTCMinutes();
+      var fase = (minAhora < s.sale - 30 || minAhora > s.pone + 40) ? 'noche'
+        : (minAhora > s.pone - 75 || minAhora < s.sale + 45) ? 'ocaso' : 'dia';
+      bloque.querySelector('.monte-cielo').dataset.fase = fase;
+      if (s.alt > -2){
+        var sx = s.az * GRADO, sy = SUELO - 60 - Math.max(0, s.alt) * 8;
+        dibujo.appendChild(nodo('circle', { cx: sx, cy: sy, r: 90, class: 'monte-halo' }));
+        dibujo.appendChild(nodo('circle', { cx: sx, cy: sy, r: 22, class: 'monte-astro' }));
       }
-      var lineas = nodo('g', { class: 'rosa-lineas' });
-      dibujo.appendChild(lineas);
-      var rutas = [];
-      datos.t.forEach(function(t){
-        var card = porSlug[t[0]];
-        if (!card) return;
-        var p = t[1], d = 'M' + p[0] + ' ' + p[1];
-        for (var i = 2; i < p.length; i += 2) d += 'L' + p[i] + ' ' + p[i + 1];
-        var act = card.dataset.activity.split(',')[0] === 'bici' ? 'bici' : 'pie';
-        var path = nodo('path', { d: d, class: 'rosa-linea ' + act });
-        lineas.appendChild(path);
-        rutas.push({ card: card, puntos: p, path: path });
+      // La silueta: cada cima levanta el horizonte alrededor de su rumbo,
+      // mas ancha cuanto mas cerca esta.
+      var d = 'M0 ' + ALTO;
+      for (var x = 0; x <= W; x += 8){
+        var b = x / GRADO, y = SUELO - 4;
+        cimas.forEach(function(c){
+          var db = Math.abs(((b - c.b + 540) % 360) - 180), w = 2 + 6 / Math.max(c.d, 0.5);
+          y = Math.min(y, SUELO - (SUELO - yDe(c.e)) * Math.exp(-db * db / (2 * w * w)));
+        });
+        d += 'L' + x + ' ' + y.toFixed(1);
+      }
+      d += 'L' + W + ' ' + ALTO + 'Z';
+      dibujo.appendChild(nodo('path', { d: d, class: 'monte-tierra' }));
+      (eu ? ['I', 'E', 'H', 'M'] : ['N', 'E', 'S', 'O']).forEach(function(t, i){
+        var et = nodo('text', { x: i * 90 * GRADO + (i ? 0 : 24), y: ALTO - 22, class: 'monte-card' });
+        et.textContent = t;
+        dibujo.appendChild(et);
       });
-      dibujo.appendChild(nodo('circle', { cx: 0, cy: 0, r: R * 0.022, class: 'rosa-origen' }));
-      var norte = nodo('text', { x: x1 - R * 0.04, y: y0 + R * 0.07, class: 'rosa-km rosa-n' });
-      norte.textContent = 'N';
-      dibujo.appendChild(norte);
-      bloque.appendChild(dibujo);
-      bloque.appendChild(ficha);
-      rosa = { bloque: bloque, rutas: rutas, cuenta: titulo.querySelector('.fila-cuenta'),
-               ficha: ficha, elegida: null, dibujo: dibujo, lineas: lineas };
+      // Marcas: todas; el nombre solo donde cabe, primero las que mas rutas
+      // tienen.
+      var conNombre = [];
+      cimas.slice().sort(function(a, b){ return b.rutas.length - a.rutas.length || b.e - a.e; }).forEach(function(c){
+        var x = c.b * GRADO;
+        if (x < 60 || x > W - 60 || conNombre.some(function(o){ return Math.abs(o - x) < 130; })) return;
+        conNombre.push(x); c.conNombre = true;
+      });
+      cimas.forEach(function(c){
+        var g = nodo('g', { class: 'monte-cima' + (c.conNombre ? ' con-nombre' : '') });
+        var x = c.b * GRADO, y = yDe(c.e);
+        g.appendChild(nodo('line', { x1: x, y1: y - 8, x2: x, y2: y - 34, class: 'monte-palo' }));
+        g.appendChild(nodo('circle', { cx: x, cy: y, r: 7, class: 'monte-punto' }));
+        if (c.conNombre){
+          var t = nodo('text', { x: x, y: y - 44, class: 'monte-etiqueta' });
+          t.textContent = c.n; g.appendChild(t);
+        }
+        dibujo.appendChild(g); c.g = g;
+      });
+      var giro = bloque.querySelector('.monte-giro');
+      giro.appendChild(dibujo);
+      // La hora del sol, y tras que monte se pone.
+      var cercana = null;
+      cimas.forEach(function(c){
+        var db = Math.abs(((c.b - s.azPuesta + 540) % 360) - 180);
+        if (c.conNombre && db < 8 && (!cercana || db < cercana.db)) cercana = { c: c, db: db };
+      });
+      var texto;
+      if (minAhora > s.pone + 40 || minAhora < s.sale - 30)
+        texto = (eu ? 'Egunsentia: ' : 'Amanece a las ') + horaLocal(s.sale + (minAhora > s.pone ? 1440 : 0), ahora);
+      else texto = (eu ? 'Eguzkia ' + horaLocal(s.pone, ahora) + 'etan sartzen da' : 'El sol se pone a las ' + horaLocal(s.pone, ahora)) +
+        (cercana ? (eu ? ', ' + cercana.c.n + ' atzean' : ' tras ' + cercana.c.n) : '');
+      bloque.querySelector('.monte-sol').textContent = texto;
+      monte = { bloque: bloque, cimas: cimas, giro: giro, dibujo: dibujo, elegida: null, abierta: false };
       dibujo.addEventListener('click', function(ev){
         var m = dibujo.getScreenCTM && dibujo.getScreenCTM();
         if (!m) return;
         var pt = dibujo.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY;
         pt = pt.matrixTransform(m.inverse());
         var mejor = null, dmin = Infinity;
-        rosa.rutas.forEach(function(r){
-          if (r.path.style.display === 'none') return;
-          var p = r.puntos;
-          for (var i = 2; i < p.length; i += 2){
-            var d = distSegmento(pt.x, pt.y, p[i - 2], p[i - 1], p[i], p[i + 1]);
-            if (d < dmin){ dmin = d; mejor = r; }
-          }
+        cimas.forEach(function(c){
+          if (c.g.classList.contains('apagada')) return;
+          var dd = Math.hypot(c.b * GRADO - pt.x, (yDe(c.e) - pt.y) * 0.5) - (c.conNombre ? 30 : 0);
+          if (dd < dmin){ dmin = dd; mejor = c; }
         });
-        // Solo si se toca cerca de una linea: 28 px de la pantalla.
-        if (mejor && dmin <= 28 / m.a) eligeRosa(mejor);
+        if (mejor && dmin < 160){ monte.abierta = false; eligeMonte(mejor); }
       });
-      pintaRosa();
-    }).catch(function(){ /* sin la rosa, la portada sigue igual */ });
+      bloque.querySelector('.monte-mas').addEventListener('click', function(){ monte.abierta = true; eligeMonte(monte.elegida); });
+      pintaMonte();
+      var alta = cimas.filter(function(c){ return !c.g.classList.contains('apagada'); })
+        .sort(function(a, b){ return b.e - a.e; })[0];
+      eligeMonte(alta, true);
+    }).catch(function(){ /* sin el horizonte, la portada sigue igual */ });
   }
-  function distSegmento(px, py, ax, ay, bx, by){
-    var dx = bx - ax, dy = by - ay, l = dx * dx + dy * dy;
-    var t = l ? Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / l)) : 0;
-    return Math.hypot(px - ax - t * dx, py - ay - t * dy);
-  }
-  function eligeRosa(r){
-    if (rosa.elegida) rosa.elegida.path.classList.remove('elegida');
-    rosa.elegida = r;
-    r.path.classList.add('elegida');
-    rosa.lineas.appendChild(r.path);
-    var c = r.card, f = rosa.ficha;
-    f.href = c.getAttribute('href');
-    f.dataset.difficulty = c.dataset.difficulty;
-    f.querySelector('.rosa-nombre').textContent = c.querySelector('.route-card-name').textContent.trim();
-    var datos = f.querySelector('.rosa-datos');
-    datos.textContent = c.querySelector('.route-card-stats').textContent.trim();
-    var nivel = nombresEsfuerzo[c.dataset.difficulty];
-    if (nivel){
-      var pas = document.createElement('span');
-      pas.className = 'fila-esfuerzo'; pas.textContent = nivel;
-      datos.appendChild(pas);
-    }
-  }
-  function pintaRosa(){
-    if (!rosa) return;
-    var n = 0, primera = null;
-    rosa.rutas.forEach(function(r){
-      var ve = !r.card.classList.contains('is-hidden');
-      r.path.style.display = ve ? '' : 'none';
-      if (ve){ n++; if (!primera) primera = r; }
+  function eligeMonte(c, centra){
+    if (!monte || !c) return;
+    if (monte.elegida) monte.elegida.g.classList.remove('elegida');
+    monte.elegida = c;
+    c.g.classList.add('elegida');
+    monte.dibujo.appendChild(c.g);
+    var f = monte.bloque;
+    f.querySelector('.monte-nombre b').textContent = c.n;
+    f.querySelector('.monte-nombre span').textContent = String(c.e) + ' m · ' +
+      String(c.d).replace('.', ',') + ' km ' + rumbo(c.b);
+    var vis = c.rutas.filter(function(card){ return !card.classList.contains('is-hidden'); })
+      .sort(function(a, b){ return +a.dataset.distanceKm - +b.dataset.distanceKm; });
+    f.querySelector('.monte-cuenta').textContent = eu
+      ? vis.length + ' ibilbidek igotzen dute' : (vis.length === 1 ? 'Una ruta sube' : vis.length + ' rutas suben');
+    var ul = f.querySelector('.monte-rutas');
+    ul.textContent = '';
+    var tope = monte.abierta ? vis.length : 4;
+    vis.slice(0, tope).forEach(function(card){
+      var li = document.createElement('li'), a = document.createElement('a');
+      a.href = card.getAttribute('href');
+      a.className = 'monte-ruta';
+      a.dataset.difficulty = card.dataset.difficulty;
+      a.dataset.act = card.dataset.activity.split(',')[0] === 'bici' ? 'bici' : 'pie';
+      var nm = document.createElement('span'); nm.className = 'monte-ruta-nombre';
+      nm.textContent = card.querySelector('.route-card-name').textContent.trim();
+      var dt = document.createElement('span'); dt.className = 'monte-ruta-datos';
+      dt.textContent = card.querySelector('.route-card-stats').textContent.trim();
+      var pas = document.createElement('span'); pas.className = 'fila-esfuerzo';
+      pas.textContent = nombresEsfuerzo[card.dataset.difficulty] || '';
+      a.appendChild(nm); a.appendChild(dt); a.appendChild(pas);
+      li.appendChild(a); ul.appendChild(li);
     });
-    rosa.cuenta.textContent = '· ' + n;
-    rosa.bloque.hidden = !n;
-    if (!rosa.elegida || rosa.elegida.path.style.display === 'none'){
-      // La primera visible en el orden de la rejilla: la ultima que entro.
-      var orden = rosa.rutas.slice().sort(function(a, b){ return cards.indexOf(a.card) - cards.indexOf(b.card); });
-      primera = orden.filter(function(r){ return r.path.style.display !== 'none'; })[0];
-      if (primera) eligeRosa(primera);
+    var mas = f.querySelector('.monte-mas');
+    mas.hidden = vis.length <= tope;
+    mas.textContent = eu ? 'Guztiak ikusi (' + vis.length + ') ↓' : 'Ver las ' + vis.length + ' ↓';
+    if (centra){
+      var g = monte.giro;
+      requestAnimationFrame(function(){
+        g.scrollLeft = Math.max(0, c.b / 360 * g.scrollWidth - g.clientWidth / 2);
+      });
     }
+  }
+  function pintaMonte(){
+    if (!monte) return;
+    var hay = 0;
+    monte.cimas.forEach(function(c){
+      var n = c.rutas.filter(function(card){ return !card.classList.contains('is-hidden'); }).length;
+      c.g.classList.toggle('apagada', !n);
+      if (n) hay++;
+    });
+    monte.bloque.hidden = !hay;
+    var e = monte.elegida;
+    if (e && e.g.classList.contains('apagada')){
+      var otra = monte.cimas.filter(function(c){ return !c.g.classList.contains('apagada'); })
+        .sort(function(a, b){ return b.e - a.e; })[0];
+      if (otra) eligeMonte(otra, true);
+    } else if (e) eligeMonte(e);
   }
   function etiquetaActividad(valor){
     return selectedLabel(activityButtons, 'activity', valor) || valor;
@@ -561,7 +619,7 @@
     Array.prototype.forEach.call(difficulty.options, function(opt){
       if (opt.value !== 'all') nombresEsfuerzo[opt.value] = opt.textContent.trim();
     });
-    montaRosa(caja);
+    montaMonte(caja);
     ['senderismo', 'bici'].forEach(function(act){
       var cab = document.createElement('div');
       cab.className = 'fila-cabecera';
@@ -623,7 +681,7 @@
       var on = b.dataset.esfuerzo === state.difficulty;
       b.classList.toggle('active', on); b.setAttribute('aria-pressed', String(on));
     });
-    pintaRosa();
+    pintaMonte();
     filas.querySelectorAll('.fila-tarjetas').forEach(function(fila){
       var n = 0;
       Array.prototype.forEach.call(fila.children, function(copia){
