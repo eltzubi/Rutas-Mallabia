@@ -102,6 +102,47 @@ def text(node):
 # formulario de incidencias, ni tarjeta en la portada.
 NO_RUTA = ('mallabia', 'preguntas', 'agua', 'aviso-legal')
 
+# GitHub Pages no publica un sitio de mas de 1 GB. Con 900 MB avisa con tiempo
+# (19 dic 2026: unos 0,7 GB, casi todo fotos). Lo primero que se puede quitar
+# son las copias -800.jpg, el respaldo para navegadores sin WebP.
+LIMITE_PAGES_MB = 1024
+ALARMA_PAGES_MB = 900
+
+
+def tamano_publicado(root=ROOT):
+    """Bytes de lo que publica GitHub Pages: los ficheros de git menos lo que
+    Jekyll deja fuera (lo que empieza por . o _, y el exclude de _config.yml)."""
+    import fnmatch
+    import subprocess
+    excluir = []
+    config = root / '_config.yml'
+    if config.is_file():
+        dentro = False
+        for linea in config.read_text().splitlines():
+            if re.match(r'exclude\s*:', linea):
+                dentro = True
+            elif dentro and re.match(r'\s+-\s+', linea):
+                excluir.append(linea.split('-', 1)[1].strip().strip('"\'').rstrip('/'))
+            elif dentro and linea.strip() and not linea.lstrip().startswith('#'):
+                dentro = False
+    try:
+        salida = subprocess.run(['git', '-C', str(root), 'ls-files', '-z'],
+                                capture_output=True, check=True).stdout
+        rutas = [r for r in salida.decode('utf-8', 'replace').split('\0') if r]
+    except (OSError, subprocess.CalledProcessError):
+        return None
+    total = 0
+    for ruta in rutas:
+        partes = ruta.split('/')
+        if any(p.startswith(('.', '_')) for p in partes):
+            continue
+        if any(fnmatch.fnmatch(ruta, e) or ruta.startswith(e + '/') for e in excluir):
+            continue
+        fichero = root / ruta
+        if fichero.is_file():
+            total += fichero.stat().st_size
+    return total
+
 
 def main():
     if len(sys.argv) == 3 and sys.argv[1] == '--fixture':
@@ -629,6 +670,18 @@ def main():
             'no encuentro el repositorio trabakutik-gps-pruebas al lado de este. '
             'Si esa copia se queda atras, el boton «Navegar esta ruta» de las '
             'fichas nuevas no carga. Se puede indicar con TRABAKUTIK_GPS=<ruta>.')
+
+    publicado = tamano_publicado()
+    if publicado is None:
+        avisos.append('NO se ha medido lo que ocupa la web publicada: falta git.')
+    else:
+        mb = publicado / 1048576
+        print(f'Web publicada: {mb:.0f} MB de {LIMITE_PAGES_MB} (alarma a {ALARMA_PAGES_MB}).')
+        if mb > ALARMA_PAGES_MB:
+            avisos.append(
+                f'La web publicada ocupa {mb:.0f} MB y GitHub Pages no pasa de '
+                f'{LIMITE_PAGES_MB}. Antes de subir mas fotos, hay que hacer sitio: '
+                'lo primero, las copias -800.jpg (respaldo sin WebP).')
 
     for aviso in avisos:
         print(f'AVISO: {aviso}')
