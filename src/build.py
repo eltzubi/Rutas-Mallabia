@@ -861,13 +861,16 @@ def escribe_rutas(cards):
     print(f"wrote {ruta} ({len(cuerpo)} bytes)")
 
 
-# La rosa de la portada del movil («Desde Trabakua», 19 dic 2026): el
-# trazado de cada ruta que sale de Trabakua, todas desde el mismo punto. Sale
+# La rosa de la portada del movil (19 dic 2026): el trazado de cada ruta
+# alrededor de Trabakua, a escala y con el aparcamiento en el centro. Sale
 # de data/trailhead.json, pero la portada no puede pedir ese fichero (son
 # casi 600 kB y solo se baja al abrir el mapa), asi que aqui se escribe uno
 # pequeno: puntos en decenas de metros respecto al aparcamiento, recortados
 # a 30 m, que a ese tamano de dibujo no se ven.
-ROSA_RADIO_SALIDA = 1.5   # km: la que empieza mas lejos no «sale de Trabakua»
+# Desde el mismo dia, «Alrededor de Trabakua»: entran todas las que pasan a
+# menos de 12 km, salgan de donde salgan. Se queda fuera Uguna-Otzarreta, que
+# sale de Barazar a 21 km y obligaria a dibujar todo a la mitad.
+ROSA_RADIO = 12           # km
 ROSA_TOLERANCIA = 3       # decenas de metros
 
 
@@ -900,7 +903,7 @@ def escribe_rosa():
     for t in _trailhead():
         pts = [(round((lo - lon0) * kx * 100), round(-(la - lat0) * ky * 100))
                for la, lo in t["points"]]
-        if not pts or math.hypot(*pts[0]) > ROSA_RADIO_SALIDA * 100:
+        if not pts or min(math.hypot(x, y) for x, y in pts) > ROSA_RADIO * 100:
             continue
         pts = _simplifica(pts, ROSA_TOLERANCIA)
         radio = max(radio, max(math.hypot(x, y) for x, y in pts))

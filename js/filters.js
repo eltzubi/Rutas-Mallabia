@@ -390,8 +390,8 @@
   // el ordenador (660 px o mas), el mapa, la busqueda y los demas filtros.
   var filas = null, botonesEsfuerzo = [], nombresEsfuerzo = {};
 
-  /* «Desde Trabakua» (19 dic 2026): el trazado de cada ruta que sale de
-     Trabakua, todas desde el mismo punto y a escala, con aros cada 5 km.
+  /* «Alrededor de Trabakua» (19 dic 2026): el trazado de cada ruta a
+     escala, con el aparcamiento en el centro y aros cada 5 km.
      Tocando cerca de una linea se elige esa ruta y sale su ficha debajo.
      Los puntos vienen de data/rosa.json, que escribe build.py en pequeno
      (unos kB) para no bajar data/trailhead.json en la portada. */
@@ -414,7 +414,7 @@
     titulo.className = 'fila-titulo';
     titulo.setAttribute('role', 'heading'); titulo.setAttribute('aria-level', '2');
     titulo.innerHTML = '<span class="fila-nombre"></span> <span class="fila-cuenta"></span>';
-    titulo.querySelector('.fila-nombre').textContent = eu ? 'Trabakutik' : 'Desde Trabakua';
+    titulo.querySelector('.fila-nombre').textContent = eu ? 'Trabakua inguruan' : 'Alrededor de Trabakua';
     var pista = document.createElement('span');
     pista.className = 'rosa-pista';
     pista.textContent = eu ? 'Ukitu marra bat' : 'Toca una línea';
@@ -441,7 +441,7 @@
       x0 -= mg; y0 -= mg; x1 += mg; y1 += mg;
       var R = Math.max(x1 - x0, y1 - y0);
       var dibujo = nodo('svg', { viewBox: [x0, y0, x1 - x0, y1 - y0].join(' '), class: 'rosa-dibujo', role: 'img',
-        'aria-label': eu ? 'Trabakutik abiatzen diren ibilbideen trazadura' : 'Trazado de las rutas que salen de Trabakua' });
+        'aria-label': eu ? 'Trabakua inguruko ibilbideen trazadura' : 'Trazado de las rutas alrededor de Trabakua' });
       for (var km = 5; km * 100 < datos.r + 500; km += 5){
         dibujo.appendChild(nodo('circle', { cx: 0, cy: 0, r: km * 100, class: 'rosa-aro' }));
         // La etiqueta, en la primera diagonal del aro que cae dentro.

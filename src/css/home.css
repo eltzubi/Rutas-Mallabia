@@ -1464,9 +1464,10 @@ footer a:hover{ text-decoration:underline; }
     height:64px; margin:0; opacity:.6; }
   .fila-tarjeta .route-card-chart path:first-child{ fill:rgba(255,255,255,.2); }
   .fila-tarjeta .route-card-chart path:last-child{ stroke:#fff; }
-  /* «Desde Trabakua»: la rosa de trazados (filters.js, montaRosa). */
+  /* «Alrededor de Trabakua»: la rosa de trazados (filters.js, montaRosa). */
   .rosa[hidden]{ display:none; }
-  .rosa .fila-cabecera{ margin-bottom:4px; }
+  /* El titulo es largo: la pista va debajo, no al lado. */
+  .rosa .fila-cabecera{ flex-direction:column; align-items:flex-start; gap:2px; margin-bottom:4px; }
   .rosa-pista{ font:500 12px 'IBM Plex Mono',monospace; color:var(--ink-dim); }
   .rosa-dibujo{ display:block; width:100%; max-width:440px; height:auto; margin:0 auto; cursor:pointer;
     -webkit-tap-highlight-color:transparent; }
