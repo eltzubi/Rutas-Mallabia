@@ -241,3 +241,21 @@ Va al final de la cadena de cada página, y **la 404 se escribe fuera de ese buc
 `write_404_page` lo llama aparte. Las dos comprueban que no quede ninguna marca sin sustituir y
 **paran el build** si queda. Probado de verdad: con un track de más en `trailhead.json` las páginas
 pasan a decir 67, y al quitarlo vuelven a 66.
+
+## Filas deslizables en el móvil (19 diciembre 2026)
+
+Lo pidió el autor con una captura de Explorar de la app Pro: «opción BTT y andando en horizontal, con facilidad
+media y demás». Se le enseñaron tres maquetas sobre la portada real (A: filas por actividad con tarjeta grande;
+B: «A pie | E-bike» arriba y una fila por esfuerzo; C: filas por actividad con tarjeta corta y «Ver todas →») y
+dejó elegir: se hizo la **C**. La fila se llama **«E-bike»**, como el resto de la web (BTT solo hay una ruta).
+
+- **Solo por debajo de 660 px y con la portada sin filtrar** (actividad «Todas», sin buscar, sin distancia ni
+  desnivel). Con cualquiera de esos, vuelve la rejilla de siempre. El esfuerzo sí deja las filas: los botones
+  Todas/Fácil/Media/Difícil de encima usan el mismo `state.difficulty` que el diálogo de filtros.
+- **«Ver todas →»** elige esa actividad (la rejilla, filtrada); **«Todas»** de la barra devuelve las filas.
+- Las tarjetas de las filas son **copias** de las de la rejilla (`filters.js`, `montaFilas`): una ruta de las dos
+  actividades sale en las dos filas. El corazón se lo pone `app.js` también a las copias y va a la par con el de la
+  rejilla. Piden la foto con `sizes="46vw"`.
+- En el ordenador no cambia nada, y las seis primeras de la rejilla siguen alternando bici y a pie.
+- Con las filas, la portada del móvil mide ~1.600 px (antes ~37.000). Por eso `driver.py filtros` prueba la barra
+  que se aparta en la rejilla de E-bike.
