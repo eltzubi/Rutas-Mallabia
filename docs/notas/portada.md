@@ -255,7 +255,18 @@ dejó elegir: se hizo la **C**. La fila se llama **«E-bike»**, como el resto d
 - **«Ver todas →»** elige esa actividad (la rejilla, filtrada); **«Todas»** de la barra devuelve las filas.
 - Las tarjetas de las filas son **copias** de las de la rejilla (`filters.js`, `montaFilas`): una ruta de las dos
   actividades sale en las dos filas. El corazón se lo pone `app.js` también a las copias y va a la par con el de la
-  rejilla. Piden la foto con `sizes="46vw"`.
+  rejilla. Piden la foto con `sizes="80vw"`.
 - En el ordenador no cambia nada, y las seis primeras de la rejilla siguen alternando bici y a pie.
 - Con las filas, la portada del móvil mide ~1.600 px (antes ~37.000). Por eso `driver.py filtros` prueba la barra
   que se aparta en la rejilla de E-bike.
+
+**La tarjeta de la fila, rehecha el mismo día.** La corta (2,25 por pantalla, foto de 98 px) le pareció al autor
+«demasiado pequeña y poco efectiva». Se le enseñaron tres más (A: foto grande con el texto encima; B: una ruta
+destacada arriba, que se descartó porque repetía la primera de su fila; C: como la A más el perfil de altura y el
+tiempo) y eligió **la del gráfico (C)**:
+- 80 % del ancho, foto 16:13 con **250 px de alto mínimo** (con menos, a 320 px el nombre se metía bajo «Nueva»).
+- Encima de la foto, en blanco sobre un velo oscuro y en los dos temas: nombre (2 líneas), km y desnivel, una
+  **pastilla de esfuerzo** (verde/ámbar/rojo; el texto sale del desplegable de esfuerzo, así que en euskera dice
+  Erraza/Ertaina/Zaila), el tiempo a pie y el **perfil de altura** abajo.
+- Sin el mapita de la esquina: tapaba el texto. En la rejilla sigue.
+- «Nueva» no llega al corazón: en euskera la fecha es larga y a 320 px pasa a dos líneas.
