@@ -266,6 +266,14 @@ def cmd_filtros(a):
         # la ventana en vez de abrir otra pagina: Playwright no deja anidar
         # dos sesiones sincronas.
         pg.set_viewport_size({"width": 390, "height": 844})
+        # Sin filtrar, el movil enseña las filas deslizables (19 dic 2026) y
+        # la portada mide 1.600 px: al bajar 900 se llega al final, donde la
+        # barra tiene que verse. Para probar que se aparta hace falta la
+        # rejilla larga, la de una actividad.
+        assert pg.eval_on_selector(".filas-rutas", "n => n.offsetParent !== null"), \
+            "a 390 sin filtrar tendrian que verse las filas"
+        pg.click('.finder-toolbar .activity-chip[data-activity="bici"]')
+        pg.wait_for_timeout(500)
         pg.evaluate("window.scrollTo(0,0)"); pg.wait_for_timeout(400)
         apartada = lambda: pg.eval_on_selector(
             ".finder-toolbar", "n => n.classList.contains('se-aparta')")
@@ -282,6 +290,11 @@ def cmd_filtros(a):
         pg.wait_for_timeout(600)
         assert not apartada(), "al final de la pagina tiene que verse"
         print("  barra del movil        se aparta al bajar; vuelve al parar y al subir")
+        pg.click('.finder-toolbar .activity-chip[data-activity="all"]')
+        pg.wait_for_timeout(500)
+        assert pg.eval_on_selector(".filas-rutas", "n => n.offsetParent !== null"), \
+            "al volver a Todas en el movil tendrian que volver las filas"
+        print("  filas del movil        sin filtrar; con una actividad, la rejilla")
         assert vuelta == total, f"no volvio a {total}"
     print("\nbusqueda y filtros, correctos")
     return 0

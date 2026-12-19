@@ -267,6 +267,7 @@
         }
       }
     }
+    pintaFilas();
     window.trabakutikVisibleRoutes = visible.slice();
     window.trabakutikActivity = state.activity;
     document.dispatchEvent(new CustomEvent('routefilters:apply', {detail:{visibleHrefs:visible, activity:state.activity}}));
@@ -363,6 +364,8 @@
     if (dialog.open) dialog.close();
     document.getElementById(mobile.matches ? 'mobileFilters' : 'desktopFilters').appendChild(controls);
     advanced.open = mobile.matches || state.difficulty !== 'all' || state.elevation !== 'all';
+    // Al pasar de movil a ancho (o al reves) cambian tambien las filas.
+    if (typeof pintaFilas === 'function') pintaFilas();
   }
   openButton.addEventListener('click',function(){dialog.showModal();document.body.classList.add('filters-open');});
   function close(){dialog.close();}
@@ -375,5 +378,101 @@
   });
   if (mobile.addEventListener) mobile.addEventListener('change',placeControls);
   else if (mobile.addListener) mobile.addListener(placeControls);
+
+  // FILAS EN EL MOVIL (19 dic 2026, opcion C de las muestras; lo pidio el
+  // autor: «opcion BTT y andando en horizontal, con facilidad media y demas»).
+  // Con la portada sin filtrar, el movil enseña una fila deslizable por
+  // actividad -«A pie» y «E-bike»- en vez de la rejilla, y encima los
+  // botones de esfuerzo. «Ver todas →» elige esa actividad y vuelve la
+  // rejilla de siempre, filtrada; «Todas» abajo devuelve las filas. Las filas
+  // son copias de las tarjetas de la rejilla (una ruta de las dos actividades
+  // sale en las dos filas) y siguen su filtro de esfuerzo. Lo demas no cambia:
+  // el ordenador (660 px o mas), el mapa, la busqueda y los demas filtros.
+  var filas = null, botonesEsfuerzo = [];
+  function etiquetaActividad(valor){
+    return selectedLabel(activityButtons, 'activity', valor) || valor;
+  }
+  function montaFilas(){
+    if (typeof results.cloneNode !== 'function' || !document.createElement) return null;
+    var caja = document.createElement('section');
+    caja.className = 'filas-rutas';
+    caja.setAttribute('aria-label', eu ? 'Ibilbideak jardueraka' : 'Rutas por actividad');
+    var tira = document.createElement('div');
+    tira.className = 'esfuerzo-filtro';
+    tira.setAttribute('role', 'group');
+    tira.setAttribute('aria-label', eu ? 'Esfortzua' : 'Esfuerzo');
+    Array.prototype.forEach.call(difficulty.options, function(opt){
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'distance-chip esfuerzo-chip';
+      b.dataset.esfuerzo = opt.value;
+      b.textContent = opt.value === 'all' ? etiquetaActividad('all') : opt.textContent.trim();
+      b.addEventListener('click', function(){ state.difficulty = opt.value; apply(); });
+      botonesEsfuerzo.push(b); tira.appendChild(b);
+    });
+    caja.appendChild(tira);
+    ['senderismo', 'bici'].forEach(function(act){
+      var cab = document.createElement('div');
+      cab.className = 'fila-cabecera';
+      var titulo = document.createElement('p');
+      titulo.className = 'fila-titulo';
+      titulo.setAttribute('role', 'heading'); titulo.setAttribute('aria-level', '2');
+      titulo.innerHTML = '<span class="fila-nombre"></span> <span class="fila-cuenta"></span>';
+      titulo.querySelector('.fila-nombre').textContent = etiquetaActividad(act);
+      var ver = document.createElement('button');
+      ver.type = 'button'; ver.className = 'fila-ver';
+      ver.textContent = eu ? 'Guztiak ikusi →' : 'Ver todas →';
+      ver.addEventListener('click', function(){
+        state.activity = act; apply();
+        var arriba = results.getBoundingClientRect().top + window.pageYOffset - 120;
+        window.scrollTo(0, Math.max(0, arriba));
+      });
+      cab.appendChild(titulo); cab.appendChild(ver);
+      var fila = document.createElement('div');
+      fila.className = 'fila-tarjetas';
+      fila.dataset.actividad = act;
+      cards.forEach(function(card){
+        if (card.dataset.activity.split(',').indexOf(act) === -1) return;
+        var copia = card.cloneNode(true);
+        copia.classList.add('fila-tarjeta');
+        copia.classList.remove('is-hidden');
+        // El corazon lo pone despues app.js a todas las tarjetas, copias
+        // incluidas, y va a la par con el de la rejilla (favs:change).
+        // La tarjeta de la fila mide casi la mitad de la pantalla: con
+        // «46vw» el movil se baja la talla de 450 u 800, no la de 1100.
+        copia.querySelectorAll('source[sizes], img[sizes]').forEach(function(x){ x.setAttribute('sizes', '46vw'); });
+        copia.querySelectorAll('img').forEach(function(x){ x.setAttribute('loading', 'lazy'); });
+        copia.__original = card;
+        fila.appendChild(copia);
+      });
+      caja.appendChild(cab); caja.appendChild(fila);
+    });
+    results.parentNode.insertBefore(caja, results);
+    return caja;
+  }
+  function pintaFilas(){
+    if (!mobile) return;
+    var enFilas = mobile.matches && state.view === 'list' && state.activity === 'all' &&
+      !searchTerm && state.distance === 'all' && state.elevation === 'all' && !state.fav;
+    if (enFilas && !filas) filas = montaFilas();
+    if (!filas) return;
+    filas.hidden = !enFilas;
+    results.classList.toggle('en-filas', enFilas);
+    if (!enFilas) return;
+    botonesEsfuerzo.forEach(function(b){
+      var on = b.dataset.esfuerzo === state.difficulty;
+      b.classList.toggle('active', on); b.setAttribute('aria-pressed', String(on));
+    });
+    filas.querySelectorAll('.fila-tarjetas').forEach(function(fila){
+      var n = 0;
+      Array.prototype.forEach.call(fila.children, function(copia){
+        var ve = !copia.__original.classList.contains('is-hidden');
+        copia.classList.toggle('is-hidden', !ve);
+        if (ve) n++;
+      });
+      var cab = fila.previousElementSibling;
+      cab.querySelector('.fila-cuenta').textContent = '· ' + n;
+      cab.hidden = fila.hidden = !n;
+    });
+  }
   placeControls(); apply();
 })();

@@ -1416,6 +1416,35 @@ footer a:hover{ text-decoration:underline; }
 }
 .filters-clear:hover{ filter:brightness(1.08); }
 
+/* Filas deslizables en el movil (19 dic 2026, opcion C; las monta
+   filters.js). Solo por debajo de 660 px, que es donde la rejilla pasa a una
+   columna; de ahi para arriba no existen. Las tarjetas son la version corta:
+   foto, nombre en dos lineas y km/desnivel. */
+.filas-rutas{ display:none; }
+@media (max-width:659px){
+  .filas-rutas:not([hidden]){ display:block; margin:0 0 18px; }
+  .route-card-grid.en-filas{ display:none; }
+  .esfuerzo-filtro{ display:flex; gap:8px; overflow-x:auto; scrollbar-width:none; padding:2px 0 6px; }
+  .esfuerzo-filtro::-webkit-scrollbar{ display:none; }
+  .esfuerzo-chip{ flex:none; }
+  .fila-cabecera{ display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin:18px 0 10px; }
+  .fila-cabecera[hidden], .fila-tarjetas[hidden]{ display:none; }
+  .fila-titulo{ margin:0; font:700 21px/1.2 'Karla',sans-serif; color:var(--ink); }
+  .fila-cuenta{ color:var(--ink-dim); font-weight:600; }
+  .fila-ver{ flex:none; border:0; background:none; padding:6px 0; cursor:pointer;
+    font:600 14px 'Karla',sans-serif; color:var(--link); }
+  .fila-tarjetas{ display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory;
+    scrollbar-width:none; padding-bottom:4px; }
+  .fila-tarjetas::-webkit-scrollbar{ display:none; }
+  .fila-tarjeta{ flex:0 0 calc((100% - 24px) / 2.25); scroll-snap-align:start; }
+  .fila-tarjeta .route-card-desc, .fila-tarjeta .route-card-chart, .fila-tarjeta .route-card-tags,
+  .fila-tarjeta .route-card-time, .fila-tarjeta .route-card-new{ display:none; }
+  .fila-tarjeta .route-card-body{ gap:4px; padding:10px 12px 12px; }
+  .fila-tarjeta .route-card-name{ font-size:15px; line-height:1.25; min-height:2.5em;
+    display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .fila-tarjeta .route-card-stats{ font-size:13px; white-space:nowrap; }
+}
+
 
 /* La ultima ruta que entro: la primera de la rejilla y distinta de las otras
    56. En blanco sobre la foto y con el borde marcado, no en uno de los dos
