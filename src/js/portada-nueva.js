@@ -20,7 +20,7 @@
     return node;
   };
   const icons = [
-    'M13 5l-3 6 3 3 2 7M10 11l-3 3-3-2M10 14l-2 7M13 8l3 3 3 1M14 3a1.5 1.5 0 1 0 3 0 1.5 1.5 0 1 0-3 0',
+    'M12 21s-6-5.3-6-10a6 6 0 0 1 12 0c0 4.7-6 10-6 10zM12 9.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 1 0 0-3',
     'M5 19l5-6 4 2 5-9M5 19a2 2 0 1 0 0 .1M19 6a2 2 0 1 0 0 .1',
     'M2 19l7-12 5 7 3-4 5 9H2'
   ];
@@ -57,7 +57,7 @@
   const altitude = el('b','alt-mountain-alt');
   const routes = el('p','alt-mountain-count');
   const profileLink = el('a','alt-profile-link');
-  const profileLabel = el('span','alt-profile-label',t('Perfil de la ruta','Ibilbidearen profila'));
+  const profileLabel = el('span','alt-profile-label',t('Perfil de la ruta más corta','Ibilbide laburrenaren profila'));
   const profileTitle = el('span','alt-profile-title');
   const graph = el('div','alt-profile-graph');
   profileLink.append(profileLabel,profileTitle,graph);
@@ -67,6 +67,7 @@
   detail.append(name,altitude,routes,profileLink,more);
   mountainBox.append(selector,detail);
   const visible = c => !c.classList.contains('is-hidden');
+  const enFilas = () => grid.classList.contains('en-filas');
   const available = m => m.cards.filter(visible);
   function paintSelection(){
     if (!selected) return;
@@ -90,8 +91,9 @@
     summary.textContent=t('Ver rutas','Ibilbideak ikusi')+' ('+chosen.length+')';
   }
   function paintMountains(){
-    const choices=summits.filter(m=>available(m).length);
-    mountainBox.hidden=grid.hidden||!choices.length;
+    const choices=summits.filter(m=>available(m).length)
+      .sort((a,b)=>available(b).length-available(a).length||b.e-a.e);
+    mountainBox.hidden=grid.hidden||enFilas()||!choices.length;
     if(!choices.length) return;
     if(!choices.includes(selected)) selected=choices[0];
     const short=choices.slice(0,5);
@@ -112,16 +114,15 @@
     const filtered=n!==cards.length;
     heading.textContent=filtered?t('Rutas','Ibilbideak'):t('Últimas rutas','Azken ibilbideak');
     count.textContent=n+' '+t('rutas','ibilbide');
-    listHeading.hidden=grid.hidden||!n;
+    listHeading.hidden=grid.hidden||enFilas()||!n;
     paintMountains();
   }
   new MutationObserver(refresh).observe(totals,{childList:true,characterData:true,subtree:true});
+  new MutationObserver(refresh).observe(grid,{attributes:true,attributeFilter:['class','hidden']});
   refresh();
   fetch(grid.dataset.montes).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(data=>{
-    const fav=['Oiz','Urko','Kalamua','Akarregi','Baldaburu'];
-    const rank=n=>fav.includes(n)?fav.indexOf(n):fav.length;
     summits=data.c.map(m=>({...m,cards:m.r.map(s=>bySlug.get(s)).filter(Boolean)}))
-      .filter(m=>m.cards.length).sort((a,b)=>rank(a.n)-rank(b.n)||a.n.localeCompare(b.n));
+      .filter(m=>m.cards.length);
     document.body.classList.add('alt-diseno-activo');refresh();
   }).catch(()=>{ /* Sin datos de montes siguen disponibles las fichas reales. */ });
   document.body.classList.add('alt-diseno-activo');
