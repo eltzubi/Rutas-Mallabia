@@ -426,6 +426,59 @@
     return { az: az, alt: 90 - zen / rad, sale: medio - 4 * arco, pone: medio + 4 * arco,
              azPuesta: 360 - Math.acos(Math.sin(dec) / Math.cos(lat * rad)) / rad };
   }
+  /* El cielo del horizonte con el tiempo de ahora (20 dic 2026). Lo pide a
+     Open-Meteo, el mismo servicio del pronostico de las fichas, y lo guarda
+     media hora. La hora pone la luz (data-fase) y el tiempo las nubes, la
+     lluvia, la niebla o la nieve (data-tiempo). Sin respuesta, se queda el
+     cielo de la hora. ?tiempo=lluvia fuerza una plantilla para verla. */
+  var TIEMPOS = ['despejado','nubes','cubierto','niebla','llovizna','lluvia','nieve','tormenta'];
+  var NOMBRE_TIEMPO = { despejado: ['despejado','oskarbi'], nubes: ['algunas nubes','hodei batzuk'],
+    cubierto: ['cubierto','estalita'], niebla: ['niebla','lainoa'], llovizna: ['llovizna','zirimiria'],
+    lluvia: ['lluvia','euria'], nieve: ['nieve','elurra'], tormenta: ['tormenta','ekaitza'] };
+  function tiempoDeCodigo(c){
+    return c <= 1 ? 'despejado' : c === 2 ? 'nubes' : c === 3 ? 'cubierto' : c <= 48 ? 'niebla'
+      : c <= 57 ? 'llovizna' : c <= 67 ? 'lluvia' : c <= 77 ? 'nieve' : c <= 82 ? 'lluvia'
+      : c <= 86 ? 'nieve' : 'tormenta';
+  }
+  function cieloConTiempo(bloque, lat, lon){
+    function pon(tipo, temp){
+      bloque.dataset.tiempo = tipo;
+      var cielo = bloque.querySelector('.monte-cielo');
+      if (!cielo.querySelector('.cielo-fondo')){
+        var fondo = document.createElement('div'), frente = document.createElement('div');
+        fondo.className = 'cielo-fondo'; frente.className = 'cielo-frente';
+        fondo.setAttribute('aria-hidden', 'true'); frente.setAttribute('aria-hidden', 'true');
+        cielo.insertBefore(fondo, cielo.firstChild); cielo.appendChild(frente);
+      }
+      var linea = bloque.querySelector('.monte-ahora');
+      if (!linea){
+        linea = document.createElement('span'); linea.className = 'monte-ahora';
+        bloque.querySelector('.monte-cabecera').appendChild(linea);
+      }
+      linea.textContent = (eu ? 'Orain Trabakuan: ' : 'Ahora en Trabakua: ') +
+        (typeof temp === 'number' ? Math.round(temp) + ' °C, ' : '') + NOMBRE_TIEMPO[tipo][eu ? 1 : 0];
+    }
+    var forzado = null;
+    try { forzado = new URLSearchParams(location.search).get('tiempo'); } catch (e) {}
+    if (TIEMPOS.indexOf(forzado) >= 0){ pon(forzado, null); return; }
+    var clave = 'cielo-ahora';
+    try {
+      var g = JSON.parse(sessionStorage.getItem(clave) || 'null');
+      if (g && Date.now() - g.t < 30 * 60e3 && TIEMPOS.indexOf(g.tipo) >= 0){ pon(g.tipo, g.temp); return; }
+    } catch (e) {}
+    if (navigator.onLine === false || typeof fetch !== 'function') return;
+    var url = 'https://api.open-meteo.com/v1/forecast?latitude=' + Number(lat).toFixed(2) +
+      '&longitude=' + Number(lon).toFixed(2) + '&current=weather_code,temperature_2m&timezone=Europe%2FMadrid';
+    fetch(url, { mode: 'cors' }).then(function(r){ return r.ok ? r.json() : Promise.reject(r.status); })
+      .then(function(d){
+        var c = d && d.current;
+        if (!c || typeof c.weather_code !== 'number') return;
+        var tipo = tiempoDeCodigo(c.weather_code);
+        try { sessionStorage.setItem(clave, JSON.stringify({ t: Date.now(), tipo: tipo, temp: c.temperature_2m })); } catch (e) {}
+        pon(tipo, c.temperature_2m);
+      })
+      .catch(function(){ /* sin cobertura o servicio caido: el cielo de la hora */ });
+  }
   function horaLocal(minUTC, fecha){
     var d = new Date(Date.UTC(fecha.getUTCFullYear(), fecha.getUTCMonth(), fecha.getUTCDate()) + minUTC * 6e4);
     return d.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: 'Europe/Madrid' });
@@ -460,6 +513,8 @@
       var fase = (minAhora < s.sale - 30 || minAhora > s.pone + 40) ? 'noche'
         : (minAhora > s.pone - 75 || minAhora < s.sale + 45) ? 'ocaso' : 'dia';
       bloque.querySelector('.monte-cielo').dataset.fase = fase;
+      bloque.dataset.fase = fase;
+      cieloConTiempo(bloque, datos.lat, datos.lon);
       if (s.alt > -2){
         var sx = s.az * GRADO, sy = SUELO - 60 - Math.max(0, s.alt) * 8;
         dibujo.appendChild(nodo('circle', { cx: sx, cy: sy, r: 90, class: 'monte-halo' }));

@@ -295,3 +295,16 @@ bloque de filas, debajo de Todas/Fácil/Media/Difícil y encima de «A pie».
   Santamañazar, Astarloako atxa → Astarloko Atxa). Puesto por Claude, **pendiente de que el autor lo mire**.
 - Textos en euskera puestos por Claude, pendientes de revisión: «Aukeratu mendi bat», «N ibilbidek igotzen dute»,
   «Guztiak ikusi», «Eguzkia HH:MMetan sartzen da, X atzean», «Egunsentia:», las direcciones y I/E/H/M.
+
+### El cielo con el tiempo de ahora (20 diciembre 2026)
+
+El autor pidió «ver el clima que hace en la zona como fondo». `cieloConTiempo()` en `filters.js` pide a
+**Open-Meteo** (`current=weather_code,temperature_2m`, coordenadas del aparcamiento redondeadas a 0,01°)
+el tiempo de ahora, lo guarda **media hora** en `sessionStorage` (`cielo-ahora`) y pone `data-tiempo` en
+`.monte`: despejado, nubes, cubierto, niebla, llovizna, lluvia, nieve o tormenta (códigos WMO). La hora
+sigue poniendo la luz (`data-fase`). Las plantillas son CSS puro al final de `home.css` (nubes que se
+mueven detrás de los montes, lluvia y nieve delante, relámpago, niebla en los valles); con
+«reducir movimiento» se quedan quietas. Debajo del título: «Ahora en Trabakua: 9 °C, lluvia». Sin red o
+sin respuesta, el cielo de la hora. `?tiempo=lluvia` fuerza una plantilla para verla. Primero se probó
+en `index-nuevo.html` y el autor pidió ponerlo también en la portada de siempre. El aviso legal nombra
+ahora esta petición (los dos idiomas). Textos en euskera puestos por Claude, pendientes de revisar.

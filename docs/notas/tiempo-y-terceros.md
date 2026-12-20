@@ -65,3 +65,7 @@ rastreo ni analítica de ningún tipo». Se le planteó al autor quitarlo —el 
 ese punto— y eligió dejarlo y declararlo, así que **el aviso legal lo nombra ahora en los dos
 idiomas** y la frase de las cookies dice «no pone ninguna cookie propia», con Google como única
 excepción. Si algún día entra otro contenido incrustado, lo mismo: mirar esas dos frases.
+
+**Desde el 20 de diciembre de 2026 la portada también pide a Open-Meteo** el tiempo de ahora, para el
+cielo del horizonte «Elige un monte» (detalle en `portada.md`). No es un servicio nuevo, pero el aviso
+legal decía que solo lo pedía el bloque de las fichas: se añadió esa frase en los dos idiomas.
