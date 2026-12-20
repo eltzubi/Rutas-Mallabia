@@ -634,8 +634,9 @@
      home.css) y, en cada cima, una ladera en sombra y otra con luz. La luz
      viene del lado donde esta el sol ahora; de noche, del oeste. Todo va
      recortado por la misma silueta: es un dibujo, no el terreno real. */
-  function relieve(dibujo, d, cimas, s){
-    var defs = nodo('defs', {});
+  function relieve(dibujo, tierra, d, cimas, s){
+    Array.prototype.forEach.call(dibujo.querySelectorAll('.monte-defs,.monte-relieve'), function(n){ n.remove(); });
+    var defs = nodo('defs', { class: 'monte-defs' });
     ['dia', 'ocaso', 'noche'].forEach(function(f){
       var g = nodo('linearGradient', { id: 'tierra-' + f, gradientUnits: 'userSpaceOnUse', x1: 0, y1: 110, x2: 0, y2: ALTO });
       ['0', '.32', '.6', '1'].forEach(function(o, i){ g.appendChild(nodo('stop', { offset: o, class: 'tierra-' + f + '-' + i })); });
@@ -644,7 +645,7 @@
     var recorte = nodo('clipPath', { id: 'monte-recorte' });
     recorte.appendChild(nodo('path', { d: d }));
     defs.appendChild(recorte);
-    dibujo.appendChild(defs);
+    dibujo.insertBefore(defs, tierra);
     var capa = nodo('g', { 'clip-path': 'url(#monte-recorte)', class: 'monte-relieve' });
     var azLuz = s.alt > -6 ? s.az : 270;
     cimas.forEach(function(c){
@@ -664,7 +665,7 @@
         'T' + (x + sm * r * .73) + ' ' + ALTO }));
     });
     capa.appendChild(nodo('path', { d: d, class: 'monte-borde' }));
-    dibujo.appendChild(capa);
+    dibujo.insertBefore(capa, tierra.nextSibling);
   }
   function montaMonte(caja){
     var url = results.dataset && results.dataset.montes;
@@ -686,18 +687,6 @@
       var W = 360 * GRADO;
       var dibujo = nodo('svg', { viewBox: '0 0 ' + W + ' ' + ALTO, class: 'monte-dibujo', role: 'img',
         'aria-label': eu ? 'Trabakutik ikusten diren mendiak' : 'Los montes que se ven desde Trabakua' });
-      var ahora = new Date(), s = sol(ahora, datos.lat, datos.lon);
-      var minAhora = ahora.getUTCHours() * 60 + ahora.getUTCMinutes();
-      var fase = (minAhora < s.sale - 30 || minAhora > s.pone + 40) ? 'noche'
-        : (minAhora > s.pone - 75 || minAhora < s.sale + 45) ? 'ocaso' : 'dia';
-      bloque.querySelector('.monte-cielo').dataset.fase = fase;
-      bloque.dataset.fase = fase;
-      cieloConTiempo(bloque, datos.lat, datos.lon);
-      if (s.alt > -2){
-        var sx = s.az * GRADO, sy = SUELO - 60 - Math.max(0, s.alt) * 8;
-        dibujo.appendChild(nodo('circle', { cx: sx, cy: sy, r: 90, class: 'monte-halo' }));
-        dibujo.appendChild(nodo('circle', { cx: sx, cy: sy, r: 22, class: 'monte-astro' }));
-      }
       // La silueta: cada cima levanta el horizonte alrededor de su rumbo,
       // mas ancha cuanto mas cerca esta.
       var d = 'M0 ' + ALTO;
@@ -710,8 +699,8 @@
         d += 'L' + x + ' ' + y.toFixed(1);
       }
       d += 'L' + W + ' ' + ALTO + 'Z';
-      dibujo.appendChild(nodo('path', { d: d, class: 'monte-tierra' }));
-      relieve(dibujo, d, cimas, s);
+      var tierra = nodo('path', { d: d, class: 'monte-tierra' });
+      dibujo.appendChild(tierra);
       (eu ? ['I', 'E', 'H', 'M'] : ['N', 'E', 'S', 'O']).forEach(function(t, i){
         var et = nodo('text', { x: i * 90 * GRADO + (i ? 0 : 24), y: ALTO - 22, class: 'monte-card' });
         et.textContent = t;
@@ -738,18 +727,51 @@
       });
       var giro = bloque.querySelector('.monte-giro');
       giro.appendChild(dibujo);
-      // La hora del sol, y tras que monte se pone.
-      var cercana = null;
-      cimas.forEach(function(c){
-        var db = Math.abs(((c.b - s.azPuesta + 540) % 360) - 180);
-        if (c.conNombre && db < 8 && (!cercana || db < cercana.db)) cercana = { c: c, db: db };
-      });
-      var texto;
-      if (minAhora > s.pone + 40 || minAhora < s.sale - 30)
-        texto = (eu ? 'Egunsentia: ' : 'Amanece a las ') + horaLocal(s.sale + (minAhora > s.pone ? 1440 : 0), ahora);
-      else texto = (eu ? 'Eguzkia ' + horaLocal(s.pone, ahora) + 'etan sartzen da' : 'El sol se pone a las ' + horaLocal(s.pone, ahora)) +
-        (cercana ? (eu ? ', ' + cercana.c.n + ' atzean' : ' tras ' + cercana.c.n) : '');
-      bloque.querySelector('.monte-sol').textContent = texto;
+      /* La luz (dia, ocaso, noche), el sol, el relieve y el tiempo. Se
+         vuelven a calcular al volver a la pagina y cada 10 minutos: si no,
+         una pagina abierta al atardecer seguia en atardecer de noche. */
+      function luz(){
+        var ahora = new Date(), s = sol(ahora, datos.lat, datos.lon);
+        var minAhora = ahora.getUTCHours() * 60 + ahora.getUTCMinutes();
+        var fase = (minAhora < s.sale - 30 || minAhora > s.pone + 40) ? 'noche'
+          : (minAhora > s.pone - 75 || minAhora < s.sale + 45) ? 'ocaso' : 'dia';
+        var cambia = bloque.dataset.fase && bloque.dataset.fase !== fase;
+        bloque.querySelector('.monte-cielo').dataset.fase = fase;
+        bloque.dataset.fase = fase;
+        Array.prototype.forEach.call(dibujo.querySelectorAll('.monte-halo,.monte-astro'), function(n){ n.remove(); });
+        if (s.alt > -2){
+          var sx = s.az * GRADO, sy = SUELO - 60 - Math.max(0, s.alt) * 8;
+          dibujo.insertBefore(nodo('circle', { cx: sx, cy: sy, r: 90, class: 'monte-halo' }), tierra);
+          dibujo.insertBefore(nodo('circle', { cx: sx, cy: sy, r: 22, class: 'monte-astro' }), tierra);
+        }
+        relieve(dibujo, tierra, d, cimas, s);
+        // La hora del sol, y tras que monte se pone.
+        var cercana = null;
+        cimas.forEach(function(c){
+          var db = Math.abs(((c.b - s.azPuesta + 540) % 360) - 180);
+          if (c.conNombre && db < 8 && (!cercana || db < cercana.db)) cercana = { c: c, db: db };
+        });
+        var texto;
+        if (minAhora > s.pone + 40 || minAhora < s.sale - 30)
+          texto = (eu ? 'Egunsentia: ' : 'Amanece a las ') + horaLocal(s.sale + (minAhora > s.pone ? 1440 : 0), ahora);
+        else texto = (eu ? 'Eguzkia ' + horaLocal(s.pone, ahora) + 'etan sartzen da' : 'El sol se pone a las ' + horaLocal(s.pone, ahora)) +
+          (cercana ? (eu ? ', ' + cercana.c.n + ' atzean' : ' tras ' + cercana.c.n) : '');
+        bloque.querySelector('.monte-sol').textContent = texto;
+        if (cambia && bloque.dataset.tiempo){
+          try { cieloAnimado(bloque, bloque.dataset.tiempo); } catch (e) {}
+        }
+        cieloConTiempo(bloque, datos.lat, datos.lon);
+      }
+      luz();
+      var ultimaLuz = Date.now();
+      function refresca(){
+        if (document.hidden || !bloque.isConnected || Date.now() - ultimaLuz < 60e3) return;
+        ultimaLuz = Date.now();
+        luz();
+      }
+      document.addEventListener('visibilitychange', refresca);
+      window.addEventListener('pageshow', refresca);
+      setInterval(refresca, 10 * 60e3);
       monte = { bloque: bloque, cimas: cimas, giro: giro, dibujo: dibujo, elegida: null, abierta: false };
       dibujo.addEventListener('click', function(ev){
         var m = dibujo.getScreenCTM && dibujo.getScreenCTM();
