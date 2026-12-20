@@ -126,4 +126,52 @@
     document.body.classList.add('alt-diseno-activo');refresh();
   }).catch(()=>{ /* Sin datos de montes siguen disponibles las fichas reales. */ });
   document.body.classList.add('alt-diseno-activo');
+
+  /* Cielo con el tiempo de ahora en Trabakua (Open-Meteo, el mismo servicio
+     que el pronostico de las fichas, ya nombrado en el aviso legal). Solo en
+     esta portada de prueba. Si no hay respuesta, se queda el cielo de la hora.
+     ?tiempo=lluvia (despejado, nubes, cubierto, niebla, llovizna, lluvia,
+     nieve, tormenta) fuerza una plantilla para verla. */
+  (function(){
+    const TIPOS=['despejado','nubes','cubierto','niebla','llovizna','lluvia','nieve','tormenta'];
+    const NOMBRE={despejado:['Despejado','Oskarbi'],nubes:['Algunas nubes','Hodei batzuk'],
+      cubierto:['Cubierto','Estalita'],niebla:['Niebla','Lainoa'],llovizna:['Llovizna','Zirimiria'],
+      lluvia:['Lluvia','Euria'],nieve:['Nieve','Elurra'],tormenta:['Tormenta','Ekaitza']};
+    const deCodigo=c=>c<=1?'despejado':c===2?'nubes':c===3?'cubierto':c<=48?'niebla':c<=57?'llovizna'
+      :c<=67?'lluvia':c<=77?'nieve':c<=82?'lluvia':c<=86?'nieve':'tormenta';
+    const forzado=new URLSearchParams(location.search).get('tiempo');
+    function pon(tipo,temp){
+      const monte=document.querySelector('.monte');
+      const cielo=monte&&monte.querySelector('.monte-cielo');
+      if(!cielo) return false;
+      monte.dataset.tiempo=tipo;
+      monte.dataset.fase=cielo.dataset.fase||'dia';
+      if(!cielo.querySelector('.cielo-fondo')){
+        cielo.prepend(el('div','cielo-fondo'));
+        cielo.appendChild(el('div','cielo-frente'));
+        cielo.querySelector('.cielo-fondo').setAttribute('aria-hidden','true');
+        cielo.querySelector('.cielo-frente').setAttribute('aria-hidden','true');
+      }
+      let linea=monte.querySelector('.monte-ahora');
+      if(!linea){linea=el('span','monte-ahora');monte.querySelector('.monte-cabecera').appendChild(linea);}
+      linea.textContent=t('Ahora en Trabakua: ','Orain Trabakuan: ')+(temp!=null?Math.round(temp)+' °C, ':'')+NOMBRE[tipo][eu?1:0].toLowerCase();
+      return true;
+    }
+    function cuando(listo){
+      if(document.querySelector('.monte-cielo')){listo();return;}
+      const ob=new MutationObserver(()=>{if(document.querySelector('.monte-cielo')){ob.disconnect();listo();}});
+      ob.observe(document.body,{childList:true,subtree:true});
+    }
+    if(TIPOS.includes(forzado)){cuando(()=>pon(forzado,null));return;}
+    const clave='cielo-ahora';
+    try{const g=JSON.parse(sessionStorage.getItem(clave)||'null');
+      if(g&&Date.now()-g.t<30*60e3){cuando(()=>pon(g.tipo,g.temp));return;}}catch(e){}
+    fetch('https://api.open-meteo.com/v1/forecast?latitude=43.21&longitude=-2.55&current=weather_code,temperature_2m&timezone=Europe%2FMadrid',{mode:'cors'})
+      .then(r=>r.ok?r.json():Promise.reject(r.status))
+      .then(d=>{const c=d&&d.current;if(!c||typeof c.weather_code!=='number')return;
+        const tipo=deCodigo(c.weather_code),temp=c.temperature_2m;
+        try{sessionStorage.setItem(clave,JSON.stringify({t:Date.now(),tipo,temp}));}catch(e){}
+        cuando(()=>pon(tipo,temp));})
+      .catch(()=>{});
+  })();
 })();
