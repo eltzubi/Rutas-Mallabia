@@ -868,9 +868,15 @@
     else puente.volverAlNavegador();
   });
   barra.insertBefore(b, barra.children[1] || null);
+  // Con la barra a la vista, «Navegar con la app» de arriba sobra: hace lo
+  // mismo que «Navegar» (lo pidio el autor el 20 dic 2026). Solo en la app;
+  // en pantalla ancha, sin barra, vuelve a salir.
+  var arriba = enlace && enlace.closest('.gps-nav-entry');
   function avisa(){
+    var conBarra = getComputedStyle(barra).display !== 'none';
+    if (arriba) arriba.hidden = conBarra;
     if (typeof puente.barraPropia !== 'function') return;
-    try { puente.barraPropia(getComputedStyle(barra).display !== 'none'); } catch (e) {}
+    try { puente.barraPropia(conBarra); } catch (e) {}
   }
   avisa();
   window.addEventListener('resize', avisa);
