@@ -62,8 +62,8 @@ body.portada-nueva {
   .portada-nueva .esfuerzo-filtro {padding:4px 0 8px}
   .portada-nueva .esfuerzo-chip {min-height:37px}
   .portada-nueva .monte {border:1px solid var(--line);background:#101e29;border-radius:16px;margin:6px 0 16px}
-  .portada-nueva .monte-cabecera {padding:12px 14px 8px;background:#101e29!important}
-  .portada-nueva .monte-cielo {background:linear-gradient(#142534,#101e29);border-block:1px solid #ffffff15}
+  .portada-nueva .monte .monte-cabecera {padding:12px 14px 8px;margin:0}
+  .portada-nueva .monte-cielo {border-bottom:1px solid #ffffff15}
   .portada-nueva .monte-tierra {fill:#23452b;stroke:#adf64e;stroke-width:3}
   .portada-nueva .monte-cima.elegida .monte-punto {fill:#adf64e}
   .portada-nueva .monte-ficha {padding:10px 12px 12px}
