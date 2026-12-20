@@ -631,13 +631,14 @@
     var ek = ['iparraldera', 'ipar-ekialdera', 'ekialdera', 'hego-ekialdera', 'hegoaldera', 'hego-mendebaldera', 'mendebaldera', 'ipar-mendebaldera'];
     return (eu ? ek : es)[Math.round(b / 45) % 8];
   }
-  /* La vista desde la cima del monte elegido: el relieve de verdad
-     (data/vistas/<monte>.json, de scripts/make_vistas.py con un modelo de
-     elevacion), en 24 franjas de distancia que se dibujan de la mas lejana a
-     la mas cercana, cada vez mas tapadas por la bruma. En alto, el doble que
-     en la realidad: a escala, en un movil, el horizonte seria una raya. Solo
-     llevan nombre, y se pueden elegir, las cimas que nombran tus fichas.
-     Se gira deslizando; las flechas y los nombres cambian de monte. */
+  /* La vista de 360 grados desde 200 m por encima de Trabakua: el relieve
+     de verdad (data/vista-trabakua.json, de scripts/make_vistas.py con un
+     modelo de elevacion), en 24 franjas de distancia que se dibujan de la mas
+     lejana a la mas cercana, cada vez mas tapadas por la bruma. En alto, el
+     doble que en la realidad: a escala, en un movil, el horizonte seria una
+     raya. Solo llevan nombre, y se pueden elegir, las cimas que nombran tus
+     fichas. Se gira deslizando; las flechas y los nombres eligen monte y la
+     vista gira hasta el. */
   var VISTA_ALTO = 2;
   var VISTA_LUZ = {
     dia:   { cerca: [38, 70, 46],   bruma: [190, 205, 215], cresta: 'rgba(255,255,255,.28)' },
@@ -664,7 +665,7 @@
   function montaMonte(caja){
     var url = results.dataset && results.dataset.montes;
     if (!url || typeof fetch !== 'function' || !document.createElement('canvas').getContext) return;
-    var base = url.replace(/montes\.json.*$/, 'vistas/');
+    var base = url.replace(/montes\.json.*$/, '');
     var bloque = document.createElement('div');
     bloque.className = 'monte'; bloque.hidden = true;
     bloque.innerHTML = '<div class="fila-cabecera monte-cabecera"><p class="fila-titulo" role="heading" aria-level="2"></p>' +
@@ -684,7 +685,7 @@
       var porSlug = {};
       cards.forEach(function(c){ porSlug[slugDe(c.getAttribute('href'))] = c; });
       var cimas = datos.c.map(function(c){
-        return { n: c.n, e: c.e, d: c.d, b: c.b, v: !!(c.v && c.w), w: c.w,
+        return { n: c.n, e: c.e, d: c.d, b: c.b, v: !!c.v,
           rutas: c.r.map(function(s){ return porSlug[s]; }).filter(Boolean) };
       }).filter(function(c){ return c.rutas.length; });
       var porNombre = {};
@@ -692,11 +693,16 @@
       var cielo = bloque.querySelector('.monte-cielo');
       var paisaje = bloque.querySelector('.monte-paisaje'), marcas = bloque.querySelector('.monte-marcas');
       marcas.setAttribute('role', 'img');
-      var W = 0, H = 0, PPG = 5.6, s = null, objetivos = [], anim = 0, vistas = {};
+      var W = 0, H = 0, PPG = 5.6, s = null, objetivos = [], anim = 0;
       var quieto = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
       function dif(a, b){ return ((a - b + 540) % 360) - 180; }
       function X(b){ return W / 2 + dif(b, monte.centro) * PPG; }
-      function Y(v, a){ return 78 + (v.tope - a) * PPG * VISTA_ALTO; }
+      function Y(v, a){ return 88 + (topeEn(v, monte.centro) - a) * PPG * VISTA_ALTO; }
+      function topeEn(v, rumbo){
+        var p = ((rumbo % 360) + 360) % 360 / v.paso, i0 = Math.floor(p) % v.topes.length, i1 = (i0 + 1) % v.topes.length;
+        return v.topes[i0] + (v.topes[i1] - v.topes[i0]) * (p - Math.floor(p));
+      }
+      function marcaDe(c){ return monte.vista && monte.vista.c.filter(function(m){ return m.n === c.n; })[0]; }
       function lienzos(){
         var r = cielo.getBoundingClientRect(), ratio = Math.min(window.devicePixelRatio || 1, 2);
         W = Math.round(r.width); H = Math.round(r.height);
@@ -706,26 +712,32 @@
           c.getContext('2d').setTransform(ratio, 0, 0, ratio, 0, 0);
         });
       }
-      function cargaVista(c){
-        if (!vistas[c.n]){
-          vistas[c.n] = fetch(base + c.w).then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
-            .then(function(d){
-              var f = d.f.map(function(t){ return decodificaFranja(t, d.unidad); }), tope = -90;
-              f.forEach(function(fila){ fila.forEach(function(a){ if (a > tope) tope = a; }); });
-              return { paso: d.paso, f: f, tope: tope, c: d.c };
-            });
-          vistas[c.n].catch(function(){ delete vistas[c.n]; });
-        }
-        return vistas[c.n];
-      }
-      // Hacia donde mirar al llegar a una cima: donde mas cimas con nombre se ven.
-      function mejorRumbo(v){
-        var mejor = 0, cuenta = -1;
-        for (var r = 0; r < 360; r += 5){
-          var n = v.c.filter(function(m){ var c = porNombre[m.n]; return c && c.v && !c.off && Math.abs(dif(m.b, r)) < 30; }).length;
-          if (n > cuenta){ cuenta = n; mejor = r; }
-        }
-        return mejor;
+      // La altura de la vista cambia con el rumbo: la cresta mas alta en 35
+      // grados a cada lado, suavizada, queda arriba. Asi ni Oiz se sale ni, hacia
+      // el mar, queda medio cuadro de cielo vacio; al girar sube y baja poco a poco.
+      function cargaVista(){
+        if (!datos.w) return Promise.reject(new Error('sin vista'));
+        return fetch(base + datos.w).then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
+          .then(function(d){
+            var f = d.f.map(function(t){ return decodificaFranja(t, d.unidad); }), arriba = [];
+            for (var i = 0; i < f[0].length; i++){
+              var m = -90;
+              for (var k = 0; k < f.length; k++) if (f[k][i] > m) m = f[k][i];
+              arriba.push(m);
+            }
+            var n = arriba.length, ven = Math.round(35 / d.paso), suave = Math.round(15 / d.paso), local = [], topes = [], j;
+            for (i = 0; i < n; i++){
+              var mm = -90;
+              for (j = -ven; j <= ven; j++) mm = Math.max(mm, arriba[(i + j + n) % n]);
+              local.push(mm);
+            }
+            for (i = 0; i < n; i++){
+              var suma = 0;
+              for (j = -suave; j <= suave; j++) suma += local[(i + j + n) % n];
+              topes.push(suma / (2 * suave + 1));
+            }
+            return { paso: d.paso, f: f, topes: topes, c: d.c, h: d.h };
+          });
       }
       function dibuja(){
         if (!W || !H || !monte) return;
@@ -765,50 +777,54 @@
             cx.strokeStyle = luzde.cresta; cx.lineWidth = 1; cx.stroke();
             cx.globalAlpha = 1;
           }
-          // las cimas con nombre que se ven desde aqui
+          // Las cimas de las fichas: primero los puntos; despues, en cuatro
+          // alturas, los nombres que caben sin pisarse (la elegida y luego las
+          // mas altas): el resto se queda en punto, que tambien se toca.
+          var sel = monte.elegida;
           var lista = v.c.filter(function(m){ var c = porNombre[m.n]; return c && c.v; })
-            .sort(function(a, b){ return porNombre[b.n].e - porNombre[a.n].e; });
+            .sort(function(a, b){ return (porNombre[b.n] === sel) - (porNombre[a.n] === sel) || porNombre[b.n].e - porNombre[a.n].e; });
           var puntos = [];
-          // Primero los puntos; despues, en cuatro alturas, los nombres que caben
-          // sin pisarse (los mas altos antes): el resto se queda en punto.
-          lista.forEach(function(m){
-            var c = porNombre[m.n], x = X(m.b);
-            if (x < 6 || x > W - 6) return;
-            mx.fillStyle = c.off ? 'rgba(255,255,255,.35)' : '#fff';
-            mx.beginPath(); mx.arc(x, Y(v, m.a), 2.5, 0, Math.PI * 2); mx.fill();
-            // tambien el punto solo se puede tocar
-            if (!c.off) puntos.push({ x: x, y: Y(v, m.a), arriba: Y(v, m.a) - 10, ancho: 16, alto: 0, c: c });
-          });
-          mx.font = '700 11px Karla,sans-serif'; mx.textAlign = 'center';
           lista.forEach(function(m){
             var c = porNombre[m.n], x = X(m.b), y = Y(v, m.a);
-            if (c.off) return;
-            var texto = m.n + ' ' + String(Math.round(m.d * (m.d < 10 ? 10 : 1)) / (m.d < 10 ? 10 : 1)).replace('.', ',') + ' km';
-            var ancho = mx.measureText(texto).width + 12, alto = 18;
+            if (x < 6 || x > W - 6) return;
+            mx.beginPath(); mx.arc(x, y, c === sel ? 4.5 : 2.5, 0, Math.PI * 2);
+            if (m.o){ mx.strokeStyle = c === sel ? '#fde68a' : 'rgba(255,255,255,.55)'; mx.lineWidth = 1.2; mx.stroke(); }
+            else { mx.fillStyle = c.off ? 'rgba(255,255,255,.35)' : c === sel ? '#fde68a' : '#fff'; mx.fill(); }
+            if (!c.off) puntos.push({ x: x, y: y, arriba: y - 10, ancho: 16, alto: 0, c: c });
+          });
+          mx.textAlign = 'center';
+          lista.forEach(function(m){
+            var c = porNombre[m.n], x = X(m.b), y = Y(v, m.a), elegida = c === sel;
+            if (c.off || (m.o && !elegida)) return;
+            mx.font = elegida ? '700 13px Karla,sans-serif' : '700 11px Karla,sans-serif';
+            var texto = m.n + (m.o ? (eu ? ' (ezkutuan)' : ' (no se ve)') : ' ' +
+              String(Math.round(m.d * (m.d < 10 ? 10 : 1)) / (m.d < 10 ? 10 : 1)).replace('.', ',') + ' km');
+            var ancho = mx.measureText(texto).width + 12, alto = elegida ? 22 : 18;
             if (x < ancho / 2 + 3 || x > W - ancho / 2 - 3) return;
-            var sitio = [38, 58, 78, 98].filter(function(arriba){
+            var sitio = [38, 60, 82, 104].filter(function(arriba){
               if (arriba + alto > y - 6) return false;
               return !objetivos.some(function(o){
-                var cruzaPalo = o.arriba < arriba && Math.abs(o.x - x) < ancho / 2 + 2;   // su palo pasaria por mi pastilla
-                return (Math.abs(o.x - x) < (ancho + o.ancho) / 2 + 4 && o.arriba === arriba) || cruzaPalo ||
-                  (arriba < o.arriba && Math.abs(x - o.x) < o.ancho / 2 + 2);              // mi palo pasaria por la suya
+                return (Math.abs(o.x - x) < (ancho + o.ancho) / 2 + 4 && Math.abs(o.arriba - arriba) < Math.max(alto, o.alto)) ||
+                  (o.arriba < arriba && Math.abs(o.x - x) < ancho / 2 + 2) ||
+                  (arriba < o.arriba && Math.abs(x - o.x) < o.ancho / 2 + 2);
               });
             })[0];
             if (sitio === undefined) return;
-            mx.fillStyle = 'rgba(9,25,40,.82)';
+            mx.fillStyle = elegida ? 'rgba(9,25,40,.92)' : 'rgba(9,25,40,.8)';
             mx.beginPath();
-            if (mx.roundRect) mx.roundRect(x - ancho / 2, sitio, ancho, alto, 9); else mx.rect(x - ancho / 2, sitio, ancho, alto);
+            if (mx.roundRect) mx.roundRect(x - ancho / 2, sitio, ancho, alto, 10); else mx.rect(x - ancho / 2, sitio, ancho, alto);
             mx.fill();
-            mx.fillStyle = '#fff';
-            mx.fillText(texto, x, sitio + alto - 5);
-            mx.fillStyle = 'rgba(255,255,255,.7)';
-            mx.fillRect(x - 0.5, sitio + alto, 1, Math.max(0, y - sitio - alto - 4));
+            if (elegida){ mx.strokeStyle = '#fde68a'; mx.lineWidth = 1; mx.stroke(); }
+            mx.fillStyle = elegida ? '#fde68a' : '#fff';
+            mx.fillText(texto, x, sitio + alto - (elegida ? 7 : 5));
+            mx.fillStyle = elegida ? '#fde68a' : 'rgba(255,255,255,.7)';
+            mx.fillRect(x - (elegida ? 1 : 0.5), sitio + alto, elegida ? 2 : 1, Math.max(0, y - sitio - alto - 5));
             objetivos.push({ x: x, y: y, arriba: sitio, ancho: ancho, alto: alto, c: c });
           });
           objetivos = objetivos.concat(puntos);
           // donde estas
           mx.textAlign = 'left'; mx.font = '700 12px Karla,sans-serif';
-          var aqui = (eu ? monte.elegida.n + ' tontorretik' : 'Desde la cima de ' + monte.elegida.n) + ' · ' + monte.elegida.e + ' m';
+          var aqui = eu ? 'Trabakuatik 200 m gorago ikusita' : 'Vista desde 200 m sobre Trabakua';
           mx.fillStyle = 'rgba(9,25,40,.6)';
           mx.fillRect(0, H - 24, mx.measureText(aqui).width + 20, 24);
           mx.fillStyle = '#fde68a'; mx.fillText(aqui, 10, H - 8);
@@ -852,19 +868,11 @@
         if (i < 0) return lista[0];
         return lista[(i + n + lista.length) % lista.length];
       }
-      // Sube a una cima: carga su vista y mira hacia «hacia» (o a lo mas lleno).
-      function sube(c, hacia){
-        cargaVista(c).then(function(v){
-          if (monte.elegida !== c) return;
-          monte.vista = v;
-          marcas.setAttribute('aria-label', eu ? c.n + ' tontorretik ikusten dena' : 'Lo que se ve desde la cima de ' + c.n);
-          if (anim){ cancelAnimationFrame(anim); anim = 0; }
-          var vuelta = monte.mirarA && v.c.filter(function(m){ return m.n === monte.mirarA; })[0];
-          monte.mirarA = null;
-          monte.centro = typeof hacia === 'number' ? hacia : vuelta ? vuelta.b : mejorRumbo(v);
-          textoSol();
-          dibuja();
-        }).catch(function(){ monte.vista = null; dibuja(); });
+      // Gira la vista hasta la cima elegida.
+      function mira(c){
+        var m = marcaDe(c);
+        if (monte.vista) gira(m ? m.b : c.b);
+        else monte.centro = c.b;
       }
       /* La luz (dia, ocaso, noche), el sol y el tiempo. Se vuelven a
          calcular al volver a la pagina y cada 10 minutos: si no, una pagina
@@ -874,7 +882,7 @@
         var ahora = new Date(), minAhora = ahora.getUTCHours() * 60 + ahora.getUTCMinutes(), cercana = null;
         (monte.vista ? monte.vista.c : []).forEach(function(m){
           var c = porNombre[m.n], db = Math.abs(dif(m.b, s.azPuesta));
-          if (c && c.v && db < 8 && (!cercana || db < cercana.db)) cercana = { n: m.n, db: db };
+          if (c && c.v && !m.o && db < 8 && (!cercana || db < cercana.db)) cercana = { n: m.n, db: db };
         });
         var texto;
         if (minAhora > s.pone + 40 || minAhora < s.sale - 30)
@@ -899,7 +907,8 @@
         cieloConTiempo(bloque, datos.lat, datos.lon);
         dibuja();
       }
-      monte = { bloque: bloque, cimas: cimas, elegida: null, abierta: false, centro: 0, vista: null, dibuja: dibuja, sube: sube };
+      monte = { bloque: bloque, cimas: cimas, elegida: null, abierta: false, centro: 0, vista: null, dibuja: dibuja, mira: mira };
+      marcas.setAttribute('aria-label', eu ? 'Trabakuatik 200 m gorago ikusten diren mendiak' : 'Los montes que se ven desde 200 m sobre Trabakua');
       bloque.__repinta = dibuja;
       lienzos();
       if ('ResizeObserver' in window) new ResizeObserver(function(){ lienzos(); dibuja(); }).observe(cielo);
@@ -914,8 +923,8 @@
       document.addEventListener('visibilitychange', refresca);
       window.addEventListener('pageshow', refresca);
       setInterval(refresca, 10 * 60e3);
-      // Deslizar gira la vista; tocar un nombre sube a esa cima (mirando hacia
-      // la de antes); las flechas pasan al monte de al lado.
+      // Deslizar gira la vista; tocar un nombre o un punto elige esa cima y la
+      // vista gira hasta ella; las flechas pasan al monte de al lado.
       var abajo = null;
       cielo.addEventListener('pointerdown', function(ev){
         abajo = { x: ev.clientX, y: ev.clientY, centro: monte.centro, movido: false };
@@ -942,12 +951,7 @@
           var dd = Math.abs(px - o.x);
           if (dentro && dd < dmin){ dmin = dd; mejor = o.c; }
         });
-        if (mejor){
-          // al llegar, mirando hacia la cima de la que vienes
-          monte.mirarA = monte.elegida && monte.elegida.n;
-          monte.abierta = false;
-          eligeMonte(mejor);
-        }
+        if (mejor){ monte.abierta = false; eligeMonte(mejor); }
       });
       ant.addEventListener('click', function(){ monte.abierta = false; eligeMonte(vecina(-1)); });
       sig.addEventListener('click', function(){ monte.abierta = false; eligeMonte(vecina(1)); });
@@ -955,13 +959,20 @@
       pintaMonte();
       var alta = cimas.filter(function(c){ return c.v && !c.off; }).sort(function(a, b){ return b.e - a.e; })[0];
       eligeMonte(alta);
+      cargaVista().then(function(v){
+        monte.vista = v;
+        if (monte.elegida){ var m = marcaDe(monte.elegida); monte.centro = m ? m.b : monte.elegida.b; }
+        textoSol();
+        dibuja();
+      }).catch(function(){ /* sin la vista: el cielo y la ficha siguen */ });
     }).catch(function(){ /* sin las vistas, la portada sigue igual */ });
   }
   function eligeMonte(c, mismo){
     if (!monte || !c) return;
     var nueva = monte.elegida !== c;
     monte.elegida = c;
-    if (nueva && !mismo) monte.sube(c);
+    if (nueva && !mismo) monte.mira(c);
+    else monte.dibuja();
     var f = monte.bloque;
     f.querySelector('.monte-nombre b').textContent = c.n;
     f.querySelector('.monte-nombre span').textContent = String(c.e) + ' m · ' +

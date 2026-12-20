@@ -884,12 +884,6 @@ MONTE_NOMBRE = {
 }
 
 
-def vista_de(nombre):
-    """El nombre del fichero de la vista desde una cima: «Astarloko Atxa» -> astarloko-atxa."""
-    t = unicodedata.normalize("NFD", nombre.lower()).encode("ascii", "ignore").decode()
-    return re.sub(r"[^a-z0-9]+", "-", t).strip("-")
-
-
 def escribe_montes():
     with open(os.path.join(ROOT, "data", "trailhead.json")) as f:
         lat0, lon0 = json.load(f)["marker"]["at"]
@@ -947,14 +941,14 @@ def escribe_montes():
                        "r": c["r"]})
         if plano(c["n"]) in fichas:
             salida[-1]["v"] = 1
-            # La vista desde su cima (scripts/make_vistas.py), si ya esta hecha:
-            # el nombre del fichero y su huella, para que la cache no sirva una vieja.
-            vista = os.path.join(ROOT, "data", "vistas", vista_de(c["n"]) + ".json")
-            if os.path.exists(vista):
-                with open(vista, "rb") as h:
-                    salida[-1]["w"] = vista_de(c["n"]) + ".json?v=" + hashlib.sha1(h.read()).hexdigest()[:8]
     salida.sort(key=lambda c: c["b"])
     datos = {"lat": lat0, "lon": lon0, "c": salida}
+    # La vista de 360 grados (scripts/make_vistas.py), si esta hecha: su
+    # fichero con su huella, para que la cache no sirva una vieja.
+    vista = os.path.join(ROOT, "data", "vista-trabakua.json")
+    if os.path.exists(vista):
+        with open(vista, "rb") as h:
+            datos["w"] = "vista-trabakua.json?v=" + hashlib.sha1(h.read()).hexdigest()[:8]
     ruta = os.path.join(ROOT, "data", "montes.json")
     cuerpo = json.dumps(datos, ensure_ascii=False, separators=(",", ":"))
     with open(ruta, "w", encoding="utf-8") as f:

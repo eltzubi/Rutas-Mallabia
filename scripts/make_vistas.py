@@ -1,28 +1,27 @@
 #!/usr/bin/env python3
-"""La vista desde la cima de cada monte de «Elige un monte» (portada).
+"""La vista de 360 grados de «Elige un monte» (portada), desde encima de Trabakua.
 
-Para cada cima que nombran tus fichas (las que llevan «v» en data/montes.json)
-calcula lo que se ve desde arriba, en las 360 direcciones: el relieve de verdad,
-sacado de un modelo de elevacion, no un dibujo.
+El relieve de verdad, sacado de un modelo de elevacion, no un dibujo. El ojo va
+200 m por encima del collado de Trabakua (como desde un dron): a ras de suelo
+el collado tapa Oiz, Iturrizuri, Kalamua y otras doce cimas de tus fichas; a
+200 m se ven 24 de las 28.
 
 - El relieve: las «Terrain Tiles» publicas de AWS (formato terrarium, zoom 12,
-  unos 30 m por pixel). Solo se descargan aqui, al hacer las vistas; el
+  unos 30 m por pixel). Solo se descargan aqui, al hacer la vista; el
   visitante de la web no se conecta a nada. Se guardan en .cache-dem/ (no se
   sube) y no se vuelven a bajar.
 - Para cada rumbo (cada 0,25 grados) se recorre el terreno hasta 35 km y se
   guarda, en 24 franjas de distancia, el angulo mas alto que se ve (con la
   curvatura de la Tierra y la refraccion). La portada dibuja las franjas de la
   mas lejana a la mas cercana, con bruma: asi salen las capas de montes.
-- Ademas, las demas cimas de data/montes.json que se ven desde ahi (rayo a
-  rayo: si el terreno de delante la tapa, no sale) con su rumbo, distancia y
-  angulo, para ponerles nombre.
+- Ademas, las cimas de data/montes.json con su rumbo, distancia y angulo; las
+  de las fichas, aunque esten tapadas (con «o»).
 
-Escribe data/vistas/<monte>.json. Hay que volver a correrlo solo si cambian
-las cimas (data/montes.json); despues, src/build.py, que apunta la huella de
-cada vista en montes.json.
+Escribe data/vista-trabakua.json. Hay que volver a correrlo solo si cambian
+las cimas (data/montes.json); despues, src/build.py, que apunta su huella en
+montes.json.
 
-    python3 scripts/make_vistas.py            # todas
-    python3 scripts/make_vistas.py Oiz Urko   # solo esas
+    python3 scripts/make_vistas.py
 """
 import json
 import math
@@ -35,13 +34,14 @@ from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "src"))
-import build  # noqa: E402  (MONTE_NOMBRE y vista_de: los mismos nombres que la portada)
+import build  # noqa: E402  (MONTE_NOMBRE: los mismos nombres que la portada)
 
 Z = 12
 N = 2 ** Z
 CACHE = os.path.join(ROOT, ".cache-dem")
 URL = "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"
 ALCANCE_M = 35000
+SOBRE_TRABAKUA_M = 200    # el ojo, por encima del suelo del collado
 FRANJAS = 24
 DESDE_M = 250
 PASO_GRADOS = 0.25
@@ -167,13 +167,8 @@ def posiciones():
     return montes["c"], puntos
 
 
-def vista(nombre, todas, puntos):
-    p = puntos[nombre]
-    h0, lat, lon = cumbre(p["lat"], p["lon"])
-    # El modelo de relieve rebaja las cimas (unos 20 m en Oiz, Urko o Kalamua: cada
-    # pixel es una media de 30 m). El ojo va a la altura de verdad, la de la ficha,
-    # que es tambien con la que se calcula el angulo de las demas cimas.
-    h0 = max(h0, p["e"]) + 2.0
+def vista(lat, lon, h0, todas, puntos):
+    """Lo que se ve desde (lat, lon) con el ojo a h0 metros."""
     kx = 111320 * math.cos(math.radians(lat))
     ds = distancias()
     lim = bordes()
@@ -194,12 +189,11 @@ def vista(nombre, todas, puntos):
             ang = angulo(altura(lat + d * c / 110570, lon + d * s / kx), h0, d)
             if ang > perfil[k][i]:
                 perfil[k][i] = ang
-    # Las otras cimas que se ven desde aqui: rayo hasta ellas; si algo de
-    # delante sube por encima, esta tapada.
+    # Las cimas: rayo hasta cada una; si algo de delante sube por encima, esta
+    # tapada. Las de las fichas van siempre (tapadas, con «o»: se pueden
+    # elegir igual); las demas, solo si se ven.
     marcas = []
     for o in todas:
-        if o["n"] == nombre:
-            continue
         q = puntos[o["n"]]
         dy, dx = (q["lat"] - lat) * 110570, (q["lon"] - lon) * kx
         d = math.hypot(dx, dy)
@@ -216,12 +210,15 @@ def vista(nombre, todas, puntos):
                 tapada = True
                 break
             t += paso
-        if not tapada:
-            marcas.append({"n": o["n"], "b": round(rumbo, 2), "d": round(d / 1000, 1), "a": round(ang, 2)})
+        if tapada and not o.get("v"):
+            continue
+        marca = {"n": o["n"], "b": round(rumbo, 2), "d": round(d / 1000, 1), "a": round(ang, 2)}
+        if tapada:
+            marca["o"] = 1
+        marcas.append(marca)
     marcas.sort(key=lambda m: m["b"])
     return {
-        "n": nombre,
-        "h": round(h0 - 2),
+        "h": round(h0),
         "paso": PASO_GRADOS,
         "unidad": UNIDAD,
         "km": [round(x / 1000, 2) for x in lim],
@@ -232,18 +229,19 @@ def vista(nombre, todas, puntos):
 
 def main():
     todas, puntos = posiciones()
-    pedidas = sys.argv[1:] or [c["n"] for c in todas if c.get("v")]
-    carpeta = os.path.join(ROOT, "data", "vistas")
-    os.makedirs(carpeta, exist_ok=True)
-    for nombre in pedidas:
-        if nombre not in puntos:
-            sys.exit(f"no hay ninguna cima «{nombre}» en data/montes.json")
-        datos = vista(nombre, todas, puntos)
-        ruta = os.path.join(carpeta, build.vista_de(nombre) + ".json")
-        cuerpo = json.dumps(datos, ensure_ascii=False, separators=(",", ":"))
-        with open(ruta, "w", encoding="utf-8") as f:
-            f.write(cuerpo)
-        print(f"{nombre}: {len(cuerpo) // 1024} kB, {len(datos['c'])} cimas a la vista, ojo a {datos['h']} m")
+    with open(os.path.join(ROOT, "data", "montes.json"), encoding="utf-8") as f:
+        montes = json.load(f)
+    lat, lon = montes["lat"], montes["lon"]
+    h0 = altura(lat, lon) + SOBRE_TRABAKUA_M
+    datos = vista(lat, lon, h0, todas, puntos)
+    ruta = os.path.join(ROOT, "data", "vista-trabakua.json")
+    cuerpo = json.dumps(datos, ensure_ascii=False, separators=(",", ":"))
+    with open(ruta, "w", encoding="utf-8") as f:
+        f.write(cuerpo)
+    vistas = [m for m in datos["c"] if not m.get("o")]
+    fichas = [m["n"] for m in datos["c"] if m.get("o")]
+    print(f"{ruta}: {len(cuerpo) // 1024} kB, ojo a {datos['h']} m, {len(vistas)} cimas a la vista;"
+          f" tapadas de las fichas: {', '.join(fichas) or 'ninguna'}")
 
 
 if __name__ == "__main__":

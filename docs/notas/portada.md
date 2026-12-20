@@ -318,26 +318,30 @@ textura de ruido** generada en el navegador (no fotos); delante, **gotas sueltas
 su estilo «Natural». La animación va a ~30 fps y **se para** si el bloque no se ve, si la pestaña está
 oculta o con «reducir movimiento». La cabecera toma el color de arriba de la paleta.
 
-## «Elige un monte»: la vista desde la cima (20 diciembre 2026)
+## «Elige un monte»: la vista real de 360° desde encima de Trabakua (20 diciembre 2026)
 
-Pedido por el autor después de ver que el paisaje dibujado «parecía los Andes» y era «cutre». Medido con
-un modelo de elevación: **desde Trabakua (415 m, un collado) casi no hay horizonte** — hacia Oiz solo se
-ve la ladera de Zengotitagane —, así que el bloque ya no enseña lo que se ve desde Trabakua, sino **lo
-que se ve desde la cima del monte elegido**, con el relieve de verdad.
+Pedido por el autor después de ver que el paisaje dibujado «parecía los Andes» y era «cutre». Primero
+se probó **una vista desde la cima de cada monte** (commit 7cea10b4): no funcionó — al tocar un monte
+cambiaba el punto de vista, desde las cimas bajas quedaba medio cuadro de cielo y casi nada llevaba
+nombre. El autor propuso «un 360 desde Trabakua», y es lo que hay ahora, con el relieve de verdad.
 
-- **Datos: `data/vistas/<monte>.json` (~36 kB cada una, 28, ~1,1 MB)**, de `scripts/make_vistas.py`:
-  Terrain Tiles de AWS (terrarium, zoom 12, ~30 m), bajadas **solo al correr el script** (caché en
-  `.cache-dem/`, fuera del repositorio); el visitante no pide nada a AWS. Para cada rumbo (0,25°)
-  guarda, en 24 franjas de distancia (250 m a 35 km, geométricas), el ángulo más alto visto, con
-  curvatura y refracción; más las cimas de `montes.json` que se ven desde ahí (rayo a rayo, desde
-  250 m). El ojo va a la altura de la ficha + 2 m: el modelo rebaja las cimas unos 20 m.
-- Solo hay vista para las cimas «v» (las que nombran las fichas). `build.py` apunta en `montes.json`
-  el fichero y su huella (`"w":"oiz.json?v=…"`). **Si cambian las cimas: `make_vistas.py` y luego `build.py`.**
+- **El ojo va 200 m por encima del collado de Trabakua (610 m), como desde un dron.** A ras de suelo
+  se ven 16 de las 28 cimas de las fichas (el collado tapa Oiz, Kalamua, Iturrizuri…); a 200 m, 24.
+  Las 4 que siguen tapadas (Gaztelumendi, Sarrimendi, Askako, Iturrizuri) se pueden elegir igual:
+  salen con el punto hueco y «(no se ve)». `SOBRE_TRABAKUA_M` en `scripts/make_vistas.py`.
+- **Datos: `data/vista-trabakua.json` (~36 kB)**, de `scripts/make_vistas.py`: Terrain Tiles de AWS
+  (terrarium, zoom 12, ~30 m), bajadas **solo al correr el script** (caché en `.cache-dem/`, fuera del
+  repositorio); el visitante no pide nada a AWS. Para cada rumbo (0,25°) guarda, en 24 franjas de
+  distancia (250 m a 35 km, geométricas), el ángulo más alto visto, con curvatura y refracción; más
+  las cimas de `montes.json` con rumbo, distancia y ángulo (rayo a rayo; las tapadas de las fichas, con
+  `"o":1`). `build.py` apunta en `montes.json` el fichero con su huella (`"w"`).
+  **Si cambian las cimas: `make_vistas.py` y luego `build.py`.**
 - Dibujo (`filters.js`): franjas de la lejana a la cercana, color mezclado hacia la bruma según la
-  distancia (día, atardecer, noche, nieve, gris), alto ×2 (`VISTA_ALTO`), 70° de ancho en el móvil.
-  El sol va a su altura real y se esconde tras las crestas. Nombres solo de cimas «v», de la más alta
-  a la más baja, en cuatro alturas sin pisarse; las demás quedan en punto (tocable).
-- **Deslizar gira la vista** (360°); tocar un nombre o punto sube a esa cima mirando hacia la de antes;
-  las flechas pasan al monte de al lado (por rumbo desde Trabakua). Al llegar, mira hacia donde más
-  cimas con nombre hay.
+  distancia (día, atardecer, noche, nieve, gris), alto ×2 (`VISTA_ALTO`), 70° de ancho en el móvil. La
+  altura del cuadro sigue al rumbo (la cresta más alta a ±35°, suavizada), para que hacia el mar no
+  quede medio cuadro de cielo. El sol va a su altura real y se esconde tras las crestas. Nombres solo
+  de cimas de las fichas: la elegida (amarilla) y luego las más altas, en cuatro alturas sin pisarse;
+  las demás quedan en punto, que también se toca.
+- **Deslizar gira la vista** (360°); tocar un nombre o un punto, o las flechas, eligen monte y la vista
+  gira hasta él.
 - Crédito de los datos (Copernicus EU-DEM) en el aviso legal, en los dos idiomas.
