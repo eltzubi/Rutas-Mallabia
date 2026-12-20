@@ -57,6 +57,7 @@ Writes index.html, trabakua.html, iturrizuri.html, zenarruza.html and
 fonts.css to the repo root, which GitHub Pages serves.
 """
 import bisect
+import glob
 import hashlib
 import math
 import xml.etree.ElementTree as ET
@@ -67,6 +68,7 @@ import os
 import re
 import subprocess
 import sys
+import unicodedata
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -882,6 +884,12 @@ MONTE_NOMBRE = {
 }
 
 
+def vista_de(nombre):
+    """El nombre del fichero de la vista desde una cima: «Astarloko Atxa» -> astarloko-atxa."""
+    t = unicodedata.normalize("NFD", nombre.lower()).encode("ascii", "ignore").decode()
+    return re.sub(r"[^a-z0-9]+", "-", t).strip("-")
+
+
 def escribe_montes():
     with open(os.path.join(ROOT, "data", "trailhead.json")) as f:
         lat0, lon0 = json.load(f)["marker"]["at"]
@@ -915,6 +923,18 @@ def escribe_montes():
             # El mismo nombre en dos puntos (Santamañazar): una sola cima,
             # con las rutas de las dos.
             igual["r"] += [r for r in c["r"] if r not in igual["r"]]
+    # Las que nombran tus propias fichas (cabecera y cuerpo de cada ruta):
+    # solo esas se pueden elegir y llevan nombre en la portada. Las demas son
+    # nombres de OpenStreetMap que no siempre se han podido confirmar.
+    def plano(t):
+        return unicodedata.normalize("NFD", t.lower()).encode("ascii", "ignore").decode()
+    fichas = ""
+    for f in sorted(glob.glob(os.path.join(ROOT, "src", "*_head*.html")) +
+                    glob.glob(os.path.join(ROOT, "src", "*_tail*.html"))):
+        if os.path.basename(f).startswith("mallabia_"):
+            continue
+        with open(f, encoding="utf-8") as h:
+            fichas += plano(h.read())
     origen = (lat0, lon0)
     salida = []
     for c in unicas:
@@ -925,6 +945,14 @@ def escribe_montes():
                        "d": round(_metros(origen, c["p"]) / 1000, 1),
                        "b": round(math.degrees(math.atan2(dx, dy)) % 360, 1),
                        "r": c["r"]})
+        if plano(c["n"]) in fichas:
+            salida[-1]["v"] = 1
+            # La vista desde su cima (scripts/make_vistas.py), si ya esta hecha:
+            # el nombre del fichero y su huella, para que la cache no sirva una vieja.
+            vista = os.path.join(ROOT, "data", "vistas", vista_de(c["n"]) + ".json")
+            if os.path.exists(vista):
+                with open(vista, "rb") as h:
+                    salida[-1]["w"] = vista_de(c["n"]) + ".json?v=" + hashlib.sha1(h.read()).hexdigest()[:8]
     salida.sort(key=lambda c: c["b"])
     datos = {"lat": lat0, "lon": lon0, "c": salida}
     ruta = os.path.join(ROOT, "data", "montes.json")

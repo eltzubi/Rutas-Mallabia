@@ -317,3 +317,27 @@ textura de ruido** generada en el navegador (no fotos); delante, **gotas sueltas
 (120 lluvia, 65 llovizna, 150 tormenta con destello cada 7 s), copos (45) o la niebla en los valles. Es
 su estilo «Natural». La animación va a ~30 fps y **se para** si el bloque no se ve, si la pestaña está
 oculta o con «reducir movimiento». La cabecera toma el color de arriba de la paleta.
+
+## «Elige un monte»: la vista desde la cima (20 diciembre 2026)
+
+Pedido por el autor después de ver que el paisaje dibujado «parecía los Andes» y era «cutre». Medido con
+un modelo de elevación: **desde Trabakua (415 m, un collado) casi no hay horizonte** — hacia Oiz solo se
+ve la ladera de Zengotitagane —, así que el bloque ya no enseña lo que se ve desde Trabakua, sino **lo
+que se ve desde la cima del monte elegido**, con el relieve de verdad.
+
+- **Datos: `data/vistas/<monte>.json` (~36 kB cada una, 28, ~1,1 MB)**, de `scripts/make_vistas.py`:
+  Terrain Tiles de AWS (terrarium, zoom 12, ~30 m), bajadas **solo al correr el script** (caché en
+  `.cache-dem/`, fuera del repositorio); el visitante no pide nada a AWS. Para cada rumbo (0,25°)
+  guarda, en 24 franjas de distancia (250 m a 35 km, geométricas), el ángulo más alto visto, con
+  curvatura y refracción; más las cimas de `montes.json` que se ven desde ahí (rayo a rayo, desde
+  250 m). El ojo va a la altura de la ficha + 2 m: el modelo rebaja las cimas unos 20 m.
+- Solo hay vista para las cimas «v» (las que nombran las fichas). `build.py` apunta en `montes.json`
+  el fichero y su huella (`"w":"oiz.json?v=…"`). **Si cambian las cimas: `make_vistas.py` y luego `build.py`.**
+- Dibujo (`filters.js`): franjas de la lejana a la cercana, color mezclado hacia la bruma según la
+  distancia (día, atardecer, noche, nieve, gris), alto ×2 (`VISTA_ALTO`), 70° de ancho en el móvil.
+  El sol va a su altura real y se esconde tras las crestas. Nombres solo de cimas «v», de la más alta
+  a la más baja, en cuatro alturas sin pisarse; las demás quedan en punto (tocable).
+- **Deslizar gira la vista** (360°); tocar un nombre o punto sube a esa cima mirando hacia la de antes;
+  las flechas pasan al monte de al lado (por rumbo desde Trabakua). Al llegar, mira hacia donde más
+  cimas con nombre hay.
+- Crédito de los datos (Copernicus EU-DEM) en el aviso legal, en los dos idiomas.

@@ -64,7 +64,6 @@ body.portada-nueva {
   .portada-nueva .monte {border:1px solid var(--line);background:#101e29;border-radius:16px;margin:6px 0 16px}
   .portada-nueva .monte .monte-cabecera {padding:12px 14px 8px;margin:0}
   .portada-nueva .monte-cielo {border-bottom:1px solid #ffffff15}
-  .portada-nueva .monte-cima.elegida .monte-punto {fill:#adf64e}
   .portada-nueva .monte-ficha {padding:10px 12px 12px}
   .portada-nueva .monte-nombre b {font-size:23px}
   .portada-nueva .monte-rutas {display:grid;grid-auto-flow:column;grid-auto-columns:minmax(170px,75%);gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding:6px 0}
@@ -98,7 +97,6 @@ body.portada-nueva {
   .portada-nueva .masthead-right {gap:4px}
 }
 @media(max-width:659px){
-  .portada-nueva .monte-dibujo {width:1440px}
   .portada-nueva .monte-rutas {grid-auto-columns:minmax(160px,62%)}
   .portada-nueva .route-card-body {justify-content:flex-start}
   .portada-nueva .fila-tarjeta .route-card-chart {height:35px}

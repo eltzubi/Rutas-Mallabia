@@ -11,3 +11,7 @@ scripts/.punto-privado.json
 # data/trailhead.json) y las celdas de cada GPX. Se deriva de los tracks, se
 # rehace solo si estos cambian y se puede borrar entera.
 .cache-build/
+
+# Las teselas de relieve de scripts/make_vistas.py: se bajan una vez y se
+# pueden borrar; no se publican.
+.cache-dem/
