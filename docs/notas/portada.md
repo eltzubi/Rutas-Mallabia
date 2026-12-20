@@ -345,3 +345,8 @@ nombre. El autor propuso «un 360 desde Trabakua», y es lo que hay ahora, con e
 - **Deslizar gira la vista** (360°); tocar un nombre o un punto, o las flechas, eligen monte y la vista
   gira hasta él.
 - Crédito de los datos (Copernicus EU-DEM) en el aviso legal, en los dos idiomas.
+- **Fallo de la segunda vuelta (arreglado el 20-dic-2026, lo vio el autor):** `dif()` usaba
+  `(a - b + 540) % 360`, y el `%` de JavaScript da negativos; con el rumbo acumulado por encima de
+  ~540° (vuelta y media con el dedo) los nombres y puntos se iban fuera del cuadro y solo quedaba el
+  relieve. Ahora `dif()` normaliza antes y el centro se guarda siempre entre 0 y 360. Medido: con el
+  dedo, 29 de 40 vistas sin nombres antes; 0 después.

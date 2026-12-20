@@ -695,7 +695,12 @@
       marcas.setAttribute('role', 'img');
       var W = 0, H = 0, PPG = 5.6, s = null, objetivos = [], anim = 0;
       var quieto = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-      function dif(a, b){ return ((a - b + 540) % 360) - 180; }
+      // La diferencia entre dos rumbos, entre -180 y 180. El % de JavaScript da
+      // negativos: con el «(a - b + 540) % 360» de antes, a la segunda vuelta
+      // (rumbo acumulado de mas de 540) los nombres y los puntos se iban fuera
+      // del cuadro y solo quedaba el relieve. Lo vio el autor el 20-dic-2026.
+      function dif(a, b){ return ((((a - b) % 360) + 540) % 360) - 180; }
+      function vuelta(r){ return ((r % 360) + 360) % 360; }
       function X(b){ return W / 2 + dif(b, monte.centro) * PPG; }
       function Y(v, a){ return 88 + (topeEn(v, monte.centro) - a) * PPG * VISTA_ALTO; }
       function topeEn(v, rumbo){
@@ -855,7 +860,7 @@
         function paso(ts){
           if (!t0) t0 = ts;
           var p = Math.min(1, (ts - t0) / 420), e = 1 - Math.pow(1 - p, 3);
-          monte.centro = desde + salto * e;
+          monte.centro = vuelta(desde + salto * e);
           dibuja();
           anim = p < 1 ? requestAnimationFrame(paso) : 0;
         }
@@ -937,7 +942,7 @@
           abajo.movido = true;
           try { cielo.setPointerCapture(ev.pointerId); } catch (e) {}
         }
-        if (abajo.movido){ monte.centro = abajo.centro - dx / PPG; dibuja(); }
+        if (abajo.movido){ monte.centro = vuelta(abajo.centro - dx / PPG); dibuja(); }
       });
       cielo.addEventListener('pointercancel', function(){ abajo = null; });
       cielo.addEventListener('pointerup', function(ev){
