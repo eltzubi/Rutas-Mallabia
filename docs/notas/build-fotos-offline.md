@@ -201,3 +201,12 @@ script must use the same criterion (`localStorage.getItem(key)==='light'`) — a
 defaulted to light unless `'dark'` was already stored caused a real bug: the very first page a new
 visitor saw looked right, but the toggle button's own init code (`src/js/app.js`) wrote `'dark'` into
 storage on that first load, so the second page (or the home page, if visited first) came up dark anyway.
+
+**La portada sin JavaScript con poca cobertura (20 dic 2026).** El autor vio en el móvil, con una raya de
+cobertura, la portada «vieja»: era la de ese día pero sin JavaScript (sin INFO, sin filtros, con «Léelo
+antes de salir» abierto). Cada publicación cambia el `?v=` de los css/js; el HTML nuevo llega (primero la
+red) pero el js nuevo aún no está guardado, y la red tarda o falla. Ahora, para css/js sin copia exacta,
+si hay **otra versión del mismo fichero guardada** (`ignoreSearch`) y la red no contesta en **4 s** o
+falla, se sirve esa; la nueva se sigue bajando por detrás (`waitUntil`) y queda para la próxima. Medido:
+con la red a 10 s, el js llega en 4,0 s y la versión nueva queda guardada. Solo vale desde que el móvil
+tiene este `sw.js`.

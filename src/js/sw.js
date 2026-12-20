@@ -177,13 +177,35 @@ self.addEventListener('fetch', function (evento) {
 
   // Lo demas: primero lo guardado. Los css y js llevan ?v=<hash> en la URL, de
   // modo que al cambiar el fichero cambia la URL y no hay copia vieja posible.
+  //
+  // Pero justo despues de publicar, el HTML nuevo pide un js?v= que aun no esta
+  // guardado, y con poca cobertura la red tarda o falla: la pagina se quedaba
+  // sin JavaScript (sin INFO, sin filtros, con «Léelo antes de salir» abierto).
+  // Lo vio el autor en el movil el 20 de diciembre de 2026, con una raya de
+  // cobertura. Ahora, si hay una version anterior del mismo css/js guardada y
+  // la red no contesta en 4 s (o falla), se sirve esa; la nueva se sigue
+  // bajando por detras y queda guardada para la proxima.
   evento.respondWith(
     caches.match(peticion).then(function (guardado) {
       if (guardado) return guardado;
-      return fetch(peticion).then(function (r) {
+      const red = fetch(peticion).then(function (r) {
         return guardar(esMedio ? CACHE_MEDIOS : CACHE_CONCHA, peticion, r,
                        esMedio ? MAX_MEDIOS : 0);
+      });
+      if (!/\.(css|js)$/.test(url.pathname)) return red;
+      evento.waitUntil(red.catch(function () { return null; }));
+      return caches.match(peticion, { ignoreSearch: true }).then(function (anterior) {
+        if (!anterior) return red;
+        return conPlazo(red, 4000).catch(function () { return anterior; });
       });
     })
   );
 });
+
+function conPlazo(promesa, ms) {
+  return new Promise(function (bien, mal) {
+    const reloj = setTimeout(function () { mal(new Error('plazo')); }, ms);
+    promesa.then(function (r) { clearTimeout(reloj); bien(r); },
+                 function (e) { clearTimeout(reloj); mal(e); });
+  });
+}
