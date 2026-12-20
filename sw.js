@@ -14,14 +14,14 @@
    que ya lo tengan instalado lo recogeran y se desengancharan solos.
 
    build.py sustituye VERSION y CONCHA al escribirlo. */
-const VERSION = "b2d6d472";
+const VERSION = "3121354b";
 const CONCHA = [
   "base.css?v=95f38cb0",
   "fonts.css?v=1204aafe",
-  "home.css?v=2893388f",
+  "home.css?v=22f9036a",
   "js/agua.js?v=05cd944f",
   "js/app.js?v=265bd691",
-  "js/filters.js?v=ef073502",
+  "js/filters.js?v=b4550852",
   "js/info-panel.js?v=2d06fbbb",
   "js/map.js?v=71a5d5d2",
   "js/trazado-motor.js?v=5223f4e9",

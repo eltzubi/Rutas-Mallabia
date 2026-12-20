@@ -1482,6 +1482,25 @@ footer a:hover{ text-decoration:underline; }
   .monte-giro::-webkit-scrollbar{ display:none; }
   .monte-dibujo{ display:block; width:1800px; height:auto; cursor:pointer; -webkit-tap-highlight-color:transparent; }
   .monte-tierra{ fill:#0a0f1d; stroke:rgba(255,255,255,.3); stroke-width:2; }
+  /* Relieve: degradado por fase y laderas de luz y sombra (filters.js, relieve) */
+  .monte .monte-tierra{ fill:url(#tierra-dia); stroke:#d5e0d0; stroke-opacity:.62; stroke-width:2; }
+  .monte[data-fase=ocaso] .monte-tierra{ fill:url(#tierra-ocaso); stroke:#f3d2b0; }
+  .monte[data-fase=noche] .monte-tierra{ fill:url(#tierra-noche); stroke:#9fb0c8; stroke-opacity:.4; }
+  .tierra-dia-0{ stop-color:#a1b29d } .tierra-dia-1{ stop-color:#668572 } .tierra-dia-2{ stop-color:#385a59 } .tierra-dia-3{ stop-color:#172b35 }
+  .tierra-ocaso-0{ stop-color:#b89a7c } .tierra-ocaso-1{ stop-color:#76695a } .tierra-ocaso-2{ stop-color:#3d4549 } .tierra-ocaso-3{ stop-color:#19212d }
+  .tierra-noche-0{ stop-color:#3b4b5c } .tierra-noche-1{ stop-color:#243341 } .tierra-noche-2{ stop-color:#15212c } .tierra-noche-3{ stop-color:#09111a }
+  .monte-relieve{ pointer-events:none; }
+  .monte-sombra{ fill:#112d36; opacity:.44; }
+  .monte-luz{ fill:#c5d5aa; opacity:.24; }
+  .monte-cresta{ fill:none; stroke:#c3cfba; stroke-opacity:.35; stroke-width:1.6; }
+  .monte-borde{ fill:none; stroke:#c7d7c6; stroke-opacity:.32; stroke-width:1.5; }
+  .monte[data-fase=ocaso] .monte-sombra{ fill:#1d2234; opacity:.5; }
+  .monte[data-fase=ocaso] .monte-luz{ fill:#f6b886; opacity:.3; }
+  .monte[data-fase=ocaso] .monte-cresta{ stroke:#e9c6a4; }
+  .monte[data-fase=noche] .monte-sombra{ fill:#03070d; opacity:.5; }
+  .monte[data-fase=noche] .monte-luz{ fill:#8fa6c8; opacity:.1; }
+  .monte[data-fase=noche] .monte-cresta{ stroke:#8fa0b8; stroke-opacity:.18; }
+  .monte[data-fase=noche] .monte-borde{ stroke-opacity:.18; }
   .monte-halo{ fill:#fde68a; opacity:.35; filter:blur(18px); }
   .monte-cielo[data-fase="noche"] .monte-halo{ opacity:0; }
   .monte-astro{ fill:#fff7d6; }
@@ -2128,6 +2147,9 @@ footer a:hover{ text-decoration:underline; }
   .cielo-fondo {z-index:0}
   .cielo-frente {z-index:2}
   .monte:is([data-tiempo=cubierto],[data-tiempo=llovizna],[data-tiempo=lluvia],[data-tiempo=tormenta],[data-tiempo=niebla],[data-tiempo=nieve]) :is(.monte-astro,.monte-halo) {opacity:0}
-  .monte[data-tiempo=nieve] .monte-tierra {fill:#c3ced8;stroke:#fff}
+  .monte[data-tiempo=nieve] .monte-tierra {fill:#c3ced8;stroke:#fff;stroke-opacity:1}
+  .monte[data-tiempo=nieve] .monte-luz {fill:#fff;opacity:.2}
+  .monte[data-tiempo=nieve] .monte-sombra {fill:#5f7080;opacity:.22}
+  .monte:is([data-tiempo=cubierto],[data-tiempo=llovizna],[data-tiempo=lluvia],[data-tiempo=tormenta],[data-tiempo=niebla]) .monte-luz {opacity:.1}
   .monte[data-tiempo=nieve] .monte-cima:not(.elegida) .monte-punto {fill:#23303d}
 }

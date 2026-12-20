@@ -630,6 +630,42 @@
     var ek = ['iparraldera', 'ipar-ekialdera', 'ekialdera', 'hego-ekialdera', 'hegoaldera', 'hego-mendebaldera', 'mendebaldera', 'ipar-mendebaldera'];
     return (eu ? ek : es)[Math.round(b / 45) % 8];
   }
+  /* El relieve: un degradado por fase (dia, ocaso, noche; los colores en
+     home.css) y, en cada cima, una ladera en sombra y otra con luz. La luz
+     viene del lado donde esta el sol ahora; de noche, del oeste. Todo va
+     recortado por la misma silueta: es un dibujo, no el terreno real. */
+  function relieve(dibujo, d, cimas, s){
+    var defs = nodo('defs', {});
+    ['dia', 'ocaso', 'noche'].forEach(function(f){
+      var g = nodo('linearGradient', { id: 'tierra-' + f, gradientUnits: 'userSpaceOnUse', x1: 0, y1: 110, x2: 0, y2: ALTO });
+      ['0', '.32', '.6', '1'].forEach(function(o, i){ g.appendChild(nodo('stop', { offset: o, class: 'tierra-' + f + '-' + i })); });
+      defs.appendChild(g);
+    });
+    var recorte = nodo('clipPath', { id: 'monte-recorte' });
+    recorte.appendChild(nodo('path', { d: d }));
+    defs.appendChild(recorte);
+    dibujo.appendChild(defs);
+    var capa = nodo('g', { 'clip-path': 'url(#monte-recorte)', class: 'monte-relieve' });
+    var azLuz = s.alt > -6 ? s.az : 270;
+    cimas.forEach(function(c){
+      var x = c.b * GRADO, y = yDe(c.e), r = Math.max(50, 130 / (c.d * 0.16 + 1));
+      // lado = 1 si el sol queda a la derecha de la cima en el dibujo
+      var lado = (((azLuz - c.b + 540) % 360) - 180) > 0 ? 1 : -1, sm = -lado, lz = lado;
+      capa.appendChild(nodo('path', { class: 'monte-sombra', d: 'M' + x + ' ' + y +
+        'Q' + (x + sm * r * .34) + ' ' + (y + 45) + ' ' + (x + sm * r * .30) + ' ' + (y + 105) +
+        'T' + (x + sm * r * .73) + ' ' + ALTO + 'L' + (x + sm * r * 1.65) + ' ' + ALTO +
+        'Q' + (x + sm * r * .90) + ' ' + (y + 70) + ' ' + x + ' ' + y + 'Z' }));
+      capa.appendChild(nodo('path', { class: 'monte-luz', d: 'M' + x + ' ' + y +
+        'Q' + (x + lz * r * .45) + ' ' + (y + 65) + ' ' + (x + lz * r * .30) + ' ' + (y + 120) +
+        'T' + (x + lz * r * .95) + ' ' + ALTO + 'L' + (x + lz * r * 1.6) + ' ' + ALTO +
+        'Q' + (x + lz * r * .75) + ' ' + (y + 70) + ' ' + x + ' ' + y + 'Z' }));
+      capa.appendChild(nodo('path', { class: 'monte-cresta', d: 'M' + x + ' ' + y +
+        'Q' + (x + sm * r * .34) + ' ' + (y + 45) + ' ' + (x + sm * r * .30) + ' ' + (y + 105) +
+        'T' + (x + sm * r * .73) + ' ' + ALTO }));
+    });
+    capa.appendChild(nodo('path', { d: d, class: 'monte-borde' }));
+    dibujo.appendChild(capa);
+  }
   function montaMonte(caja){
     var url = results.dataset && results.dataset.montes;
     if (!url || typeof fetch !== 'function' || !document.createElementNS) return;
@@ -675,6 +711,7 @@
       }
       d += 'L' + W + ' ' + ALTO + 'Z';
       dibujo.appendChild(nodo('path', { d: d, class: 'monte-tierra' }));
+      relieve(dibujo, d, cimas, s);
       (eu ? ['I', 'E', 'H', 'M'] : ['N', 'E', 'S', 'O']).forEach(function(t, i){
         var et = nodo('text', { x: i * 90 * GRADO + (i ? 0 : 24), y: ALTO - 22, class: 'monte-card' });
         et.textContent = t;
