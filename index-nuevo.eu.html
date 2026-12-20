@@ -42,7 +42,7 @@
 }
 </script>
 <meta name="robots" content="noindex, follow">
-<link rel="stylesheet" href="portada-nueva.css?v=eadef326">
+<link rel="stylesheet" href="portada-nueva.css?v=7564eb96">
 </head>
 <body class="portada-nueva">
 <div class="fx-world" aria-hidden="true">
@@ -138,6 +138,11 @@
       </div>
       <button type="button" class="open-filters" id="openFilters" aria-haspopup="dialog" aria-controls="filterDialog">Iragazi<span id="filterBadge" hidden></span></button>
     </div>
+    <div class="activity-filter alt-actividades" role="group" aria-label="Iragazi jardueraren arabera">
+        <button type="button" class="activity-chip active" data-activity="all">Guztiak</button>
+        <button type="button" class="activity-chip" data-activity="senderismo">Oinez</button>
+        <button type="button" class="activity-chip" data-activity="bici">E-bike</button>
+      </div>
     <div id="desktopFilters">
       <div id="filterControls" class="filter-controls">
         <fieldset class="distance-group">
@@ -182,7 +187,9 @@
       <button type="button" class="filters-clear" id="clearFilters">Iragazkirik gabe: 82 ibilbide</button>
     </div>
 
-    <div class="route-card-grid" id="routeResults" data-montes="data/montes.json?v=b5a92577">
+    <section class="alt-montes" id="altMontes" hidden></section>
+<div class="alt-listado" id="altListado" hidden></div>
+<div class="route-card-grid" id="routeResults" data-montes="data/montes.json?v=b5a92577">
 
 
 
@@ -1535,5 +1542,6 @@
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="js/map.js?v=71a5d5d2"></script>
 <script src="js/trazado.js?v=4fb28ca2"></script>
+<script src="portada-nueva.js?v=1cae020c"></script>
 </body>
 </html>

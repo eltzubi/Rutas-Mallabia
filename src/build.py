@@ -1442,6 +1442,23 @@ def write_alternative_home(page_html, lang):
         raise SystemExit("Portada alternativa sin totales")
     page = page.replace(stats.group(), "", 1)
     page = page.replace('</section>', '</section>\n  ' + stats.group(), 1)
+    # Filtros de actividad visibles antes del selector, ligados al mismo
+    # estado de filtros.js que la barra de abajo. Sin una segunda lógica.
+    tabs = re.search(r'<div class="activity-filter" role="group"[^>]*>.*?</div>', page, re.S)
+    if not tabs:
+        raise SystemExit("Portada alternativa sin filtros")
+    tabs_html = tabs.group().replace('class="activity-filter"', 'class="activity-filter alt-actividades"', 1)
+    page = page.replace('<div id="desktopFilters">', tabs_html + '\n    <div id="desktopFilters">', 1)
+    page = page.replace('<div class="route-card-grid" id="routeResults"', (
+        '<section class="alt-montes" id="altMontes" hidden></section>\n'
+        '<div class="alt-listado" id="altListado" hidden></div>\n'
+        '<div class="route-card-grid" id="routeResults"'
+    ), 1)
+    js = read("js", "portada-nueva.js")
+    js_version = hashlib.sha256(js.encode("utf-8")).hexdigest()[:8]
+    page = page.replace('</body>', f'<script src="portada-nueva.js?v={js_version}"></script>\n</body>', 1)
+    with open(os.path.join(ROOT, "portada-nueva.js"), "w", encoding="utf-8") as f:
+        f.write(js)
     filename = "index-nuevo.eu.html" if lang == "eu" else "index-nuevo.html"
     with open(os.path.join(ROOT, filename), "w", encoding="utf-8") as f:
         f.write(page)

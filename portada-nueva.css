@@ -105,3 +105,129 @@ body.portada-nueva {
   .portada-nueva .route-card-body {justify-content:flex-start}
   .portada-nueva .fila-tarjeta .route-card-chart {height:35px}
 }
+
+/* Segunda propuesta: distribución de paneles del prototipo, con perfiles GPX
+   reales (no una silueta inventada) y el catálogo original, una vez por ruta. */
+.portada-nueva .hero-compact {min-height:230px;margin-top:8px;border-radius:12px 12px 0 0}
+.portada-nueva .hero-compact-content {padding:24px 30px 18px}
+.portada-nueva .hero-compact h1 {font-size:clamp(28px,4vw,44px);margin-bottom:8px}
+.portada-nueva .hero-compact h1 em {font-size:.64em}
+.portada-nueva .hero-compact h1 br {display:none}
+.portada-nueva .hero-compact h1 em::before {content:" · ";color:#f4f7fa}
+.portada-nueva .hero-compact-content .eyebrow {margin-bottom:5px}
+.portada-nueva .hero-compact-lead {max-width:62ch}
+.portada-nueva .alt-total-source {position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.portada-nueva .alt-stats {max-width:1100px;margin:0 auto 12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:0 0 12px 12px;background:var(--ground-raised);padding:12px 0}
+.portada-nueva .alt-stat {display:flex;align-items:center;justify-content:center;gap:12px;min-width:0;padding:4px 8px;text-align:center}
+.portada-nueva .alt-stat + .alt-stat {border-left:1px solid var(--line)}
+.portada-nueva .alt-stat svg {color:var(--violet);width:29px;height:29px;flex-shrink:0}
+.portada-nueva .alt-stat b {font:800 clamp(13px,2.1vw,22px)/1.2 'Karla',sans-serif}
+.portada-nueva .alt-actividades {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;background:none;border:0;padding:0;margin:0 0 14px;max-width:none;width:100%}
+.portada-nueva .alt-actividades .activity-chip {display:flex;align-items:center;justify-content:center;gap:6px;min-height:43px;border:1px solid var(--line);border-radius:999px;background:var(--ground-raised);font:800 16px/1.1 'Karla',sans-serif;color:var(--ink);padding:7px 4px;box-shadow:none}
+.portada-nueva .alt-actividades .activity-chip[data-cuenta]::after {content:attr(data-cuenta);font-weight:500;opacity:.8}
+.portada-nueva .alt-actividades .activity-chip.active {background:var(--violet);border-color:var(--violet);color:#182509}
+:root[data-theme="light"] .portada-nueva .alt-actividades .activity-chip.active {color:#fff}
+.portada-nueva .alt-montes[hidden],.portada-nueva .alt-listado[hidden],.portada-nueva .alt-profile-link[hidden] {display:none}
+.portada-nueva .alt-montes {display:grid;grid-template-columns:minmax(0,.76fr) minmax(0,1.24fr);gap:10px;margin:0 0 22px}
+.portada-nueva .alt-mountain-selector,.portada-nueva .alt-mountain-detail {min-width:0;background:linear-gradient(145deg,var(--ground-raised),var(--ground));border:1px solid var(--line);border-radius:18px;padding:16px;overflow:hidden}
+.portada-nueva .alt-mountain-selector h2 {margin:0 0 10px;font:800 22px/1.1 'Karla',sans-serif;color:var(--ink)}
+.portada-nueva .alt-mountain-list {display:flex;flex-direction:column;gap:2px;max-height:194px;overflow:auto;scrollbar-width:thin}
+.portada-nueva .alt-mountain-button {display:flex;align-items:center;justify-content:space-between;gap:4px;min-height:36px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);text-align:left;font:700 16px/1.2 'Karla',sans-serif;padding:7px 10px;border-radius:5px;cursor:pointer;overflow-wrap:anywhere}
+.portada-nueva .alt-mountain-button::after {content:"›";font-size:24px;line-height:1;color:var(--ink-dim)}
+.portada-nueva .alt-mountain-button[aria-pressed=true] {background:var(--violet);color:#142009;border-radius:999px;border-bottom-color:transparent}
+.portada-nueva .alt-mountain-button[aria-pressed=true]::after {color:inherit}
+:root[data-theme="light"] .portada-nueva .alt-mountain-button[aria-pressed=true] {color:#fff}
+.portada-nueva .alt-mountain-all {background:transparent;border:0;color:var(--link);font:800 15px/1.2 'Karla',sans-serif;min-height:34px;padding:5px 7px;cursor:pointer}
+.portada-nueva .alt-mountain-detail {display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.portada-nueva .alt-mountain-name {margin:0;color:var(--ink);font:800 30px/1.1 'Karla',sans-serif;overflow-wrap:anywhere}
+.portada-nueva .alt-mountain-alt {font:800 22px/1.15 'Karla',sans-serif;color:var(--violet)}
+.portada-nueva .alt-mountain-count {margin:0 0 5px;color:var(--ink-dim);font:600 15px/1.2 'Karla',sans-serif}
+.portada-nueva .alt-profile-link {display:flex;flex-direction:column;gap:5px;width:100%;margin-top:auto;color:var(--ink);text-decoration:none}
+.portada-nueva .alt-profile-label {font:600 11px/1.2 'IBM Plex Mono',monospace;color:var(--ink-dim)}
+.portada-nueva .alt-profile-title {font:700 15px/1.2 'Karla',sans-serif;overflow-wrap:anywhere}
+.portada-nueva .alt-profile-graph {height:70px;overflow:hidden}
+.portada-nueva .alt-profile-graph svg {display:block;width:100%;height:100%;--teal:var(--violet);--teal-soft:var(--violet-soft)}
+.portada-nueva .alt-mountain-routes {width:100%;font:600 13px/1.3 'Karla',sans-serif;color:var(--link)}
+.portada-nueva .alt-mountain-routes summary {cursor:pointer;padding:7px 0}
+.portada-nueva .alt-mountain-routes ul {padding-left:16px;margin:3px 0 0}
+.portada-nueva .alt-mountain-routes li {margin:6px 0}
+.portada-nueva .alt-mountain-routes a {color:var(--ink)}
+.portada-nueva .alt-listado {display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 12px}
+.portada-nueva .alt-listado h2 {font:800 28px/1.1 'Karla',sans-serif;margin:0;color:var(--ink)}
+.portada-nueva .alt-list-count {color:var(--link);font:700 14px/1.2 'Karla',sans-serif}
+.portada-nueva.alt-diseno-activo .filas-rutas {display:none!important}
+.portada-nueva.alt-diseno-activo .route-card-grid:not([hidden]) {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.portada-nueva .route-card {overflow:hidden;border-radius:18px}
+.portada-nueva .route-card-photo {aspect-ratio:16/10}
+.portada-nueva .route-card-body {display:flex;flex-direction:column;padding:14px;gap:7px}
+.portada-nueva .route-card-name {font-size:22px}
+.portada-nueva .route-card-tags {order:1}
+.portada-nueva .route-card-stats {order:2}
+.portada-nueva .route-card-time {order:3}
+.portada-nueva .route-card-desc {order:4;margin:0}
+.portada-nueva .route-card-chart {order:5;height:52px;margin-top:auto;padding-top:5px}
+.portada-nueva .route-card-chart svg {--teal:var(--violet);--teal-soft:var(--violet-soft)}
+.portada-nueva .route-card[data-activity="bici"] .route-card-chart svg {--teal:#ffb05b;--teal-soft:rgba(255,176,91,.16)}
+.portada-nueva .route-card-photo::after {content:"";position:absolute;inset:auto 0 0;height:22%;background:linear-gradient(transparent,var(--ground-raised));pointer-events:none}
+.portada-nueva .route-card-new {background:var(--violet);color:#162409}
+.portada-nueva .finder-toolbar .activity-chip.active {border-radius:12px}
+.portada-nueva.vista-mapa .alt-actividades,.portada-nueva.vista-mapa .alt-montes,.portada-nueva.vista-mapa .alt-listado {display:none}
+@media(min-width:660px){
+  .portada-nueva .finder-toolbar .activity-filter {display:none}
+  .portada-nueva .finder-toolbar {margin-bottom:6px}
+}
+@media(max-width:659px){
+  .portada-nueva .hero-compact {margin:0;border-radius:0;min-height:0}
+  .portada-nueva .hero-compact-content {padding:26px 13px 12px}
+  .portada-nueva .hero-compact h1 {font-size:25px;line-height:1.04;margin-bottom:8px}
+  .portada-nueva .hero-compact h1 em {font-size:.67em}
+  .portada-nueva .hero-compact-lead {font-size:13px;line-height:1.36}
+  .portada-nueva .hero-compact-content .eyebrow {font-size:9px}
+  .portada-nueva .hero-compact-scrim {background:linear-gradient(90deg,#08111cd9,#08111c66),linear-gradient(0deg,#08111ce0,transparent 90%)}
+  .portada-nueva .alt-stats {border-radius:0;margin-bottom:10px;padding:8px 0}
+  .portada-nueva .alt-stat {flex-direction:column;gap:3px;padding:3px 4px}
+  .portada-nueva .alt-stat svg {width:22px;height:22px}
+  .portada-nueva .alt-stat b {font-size:13px}
+  .portada-nueva .finder {padding:0 10px;margin-top:4px}
+  .portada-nueva .alt-actividades {gap:6px;margin-bottom:12px}
+  .portada-nueva .alt-actividades .activity-chip {font-size:13px;min-height:39px;gap:4px}
+  .portada-nueva .alt-montes {gap:7px;margin-bottom:15px;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr)}
+  .portada-nueva .alt-mountain-selector,.portada-nueva .alt-mountain-detail {border-radius:13px;padding:9px}
+  .portada-nueva .alt-mountain-selector h2 {font-size:16px;line-height:1.15}
+  .portada-nueva .alt-mountain-list {max-height:176px}
+  .portada-nueva .alt-mountain-button {font-size:13px;padding:5px 7px;min-height:32px}
+  .portada-nueva .alt-mountain-button::after {font-size:18px}
+  .portada-nueva .alt-mountain-all {font-size:12px;padding:5px 3px;min-height:27px}
+  .portada-nueva .alt-mountain-name {font-size:23px}
+  .portada-nueva .alt-mountain-alt {font-size:18px}
+  .portada-nueva .alt-mountain-count {font-size:12px;margin-bottom:2px}
+  .portada-nueva .alt-profile-label {font-size:9px}
+  .portada-nueva .alt-profile-title {font-size:12px}
+  .portada-nueva .alt-profile-graph {height:55px}
+  .portada-nueva .alt-mountain-routes {font-size:11px}
+  .portada-nueva .alt-listado {margin-bottom:9px}
+  .portada-nueva .alt-listado h2 {font-size:21px}
+  .portada-nueva .alt-list-count {font-size:12px}
+  .portada-nueva .route-card-grid {gap:8px}
+  .portada-nueva .route-card {border-radius:13px}
+  .portada-nueva .route-card-body {padding:9px;gap:6px}
+  .portada-nueva .route-card-name {font-size:15px;line-height:1.18}
+  .portada-nueva .route-card-desc {font-size:12px;line-height:1.35}
+  .portada-nueva .route-card-tags {gap:3px;line-height:1.2}
+  .portada-nueva .route-card-tags .v:first-child {font-size:9px;padding:3px 5px}
+  .portada-nueva .route-card-stats {font-size:13px}
+  .portada-nueva .route-card-time {font-size:10px}
+  .portada-nueva .route-card-chart {height:36px}
+  .portada-nueva .route-card-new {font-size:9px;padding:4px 6px;max-width:calc(100% - 48px);white-space:normal;line-height:1.2}
+  .portada-nueva .route-card-shape {width:34%;right:5px;bottom:5px}
+  .portada-nueva .finder-toolbar {gap:3px}
+  .portada-nueva .finder-toolbar::before {border-radius:13px 13px 0 0}
+}
+@media(max-width:359px){
+  .portada-nueva .alt-stat b {font-size:12px}
+  .portada-nueva .alt-actividades .activity-chip {font-size:11px}
+  .portada-nueva .alt-mountain-selector,.portada-nueva .alt-mountain-detail {padding:7px}
+  .portada-nueva .alt-mountain-button {font-size:12px}
+  .portada-nueva .route-card-body {padding:7px}
+  .portada-nueva .route-card-name {font-size:14px}
+}
