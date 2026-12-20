@@ -841,7 +841,8 @@
 })();
 
 /* Dentro de la app Trabakutik (su WebView lleva el puente TrabakutikRoutes):
-   en las fichas, la barra fija de abajo lleva «Navegador» entre Mapa y GPX, y
+   en las fichas, la barra fija de abajo lleva «Navegar» (abre esa ruta en el
+   navegador; «Navegador» si la ficha no tiene GPX) entre Mapa y GPX, y
    la app esconde su boton flotante mientras esa barra se vea. En pantalla
    ancha la barra no sale y el flotante vuelve. Fuera de la app nada cambia. */
 (function(){
@@ -855,8 +856,17 @@
   b.className = 'quick-bar-btn quick-bar-nav';
   b.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"' +
     ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-    '<path d="M3 11l18-8-8 18-2-8z"/></svg><span>' + (eu ? 'Nabigatzailea' : 'Navegador') + '</span>';
-  b.addEventListener('click', function(){ puente.volverAlNavegador(); });
+    '<path d="M3 11l18-8-8 18-2-8z"/></svg><span></span>';
+  // En una ficha con GPX, «Navegar» abre el navegador con ESA ruta cargada (lo
+  // pidio el autor el 20 dic 2026): va al mismo enlace que «Navegar con la app»,
+  // que la app recoge y pasa al navegador. Sin enlace, vuelve al navegador.
+  var enlace = document.querySelector('.gps-nav-launch[href*="?ruta="]');
+  b.querySelector('span').textContent = enlace ? (eu ? 'Nabigatu' : 'Navegar')
+    : (eu ? 'Nabigatzailea' : 'Navegador');
+  b.addEventListener('click', function(){
+    if (enlace) window.location.href = enlace.href;
+    else puente.volverAlNavegador();
+  });
   barra.insertBefore(b, barra.children[1] || null);
   function avisa(){
     if (typeof puente.barraPropia !== 'function') return;
