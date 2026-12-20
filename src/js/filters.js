@@ -440,16 +440,158 @@
       : c <= 57 ? 'llovizna' : c <= 67 ? 'lluvia' : c <= 77 ? 'nieve' : c <= 82 ? 'lluvia'
       : c <= 86 ? 'nieve' : 'tormenta';
   }
+  /* El cielo animado, en dos lienzos: detras de los montes, el degradado y
+     las nubes; delante, la lluvia, la nieve y la niebla. Sale del prototipo
+     «Cielo en movimiento» del autor (20 dic 2026), estilo «Natural»: nubes
+     con textura de ruido (procedurales, no una foto), gotas sueltas con
+     profundidad, y la animacion parada si el bloque no se ve, si la pestaña
+     esta oculta o si el movil pide reducir el movimiento. */
+  var CIELO_COLORES = {
+    claro: { day: ['#2165ad','#b8d7e9'], dusk: ['#3c4272','#ecaa72'], night: ['#08152b','#283d63'] },
+    gris: { day: ['#64778b','#b9c9d6'], dusk: ['#414656','#b5a093'], night: ['#0b1528','#334157'] },
+    tormenta: { day: ['#2a313c','#6b7480'], dusk: ['#2a2833','#6e5f5c'], night: ['#05080f','#1c2330'] }
+  };
+  function azar(semilla){
+    return function(){ semilla = (Math.imul(semilla, 1664525) + 1013904223) >>> 0; return semilla / 4294967296; };
+  }
+  function texturaNube(semilla){
+    var c = document.createElement('canvas'); c.width = 640; c.height = 200;
+    var x = c.getContext('2d'), im = x.createImageData(c.width, c.height), r = azar(semilla);
+    var capas = [4, 8, 16, 32, 64].map(function(k){
+      var hh = Math.max(3, k / 2), v = new Float32Array(k * (hh + 1));
+      for (var i = 0; i < v.length; i++) v[i] = r();
+      return { k: k, h: hh, v: v };
+    });
+    for (var j = 0; j < c.height; j++) for (var i = 0; i < c.width; i++){
+      var f = 0, amp = 0.53;
+      for (var n = 0; n < capas.length; n++){
+        var l = capas[n], u = i / c.width * l.k, v = j / c.height * l.h, a = Math.floor(u), b = Math.floor(v),
+            tx = u - a, ty = v - b;
+        tx = tx * tx * (3 - 2 * tx); ty = ty * ty * (3 - 2 * ty);
+        var p = l.v[b * l.k + a], q = l.v[b * l.k + (a + 1) % l.k], s2 = l.v[(b + 1) * l.k + a], t2 = l.v[(b + 1) * l.k + (a + 1) % l.k];
+        f += amp * ((p + (q - p) * tx) * (1 - ty) + (s2 + (t2 - s2) * tx) * ty); amp *= 0.52;
+      }
+      var z = (j * c.width + i) * 4, k2 = Math.max(0, Math.min(1, (f - 0.34) * 2.65));
+      var tono = 105 + Math.max(0, Math.min(1, (f - 0.25) * 2)) * 125;
+      im.data[z] = tono; im.data[z + 1] = tono + 5; im.data[z + 2] = Math.min(255, tono + 13);
+      im.data[z + 3] = 255 * k2 * Math.min(1, j / 24, (c.height - 1 - j) / 35);
+    }
+    x.putImageData(im, 0, 0);
+    return c;
+  }
+  var nubesHechas = null;
+  function cieloAnimado(bloque, tipo){
+    var cielo = bloque.querySelector('.monte-cielo');
+    if (!cielo || !document.createElement('canvas').getContext) return;
+    var fase = bloque.dataset.fase || 'dia';
+    var luz = fase === 'noche' ? 'night' : fase === 'ocaso' ? 'dusk' : 'day';
+    var fondo = cielo.querySelector('canvas.cielo-fondo'), frente = cielo.querySelector('canvas.cielo-frente');
+    if (!fondo){
+      fondo = document.createElement('canvas'); frente = document.createElement('canvas');
+      fondo.className = 'cielo-fondo'; frente.className = 'cielo-frente';
+      fondo.setAttribute('aria-hidden', 'true'); frente.setAttribute('aria-hidden', 'true');
+      cielo.insertBefore(fondo, cielo.firstChild); cielo.appendChild(frente);
+    }
+    var despejado = tipo === 'despejado', nubes = tipo === 'nubes', niebla = tipo === 'niebla',
+        nieve = tipo === 'nieve', tormenta = tipo === 'tormenta',
+        lluvia = tipo === 'lluvia' || tormenta, llovizna = tipo === 'llovizna';
+    var paleta = (despejado || nubes ? CIELO_COLORES.claro : tormenta ? CIELO_COLORES.tormenta : CIELO_COLORES.gris)[luz];
+    bloque.querySelector('.monte-cabecera').style.background = paleta[0];
+    if (!despejado && !nubesHechas) nubesHechas = [texturaNube(173), texturaNube(829)];
+    var cx = fondo.getContext('2d'), px = frente.getContext('2d'), w = 0, h = 0, t = 0, gotas = [];
+    var quieto = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function preparaGotas(){
+      var r = azar(1234), n = lluvia ? (tormenta ? 150 : 120) : llovizna ? 65 : nieve ? 45 : 0;
+      gotas = [];
+      for (var i = 0; i < n; i++) gotas.push({ x: r() * w, y: r() * h, z: 0.3 + r() * 0.7, vaiven: r() * 6.28 });
+    }
+    function medida(){
+      var b = cielo.getBoundingClientRect(), ratio = Math.min(window.devicePixelRatio || 1, 2);
+      w = Math.round(b.width); h = Math.round(b.height);
+      [fondo, frente].forEach(function(c){
+        c.width = Math.round(w * ratio); c.height = Math.round(h * ratio);
+        c.getContext('2d').setTransform(ratio, 0, 0, ratio, 0, 0);
+      });
+      preparaGotas(); pinta();
+    }
+    function nube(img, vel, y, alto, opac, escala){
+      var ancho = w * escala, mueve = ((t * vel) % ancho + ancho) % ancho;
+      cx.globalAlpha = opac;
+      for (var x = -mueve - ancho; x < w; x += ancho) cx.drawImage(img, x, y, ancho + 1, alto);
+      cx.globalAlpha = 1;
+    }
+    function pinta(){
+      if (!w || !h) return;
+      var g = cx.createLinearGradient(0, 0, 0, h);
+      g.addColorStop(0, paleta[0]); g.addColorStop(1, paleta[1]);
+      cx.fillStyle = g; cx.fillRect(0, 0, w, h);
+      if (despejado && luz === 'night'){
+        var r = azar(19);
+        for (var i = 0; i < 55; i++){
+          cx.fillStyle = 'rgba(237,242,255,' + (0.18 + r() * 0.57) + ')';
+          cx.beginPath(); cx.arc(r() * w, r() * h * 0.62, 0.3 + r() * 0.8, 0, Math.PI * 2); cx.fill();
+        }
+      }
+      if (!despejado){
+        var noche = luz === 'night', f = nubes ? 0.5 : 1;
+        nube(nubesHechas[0], 3, -h * 0.23, h * 0.92, (noche ? 0.26 : 0.85) * f, 1.75);
+        nube(nubesHechas[1], 8, -h * 0.04, h * 0.65, (noche ? 0.22 : 0.58) * f, 1.25);
+      }
+      if (lluvia || llovizna){
+        var q = cx.createLinearGradient(0, 0, 0, h);
+        q.addColorStop(0, luz === 'night' ? '#0007' : '#16263835'); q.addColorStop(1, '#0000');
+        cx.fillStyle = q; cx.fillRect(0, 0, w, h);
+      }
+      px.clearRect(0, 0, w, h);
+      if (niebla){
+        var nb = px.createLinearGradient(0, h * 0.30, 0, h);
+        nb.addColorStop(0, '#aab9c500'); nb.addColorStop(0.62, '#bdc9d19a'); nb.addColorStop(1, '#d4dfe2a8');
+        px.fillStyle = nb; px.fillRect(0, 0, w, h);
+      }
+      for (var k = 0; k < gotas.length; k++){
+        var a = gotas[k], vel = nieve ? 13 + a.z * 22 : lluvia ? 95 + a.z * 300 : 60 + a.z * 160;
+        var y = (a.y + t * vel) % (h + 34) - 17;
+        var x = ((a.x + t * (nieve ? 12 : lluvia ? -48 * a.z : -22 * a.z) + Math.sin(t * 1.4 + a.vaiven) * (nieve ? 9 : 1)) % (w + 30) + w + 30) % (w + 30) - 15;
+        if (nieve){
+          px.fillStyle = 'rgba(240,247,255,' + (0.25 + a.z * 0.43) + ')';
+          px.beginPath(); px.arc(x, y, 0.6 + a.z * 2, 0, Math.PI * 2); px.fill();
+        } else {
+          var largo = (lluvia ? 9 : 4) + a.z * (lluvia ? 18 : 8), ang = lluvia ? 0.17 : 0.12;
+          px.strokeStyle = 'rgba(208,225,242,' + (0.10 + a.z * 0.25) + ')';
+          px.lineWidth = 0.4 + a.z * 0.65;
+          px.beginPath(); px.moveTo(x, y); px.lineTo(x - largo * ang, y + largo); px.stroke();
+        }
+      }
+      if (tormenta){
+        var fase7 = t % 7;
+        var destello = fase7 > 6.4 && fase7 < 6.5 ? 0.5 : fase7 > 6.6 && fase7 < 6.68 ? 0.3 : 0;
+        if (destello){ px.fillStyle = 'rgba(255,255,240,' + destello + ')'; px.fillRect(0, 0, w, h); }
+      }
+    }
+    var visible = true, raf = 0, ultimo = 0;
+    function anima(ts){
+      raf = 0;
+      if (quieto || !visible || document.hidden) return;
+      if (!ultimo) ultimo = ts;
+      if (ts - ultimo >= 32){ t += Math.min(0.075, (ts - ultimo) / 1000); ultimo = ts; pinta(); }
+      raf = requestAnimationFrame(anima);
+    }
+    function arranca(){ if (!raf && !quieto && visible && !document.hidden){ ultimo = 0; raf = requestAnimationFrame(anima); } }
+    function para(){ if (raf) cancelAnimationFrame(raf); raf = 0; ultimo = 0; }
+    if (cielo.__paraCielo) cielo.__paraCielo();
+    cielo.__paraCielo = para;
+    document.addEventListener('visibilitychange', function(){ if (document.hidden) para(); else arranca(); });
+    if ('IntersectionObserver' in window){
+      new IntersectionObserver(function(es){ visible = es[0].isIntersecting; if (visible) arranca(); else para(); }).observe(cielo);
+    }
+    if ('ResizeObserver' in window) new ResizeObserver(medida).observe(cielo);
+    else window.addEventListener('resize', medida);
+    medida(); arranca();
+  }
   function cieloConTiempo(bloque, lat, lon){
     function pon(tipo, temp){
       bloque.dataset.tiempo = tipo;
-      var cielo = bloque.querySelector('.monte-cielo');
-      if (!cielo.querySelector('.cielo-fondo')){
-        var fondo = document.createElement('div'), frente = document.createElement('div');
-        fondo.className = 'cielo-fondo'; frente.className = 'cielo-frente';
-        fondo.setAttribute('aria-hidden', 'true'); frente.setAttribute('aria-hidden', 'true');
-        cielo.insertBefore(fondo, cielo.firstChild); cielo.appendChild(frente);
-      }
+      try { cieloAnimado(bloque, tipo); } catch (e) { /* sin canvas: el cielo de la hora */ }
       var linea = bloque.querySelector('.monte-ahora');
       if (!linea){
         linea = document.createElement('span'); linea.className = 'monte-ahora';

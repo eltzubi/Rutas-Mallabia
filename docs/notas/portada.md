@@ -308,3 +308,12 @@ mueven detrás de los montes, lluvia y nieve delante, relámpago, niebla en los 
 sin respuesta, el cielo de la hora. `?tiempo=lluvia` fuerza una plantilla para verla. Primero se probó
 en `index-nuevo.html` y el autor pidió ponerlo también en la portada de siempre. El aviso legal nombra
 ahora esta petición (los dos idiomas). Textos en euskera puestos por Claude, pendientes de revisar.
+
+**Rehecho con lienzos el mismo día**, a partir del prototipo «Cielo en movimiento» que trajo el autor
+(«no parece tan real tu plan»). Las plantillas de CSS (óvalos y rayas) se cambiaron por dos `<canvas>`
+(`cieloAnimado()` en `filters.js`): detrás de los montes, el degradado de la paleta (claro, gris o
+tormenta, según día/atardecer/noche), estrellas si está despejado de noche y dos capas de **nubes con
+textura de ruido** generada en el navegador (no fotos); delante, **gotas sueltas con profundidad**
+(120 lluvia, 65 llovizna, 150 tormenta con destello cada 7 s), copos (45) o la niebla en los valles. Es
+su estilo «Natural». La animación va a ~30 fps y **se para** si el bloque no se ve, si la pestaña está
+oculta o con «reducir movimiento». La cabecera toma el color de arriba de la paleta.
