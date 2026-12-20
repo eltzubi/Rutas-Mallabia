@@ -1,0 +1,107 @@
+/* Propuesta visual independiente. Solo se carga en index-nuevo (ES/EU). */
+body.portada-nueva {
+  --ground:#08111c; --ground-raised:#14222e; --ink:#f4f7fa;
+  --ink-dim:#bdc9d3; --line:#354754; --link:#b4fa52;
+  --violet:#adf64e; --violet-soft:rgba(173,246,78,.17);
+  --teal:#ffb05b; --teal-soft:rgba(255,176,91,.15);
+  background:var(--ground);
+}
+:root[data-theme="light"] body.portada-nueva {
+  --ground:#f4f7f3; --ground-raised:#fff; --ink:#14231c;
+  --ink-dim:#43564b; --line:#ccd8d0; --link:#346412;
+  --violet:#3a6b15; --violet-soft:#e0efcf;
+  --teal:#985000; --teal-soft:#ffe9d4;
+}
+.portada-nueva .fx-world {display:none}
+.portada-nueva .masthead {max-width:1100px; top:0; margin:0 auto; border-radius:0 0 16px 16px; padding:10px 24px; gap:14px; min-height:56px; box-shadow:0 5px 24px #0002}
+.portada-nueva .marca-portada {display:flex; align-items:center; gap:8px; flex:none; color:var(--ink); font:800 22px/1 'Karla',sans-serif; letter-spacing:-.03em; text-transform:none}
+.portada-nueva .marca-portada img {width:30px;height:30px}
+.portada-nueva .masthead .aviso-pulso {margin-left:0; order:0}
+.portada-nueva .masthead .place {margin:0 auto 0 0}
+.portada-nueva .masthead-right {gap:12px}
+.portada-nueva .hero-compact {max-width:1100px; min-height:300px; margin:12px auto 0; border-radius:18px; overflow:hidden; background:#0b1520; display:flex; align-items:flex-end}
+.portada-nueva .hero-compact picture {position:absolute; inset:0; height:100%; border-radius:0}
+.portada-nueva .hero-compact img {filter:none; object-position:50% 46%}
+.portada-nueva .hero-compact-scrim {display:block; background:linear-gradient(90deg,rgba(5,12,20,.89),rgba(5,12,20,.52) 54%,rgba(5,12,20,.06)),linear-gradient(0deg,#07111de0,transparent 55%)}
+.portada-nueva .hero-compact-content {padding:30px 34px 22px; max-width:790px}
+.portada-nueva .hero-compact-content .eyebrow {color:#ebf1f3; font-size:11px; letter-spacing:.09em; margin:0 0 9px}
+.portada-nueva .hero-compact h1 {font-family:'Karla',sans-serif; font-weight:800; font-size:clamp(34px,5vw,54px); color:#fff; line-height:1.04; text-wrap:initial; margin:0 0 14px; text-shadow:0 2px 6px #0009}
+.portada-nueva .hero-compact h1 em {font-style:normal;color:#e6edf2;font-size:.7em}
+.portada-nueva .hero-compact h1 em .pie {color:#b4fa52}
+.portada-nueva .hero-compact h1 em .bici {color:#ffb05b}
+.portada-nueva .hero-compact-lead {font-size:clamp(15px,1.7vw,18px); line-height:1.45; color:#f6f7fa; max-width:65ch; margin:0; text-shadow:0 1px 5px #000b}
+.portada-nueva .hero-compact-stats {max-width:1100px; margin:0 auto 12px; padding:15px 10px; text-align:center; font:700 clamp(12px,2.4vw,20px)/1.4 'Karla',sans-serif; color:var(--ink); background:var(--ground-raised); border:1px solid var(--line); border-radius:0 0 14px 14px; white-space:normal; text-shadow:none}
+.portada-nueva .finder {margin-top:8px}
+.portada-nueva .route-card {background:var(--ground-raised); border:1px solid var(--line); border-radius:16px; box-shadow:0 8px 26px -20px #000c; min-width:0}
+.portada-nueva .route-card-photo {aspect-ratio:16/9}
+.portada-nueva .route-card-body {padding:14px; gap:8px}
+.portada-nueva .route-card-name {font-family:'Karla',sans-serif; font-weight:800; font-size:21px; line-height:1.15; overflow-wrap:anywhere}
+.portada-nueva .route-card-desc {font-size:14px; line-height:1.45}
+.portada-nueva .route-card-chart {height:44px; margin-top:auto}
+.portada-nueva .route-card-stats {font-family:'Karla',sans-serif; font-size:15px; font-weight:800}
+.portada-nueva .route-card-time {font-size:12px}
+.portada-nueva .route-card-grid {gap:14px}
+.portada-nueva .activity-chip.active, .portada-nueva .distance-chip.active {box-shadow:inset 0 0 0 1px var(--violet)}
+@media(max-width:659px){
+  .portada-nueva .masthead {padding:8px 10px; gap:6px; min-height:52px}
+  .portada-nueva .marca-portada {font-size:17px;gap:4px;margin-right:auto}
+  .portada-nueva .marca-portada img {width:24px;height:24px}
+  .portada-nueva .masthead .place {display:none}
+  .portada-nueva .masthead-right {gap:6px}
+  .portada-nueva .masthead .aviso-pulso {margin-right:5px}
+  .portada-nueva .hero-compact {border-radius:0;margin:0; min-height:0}
+  .portada-nueva .hero-compact picture {height:100%}
+  .portada-nueva .hero-compact img {object-position:58% 50%}
+  .portada-nueva .hero-compact-scrim {background:linear-gradient(180deg,#07111d18 0%,#07111d96 38%,#07111dec 80%)}
+  .portada-nueva .hero-compact-content {padding:65px 16px 16px}
+  .portada-nueva .hero-compact h1 {font-size:32px; margin-bottom:9px}
+  .portada-nueva .hero-compact-lead {font-size:14px;line-height:1.38}
+  .portada-nueva .hero-compact-content .eyebrow {font-size:10px; margin-bottom:6px}
+  .portada-nueva .hero-compact-stats {border-radius:0;margin:0 auto 10px;padding:12px 8px}
+  .portada-nueva .finder {padding:0 12px}
+  .portada-nueva .esfuerzo-filtro {padding:4px 0 8px}
+  .portada-nueva .esfuerzo-chip {min-height:37px}
+  .portada-nueva .monte {border:1px solid var(--line);background:#101e29;border-radius:16px;margin:6px 0 16px}
+  .portada-nueva .monte-cabecera {padding:12px 14px 8px;background:#101e29!important}
+  .portada-nueva .monte-cielo {background:linear-gradient(#142534,#101e29);border-block:1px solid #ffffff15}
+  .portada-nueva .monte-tierra {fill:#23452b;stroke:#adf64e;stroke-width:3}
+  .portada-nueva .monte-cima.elegida .monte-punto {fill:#adf64e}
+  .portada-nueva .monte-ficha {padding:10px 12px 12px}
+  .portada-nueva .monte-nombre b {font-size:23px}
+  .portada-nueva .monte-rutas {display:grid;grid-auto-flow:column;grid-auto-columns:minmax(170px,75%);gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding:6px 0}
+  .portada-nueva .monte-ruta {grid-template-columns:1fr;min-width:0;border:1px solid #ffffff25;border-radius:10px;padding:9px;background:#182936;scroll-snap-align:start}
+  .portada-nueva .monte-ruta .fila-esfuerzo {grid-column:1;grid-row:auto;justify-self:start}
+  .portada-nueva .monte-ruta-nombre {font-size:14px}
+  .portada-nueva .fila-cabecera {margin:14px 0 9px}
+  .portada-nueva .fila-titulo {font-weight:800}
+  .portada-nueva .fila-tarjetas {gap:10px}
+  .portada-nueva .fila-tarjeta {flex-basis:76%;border:1px solid var(--line)}
+  .portada-nueva .fila-tarjeta .route-card-photo {aspect-ratio:16/10;min-height:0}
+  .portada-nueva .fila-tarjeta .route-card-body {position:relative;inset:auto;background:none;color:var(--ink);padding:11px;gap:7px}
+  .portada-nueva .fila-tarjeta .route-card-name {display:block;overflow:visible;color:var(--ink);font-size:16px;line-height:1.2;text-shadow:none}
+  .portada-nueva .fila-tarjeta .route-card-stats {font-size:13px;white-space:normal;color:var(--ink)}
+  .portada-nueva .fila-tarjeta .route-card-time, .portada-nueva .fila-tarjeta .route-card-time .v {color:var(--ink-dim);font-size:12px}
+  .portada-nueva .fila-tarjeta .route-card-chart {position:static;height:38px;opacity:1;margin-top:auto}
+  .portada-nueva .fila-tarjeta .route-card-chart path:first-child {fill:var(--teal-soft)}
+  .portada-nueva .fila-tarjeta .route-card-chart path:last-child {stroke:var(--teal)}
+  .portada-nueva .fila-tarjeta .fila-esfuerzo {margin:4px 0 0 4px;font-size:11px}
+  .portada-nueva .finder-toolbar::before {background:var(--ground-raised);border-top:1px solid var(--line)}
+  .portada-nueva .finder-toolbar .activity-chip.active {background:var(--violet);color:#15200b;border-radius:12px;box-shadow:none}
+  :root[data-theme="light"] .portada-nueva .finder-toolbar .activity-chip.active {color:#fff}
+  .portada-nueva.vista-mapa .finder-toolbar .activity-chip.active {background:none;color:var(--ink)}
+}
+@media(min-width:380px) and (max-width:659px){
+  .portada-nueva .fila-tarjeta {flex-basis:calc((100% - 10px)/2)}
+  .portada-nueva .fila-tarjeta .route-card-new {font-size:9px;padding:4px 6px;max-width:calc(100% - 48px)}
+}
+@media(max-width:359px){
+  .portada-nueva .marca-portada {font-size:15px}
+  .portada-nueva .marca-portada img {width:20px;height:20px}
+  .portada-nueva .masthead-right {gap:4px}
+}
+@media(max-width:659px){
+  .portada-nueva .monte-dibujo {width:1440px}
+  .portada-nueva .monte-rutas {grid-auto-columns:minmax(160px,62%)}
+  .portada-nueva .route-card-body {justify-content:flex-start}
+  .portada-nueva .fila-tarjeta .route-card-chart {height:35px}
+}

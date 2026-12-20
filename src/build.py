@@ -1415,6 +1415,40 @@ def compact_route_header(page_html):
     return page_html.replace('<div class="hero-chart">', '<div class="hero-chart">\n' + label_html + '\n' + facts_html, 1)
 
 
+def write_alternative_home(page_html, lang):
+    """Genera la prueba visual a partir de la portada ya construida.
+
+    El catálogo, los dos idiomas y todos los datos tienen una sola fuente.
+    No se cambia la portada publicada ni el service worker.
+    """
+    css = read("css", "portada-nueva.css")
+    version = hashlib.sha256(css.encode("utf-8")).hexdigest()[:8]
+    page = page_html.replace("</head>", (
+        '<meta name="robots" content="noindex, follow">\n'
+        f'<link rel="stylesheet" href="portada-nueva.css?v={version}">\n</head>'
+    ), 1).replace('<body>', '<body class="portada-nueva">', 1)
+    # Solo el selector de idioma se queda dentro de la prueba; las fichas y
+    # demás accesos siguen apuntando a sus páginas originales.
+    other = "eu" if lang == "es" else "es"
+    old = out_name(HOME, other)
+    new = "index-nuevo.eu.html" if other == "eu" else "index-nuevo.html"
+    page = page.replace(f'<a href="{old}" hreflang="{other}"',
+                        f'<a href="{new}" hreflang="{other}"', 1)
+    page = page.replace('<header class="masthead">', '<header class="masthead">\n'
+        '    <span class="marca-portada"><img src="favicon.svg" alt="" width="32" height="32">Trabakutik</span>', 1)
+    # Sacar los totales de la foto, sin cambiar ni una cifra.
+    stats = re.search(r'<p class="hero-compact-stats"[^>]*>.*?</p>', page, re.S)
+    if not stats:
+        raise SystemExit("Portada alternativa sin totales")
+    page = page.replace(stats.group(), "", 1)
+    page = page.replace('</section>', '</section>\n  ' + stats.group(), 1)
+    filename = "index-nuevo.eu.html" if lang == "eu" else "index-nuevo.html"
+    with open(os.path.join(ROOT, filename), "w", encoding="utf-8") as f:
+        f.write(page)
+    with open(os.path.join(ROOT, "portada-nueva.css"), "w", encoding="utf-8") as f:
+        f.write(css)
+
+
 def main():
     carga_solapes()
     carga_celdas()
@@ -1479,6 +1513,8 @@ def main():
             with open(out_path, "w", encoding="utf-8") as f:
                 f.write(page_html)
             print(f"wrote {out_path} ({len(page_html)} bytes) [{lang}]")
+            if name == HOME:
+                write_alternative_home(page_html, lang)
 
     write_legacy_es_home()
     write_legacy_redirects()
