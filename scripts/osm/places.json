@@ -22273,6 +22273,3183 @@
     "place": "hamlet",
     "postal_code": "48141"
   }
+},
+{
+  "type": "node",
+  "id": 746562956,
+  "lat": 42.925802,
+  "lon": -2.3138137,
+  "tags": {
+    "name": "Arlaban",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 746563285,
+  "lat": 42.9239421,
+  "lon": -2.3128321,
+  "tags": {
+    "name": "Azkasaroi",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 793022770,
+  "lat": 42.9173413,
+  "lon": -2.3032059,
+  "tags": {
+    "ele": "1270",
+    "name": "Aratzarte",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1174925533,
+  "lat": 42.9112731,
+  "lon": -2.3086467,
+  "tags": {
+    "name": "Gaztazapadoi",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241711321,
+  "lat": 42.9016701,
+  "lon": -2.3012484,
+  "tags": {
+    "name": "Los Rojos",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241714756,
+  "lat": 42.9135041,
+  "lon": -2.3103641,
+  "tags": {
+    "name": "Iturriotz",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241717299,
+  "lat": 42.9189807,
+  "lon": -2.3196393,
+  "tags": {
+    "name": "Kalderondo",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241729048,
+  "lat": 42.9096162,
+  "lon": -2.2976375,
+  "tags": {
+    "name": "Allaitz",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241733579,
+  "lat": 42.9041194,
+  "lon": -2.3116329,
+  "tags": {
+    "name": "Aiondo-zubia",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241736662,
+  "lat": 42.9069679,
+  "lon": -2.2968329,
+  "tags": {
+    "name": "Allaitz Txiki",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241739318,
+  "lat": 42.9226064,
+  "lon": -2.3145508,
+  "tags": {
+    "name": "Agineta",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241740359,
+  "lat": 42.9251537,
+  "lon": -2.3054808,
+  "tags": {
+    "name": "Aratz zelaia",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241751595,
+  "lat": 42.9152505,
+  "lon": -2.3050516,
+  "tags": {
+    "name": "Umeleku",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241753394,
+  "lat": 42.9169284,
+  "lon": -2.3107668,
+  "tags": {
+    "name": "Zabaletako",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241756153,
+  "lat": 42.9024938,
+  "lon": -2.3108548,
+  "tags": {
+    "name": "Zabala-zubia",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241760676,
+  "lat": 42.9068118,
+  "lon": -2.3071315,
+  "tags": {
+    "name": "Aiondo",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241762370,
+  "lat": 42.9059991,
+  "lon": -2.3127389,
+  "tags": {
+    "name": "Gazteloste",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1242984362,
+  "lat": 42.9261784,
+  "lon": -2.302159,
+  "tags": {
+    "name": "Iturzabal",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1242984766,
+  "lat": 42.9237007,
+  "lon": -2.293144,
+  "tags": {
+    "name": "Goiko",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1242986495,
+  "lat": 42.9296846,
+  "lon": -2.3166356,
+  "tags": {
+    "name": "Gorosotxo",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1242988080,
+  "lat": 42.9138756,
+  "lon": -2.2981124,
+  "tags": {
+    "name": "Allarte",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1242989912,
+  "lat": 42.9335992,
+  "lon": -2.2993051,
+  "tags": {
+    "name": "Ubier",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1242992348,
+  "lat": 42.9328719,
+  "lon": -2.3145101,
+  "tags": {
+    "name": "Lizarrate",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1242993849,
+  "lat": 42.9064574,
+  "lon": -2.2916925,
+  "tags": {
+    "name": "Atabarrate",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1331362103,
+  "lat": 42.934976,
+  "lon": -2.3162021,
+  "tags": {
+    "name": "San Adrian",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 6661138516,
+  "lat": 42.9186588,
+  "lon": -2.3076989,
+  "tags": {
+    "name": "Balistarrate",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 9765821414,
+  "lat": 42.9324115,
+  "lon": -2.2933791,
+  "tags": {
+    "name": "Ubier",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 9765821416,
+  "lat": 42.9307147,
+  "lon": -2.3004172,
+  "tags": {
+    "name": "Karazelaieta",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 9766923262,
+  "lat": 42.9299806,
+  "lon": -2.3040939,
+  "tags": {
+    "name": "Axarisaroi",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 746559458,
+  "lat": 42.9313953,
+  "lon": -2.3228903,
+  "tags": {
+    "name": "Leizarrate",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 746583870,
+  "lat": 42.9226416,
+  "lon": -2.3214177,
+  "tags": {
+    "alt_name": "Las Petroleras",
+    "name": "Zumarraundi",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241709384,
+  "lat": 42.9280459,
+  "lon": -2.3359968,
+  "tags": {
+    "name": "Arrikopoizo",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241712525,
+  "lat": 42.9079026,
+  "lon": -2.3361651,
+  "tags": {
+    "name": "Arrikrutz",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241713691,
+  "lat": 42.9187037,
+  "lon": -2.3494039,
+  "tags": {
+    "name": "Ikeritzateko",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241715731,
+  "lat": 42.9124407,
+  "lon": -2.3268418,
+  "tags": {
+    "name": "Larrasoil",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241715873,
+  "lat": 42.9329158,
+  "lon": -2.3690342,
+  "tags": {
+    "name": "El Castaño",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241721021,
+  "lat": 42.9074563,
+  "lon": -2.3589312,
+  "tags": {
+    "name": "Irriao",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241721997,
+  "lat": 42.9063446,
+  "lon": -2.3695148,
+  "tags": {
+    "name": "Kabraneta",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241722349,
+  "lat": 42.9303798,
+  "lon": -2.358337,
+  "tags": {
+    "name": "Mindutxa",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241724175,
+  "lat": 42.9286234,
+  "lon": -2.3223758,
+  "tags": {
+    "name": "Arlaban",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241726252,
+  "lat": 42.9127291,
+  "lon": -2.3582024,
+  "tags": {
+    "name": "Otxaran",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241727582,
+  "lat": 42.90553,
+  "lon": -2.3338876,
+  "tags": {
+    "name": "Solabarri",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241728281,
+  "lat": 42.9225214,
+  "lon": -2.3321353,
+  "tags": {
+    "name": "Urkiola",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241730490,
+  "lat": 42.9147451,
+  "lon": -2.3206172,
+  "tags": {
+    "name": "Ariznabarreta",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241731100,
+  "lat": 42.9065201,
+  "lon": -2.3431503,
+  "tags": {
+    "name": "Malpaso",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241731987,
+  "lat": 42.9264096,
+  "lon": -2.3287233,
+  "tags": {
+    "name": "Agineta",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241732109,
+  "lat": 42.910727,
+  "lon": -2.3434117,
+  "tags": {
+    "name": "Guano",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241734446,
+  "lat": 42.9020802,
+  "lon": -2.3653691,
+  "tags": {
+    "name": "Zula",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241735115,
+  "lat": 42.9044623,
+  "lon": -2.3238176,
+  "tags": {
+    "name": "Murumendi",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241735775,
+  "lat": 42.9222579,
+  "lon": -2.34732,
+  "tags": {
+    "name": "Mendizabal",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241736591,
+  "lat": 42.9171427,
+  "lon": -2.3394348,
+  "tags": {
+    "name": "Larraskanda",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241738536,
+  "lat": 42.9099928,
+  "lon": -2.3271014,
+  "tags": {
+    "name": "Azkonarzulueta",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241744406,
+  "lat": 42.9087,
+  "lon": -2.346398,
+  "tags": {
+    "name": "Guano Arratea",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241745603,
+  "lat": 42.9015648,
+  "lon": -2.3364661,
+  "tags": {
+    "name": "Okalla",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241745757,
+  "lat": 42.928708,
+  "lon": -2.3477663,
+  "tags": {
+    "name": "Rescribido",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241748259,
+  "lat": 42.9025098,
+  "lon": -2.3600606,
+  "tags": {
+    "name": "Korrosparri",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241748904,
+  "lat": 42.9126136,
+  "lon": -2.3348524,
+  "tags": {
+    "name": "Buztingorri",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241750210,
+  "lat": 42.9204733,
+  "lon": -2.3376591,
+  "tags": {
+    "name": "Arganbelate",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241752840,
+  "lat": 42.9156851,
+  "lon": -2.3303595,
+  "tags": {
+    "name": "Urbieta",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241753494,
+  "lat": 42.9014822,
+  "lon": -2.351901,
+  "tags": {
+    "name": "Perretano Iturria",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241754327,
+  "lat": 42.9263425,
+  "lon": -2.3388459,
+  "tags": {
+    "name": "Lusukarri",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241756028,
+  "lat": 42.910198,
+  "lon": -2.3580696,
+  "tags": {
+    "name": "Berokia",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241757274,
+  "lat": 42.9038758,
+  "lon": -2.3692706,
+  "tags": {
+    "name": "San Pablo",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241758436,
+  "lat": 42.9056006,
+  "lon": -2.3203611,
+  "tags": {
+    "name": "Marutegi",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241759263,
+  "lat": 42.9170083,
+  "lon": -2.3211069,
+  "tags": {
+    "name": "Urkidi",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241761683,
+  "lat": 42.9084132,
+  "lon": -2.3674232,
+  "tags": {
+    "name": "Askarra",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241762214,
+  "lat": 42.9205032,
+  "lon": -2.3683773,
+  "tags": {
+    "name": "Txostar",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241762549,
+  "lat": 42.9236236,
+  "lon": -2.362733,
+  "tags": {
+    "name": "Basakaitz",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241764969,
+  "lat": 42.9212617,
+  "lon": -2.3574518,
+  "tags": {
+    "name": "Arlanbe",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241765832,
+  "lat": 42.9098918,
+  "lon": -2.3406764,
+  "tags": {
+    "name": "Aramaio Gurutzea",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241769198,
+  "lat": 42.9048226,
+  "lon": -2.3502243,
+  "tags": {
+    "name": "Marisoro",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1242985726,
+  "lat": 42.9344981,
+  "lon": -2.3224466,
+  "tags": {
+    "name": "Eskaratza",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 3873809360,
+  "lat": 42.9330837,
+  "lon": -2.3285519,
+  "tags": {
+    "name": "Linategieta",
+    "place": "locality",
+    "source": "survey"
+  }
+},
+{
+  "type": "node",
+  "id": 524153597,
+  "lat": 42.9123021,
+  "lon": -2.3903191,
+  "tags": {
+    "ele": "639",
+    "name": "Arriola",
+    "name:es": "Arriola",
+    "name:eu": "Arriola",
+    "place": "hamlet",
+    "population": "45",
+    "population:date": "2025",
+    "ref:ine": "01009000501",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "2011-06",
+    "source:ele": "MDT5",
+    "source:name": "Nomenclátor Geográfico de Municipios y Entidades de Población"
+  }
+},
+{
+  "type": "node",
+  "id": 524153605,
+  "lat": 42.9081777,
+  "lon": -2.4141004,
+  "tags": {
+    "alt_name:eu": "Narbaxa",
+    "ele": "594",
+    "name": "Narbaiza",
+    "name:es": "Narvaja",
+    "name:eu": "Narbaiza",
+    "place": "hamlet",
+    "population": "101",
+    "population:date": "2025",
+    "ref:ine": "01053000902",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "2011-06",
+    "source:ele": "MDT5",
+    "source:name": "Nomenclátor Geográfico de Municipios y Entidades de Población",
+    "wikidata": "Q52358122",
+    "wikipedia": "es:Narvaja (localidad)"
+  }
+},
+{
+  "type": "node",
+  "id": 524156060,
+  "lat": 42.9019084,
+  "lon": -2.3826474,
+  "tags": {
+    "ele": "626",
+    "name": "Gordoa",
+    "name:es": "Gordoa",
+    "name:eu": "Gordoa",
+    "place": "hamlet",
+    "population": "35",
+    "population:date": "2025",
+    "ref:ine": "01009000701",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "2011-06",
+    "source:ele": "MDT5",
+    "source:name": "Nomenclátor Geográfico de Municipios y Entidades de Población"
+  }
+},
+{
+  "type": "node",
+  "id": 1241710689,
+  "lat": 42.9159935,
+  "lon": -2.4178246,
+  "tags": {
+    "name": "Lepega",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241711174,
+  "lat": 42.9123464,
+  "lon": -2.39871,
+  "tags": {
+    "name": "Zabalondo",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241711353,
+  "lat": 42.9327722,
+  "lon": -2.4042951,
+  "tags": {
+    "name": "Mentarte",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241712299,
+  "lat": 42.9187607,
+  "lon": -2.3823511,
+  "tags": {
+    "name": "Martinzarreta",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241715333,
+  "lat": 42.9141222,
+  "lon": -2.3805231,
+  "tags": {
+    "name": "Ripa",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241720694,
+  "lat": 42.9148771,
+  "lon": -2.4126036,
+  "tags": {
+    "name": "Llate",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241722967,
+  "lat": 42.9226005,
+  "lon": -2.3930957,
+  "tags": {
+    "name": "Mendigutxi",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241724841,
+  "lat": 42.9117304,
+  "lon": -2.4031633,
+  "tags": {
+    "name": "Granada",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241727457,
+  "lat": 42.9252444,
+  "lon": -2.3708162,
+  "tags": {
+    "name": "Lausasi",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241728311,
+  "lat": 42.9046415,
+  "lon": -2.4132157,
+  "tags": {
+    "name": "Agata",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241729830,
+  "lat": 42.9143877,
+  "lon": -2.3880064,
+  "tags": {
+    "name": "Arriolate",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241731078,
+  "lat": 42.9030336,
+  "lon": -2.4001239,
+  "tags": {
+    "name": "San Andrés",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241733091,
+  "lat": 42.9131713,
+  "lon": -2.4171039,
+  "tags": {
+    "name": "San Clemente",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241733314,
+  "lat": 42.9152351,
+  "lon": -2.400054,
+  "tags": {
+    "name": "Eskarzarana",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241733650,
+  "lat": 42.9294158,
+  "lon": -2.406509,
+  "tags": {
+    "name": "Errontieta",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241734959,
+  "lat": 42.9253963,
+  "lon": -2.3821375,
+  "tags": {
+    "name": "Butxarrate",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241737778,
+  "lat": 42.9093195,
+  "lon": -2.3832911,
+  "tags": {
+    "name": "Rendari",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241739373,
+  "lat": 42.9012528,
+  "lon": -2.3971401,
+  "tags": {
+    "name": "Mereta",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241741710,
+  "lat": 42.9118669,
+  "lon": -2.4121055,
+  "tags": {
+    "name": "Atxazuri",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241744317,
+  "lat": 42.9069011,
+  "lon": -2.3924419,
+  "tags": {
+    "name": "Arrizuria",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241744910,
+  "lat": 42.900314,
+  "lon": -2.3716711,
+  "tags": {
+    "name": "Salbide",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241745500,
+  "lat": 42.9316097,
+  "lon": -2.397284,
+  "tags": {
+    "name": "Zullibarri",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241747047,
+  "lat": 42.9096073,
+  "lon": -2.3967031,
+  "tags": {
+    "name": "Tximina",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241747555,
+  "lat": 42.9343986,
+  "lon": -2.4123069,
+  "tags": {
+    "name": "Askorta",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241748766,
+  "lat": 42.9286728,
+  "lon": -2.3752786,
+  "tags": {
+    "name": "Urkato",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241752283,
+  "lat": 42.9118423,
+  "lon": -2.3835476,
+  "tags": {
+    "name": "La Ascension",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241753447,
+  "lat": 42.9041005,
+  "lon": -2.4061159,
+  "tags": {
+    "name": "Lizarreta",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241755373,
+  "lat": 42.9109648,
+  "lon": -2.4188277,
+  "tags": {
+    "name": "Ardantza",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241755847,
+  "lat": 42.9161741,
+  "lon": -2.3971043,
+  "tags": {
+    "name": "San Kristobal",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241756862,
+  "lat": 42.9039323,
+  "lon": -2.3828918,
+  "tags": {
+    "name": "Beraza",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241758143,
+  "lat": 42.9252558,
+  "lon": -2.3928857,
+  "tags": {
+    "name": "Villamonte",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241763394,
+  "lat": 42.9042748,
+  "lon": -2.3930313,
+  "tags": {
+    "name": "Zaimendi",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241765868,
+  "lat": 42.9088734,
+  "lon": -2.4027132,
+  "tags": {
+    "name": "Ampor",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241765987,
+  "lat": 42.9088613,
+  "lon": -2.3885146,
+  "tags": {
+    "name": "Arbisakona",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241766071,
+  "lat": 42.9109932,
+  "lon": -2.4085855,
+  "tags": {
+    "name": "Usain",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241769108,
+  "lat": 42.9021192,
+  "lon": -2.3940938,
+  "tags": {
+    "name": "Garrinzarreta",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241769811,
+  "lat": 42.9068073,
+  "lon": -2.3783549,
+  "tags": {
+    "name": "Santa Cruz",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241771141,
+  "lat": 42.9297025,
+  "lon": -2.3824741,
+  "tags": {
+    "name": "Bertsola",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1242983179,
+  "lat": 42.957765,
+  "lon": -2.3105182,
+  "tags": {
+    "name": "Iritxo",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1242984313,
+  "lat": 42.9414941,
+  "lon": -2.3062753,
+  "tags": {
+    "name": "Basaizulota",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1242985018,
+  "lat": 42.9652416,
+  "lon": -2.3049536,
+  "tags": {
+    "name": "Eikola Gaña",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1242985228,
+  "lat": 42.9403209,
+  "lon": -2.2941052,
+  "tags": {
+    "name": "Arroalde",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1242986388,
+  "lat": 42.9441566,
+  "lon": -2.2998836,
+  "tags": {
+    "name": "Asineta",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1242987431,
+  "lat": 42.9689234,
+  "lon": -2.3077079,
+  "tags": {
+    "name": "Leteun Gaña",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1242987530,
+  "lat": 42.9376802,
+  "lon": -2.2966603,
+  "tags": {
+    "name": "Txaparri",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1242988936,
+  "lat": 42.9677295,
+  "lon": -2.3188187,
+  "tags": {
+    "name": "Osineta",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1242992505,
+  "lat": 42.9680366,
+  "lon": -2.3129662,
+  "tags": {
+    "name": "Itzulondo",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1242992537,
+  "lat": 42.9586391,
+  "lon": -2.3046724,
+  "tags": {
+    "name": "Kortaegi Gaña",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 3873809357,
+  "lat": 42.9353505,
+  "lon": -2.3013008,
+  "tags": {
+    "name": "Aldaola",
+    "place": "locality",
+    "source": "survey"
+  }
+},
+{
+  "type": "node",
+  "id": 4932704715,
+  "lat": 42.9559435,
+  "lon": -2.299844,
+  "tags": {
+    "name": "Iruetxeta",
+    "name:es": "Iruecheta",
+    "name:eu": "Iruetxeta",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 8223019335,
+  "lat": 42.95443,
+  "lon": -2.3190841,
+  "tags": {
+    "name": "Illarrain",
+    "place": "locality",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 9766923263,
+  "lat": 42.9388979,
+  "lon": -2.3120072,
+  "tags": {
+    "name": "Partxankoba",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 9766923264,
+  "lat": 42.9401389,
+  "lon": -2.3123183,
+  "tags": {
+    "name": "Dominikuzelaia",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 9766923265,
+  "lat": 42.9403588,
+  "lon": -2.3151186,
+  "tags": {
+    "name": "Lizarraundi",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 9766923266,
+  "lat": 42.9390707,
+  "lon": -2.3167279,
+  "tags": {
+    "name": "Kalbarioeta",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 9766923267,
+  "lat": 42.9368007,
+  "lon": -2.3165026,
+  "tags": {
+    "name": "Otsoarrate",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 9766923268,
+  "lat": 42.9359524,
+  "lon": -2.3160412,
+  "tags": {
+    "name": "Leizarrate",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 10578596582,
+  "lat": 42.9526076,
+  "lon": -2.3155316,
+  "tags": {
+    "name": "Sanjuanzearreta",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 10579110398,
+  "lat": 42.9490557,
+  "lon": -2.2914865,
+  "tags": {
+    "alt_name": "Azurmendialdea",
+    "name": "Asurmendi",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 10580928420,
+  "lat": 42.9620962,
+  "lon": -2.304046,
+  "tags": {
+    "name": "Eguzkitza",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 662867168,
+  "lat": 42.9617002,
+  "lon": -2.3547156,
+  "tags": {
+    "name": "Urbia",
+    "place": "locality",
+    "wikidata": "Q12268612",
+    "wikimedia_commons": "File:Urbia_(Gipuzkoa).jpg",
+    "wikipedia": "es:Urbía"
+  }
+},
+{
+  "type": "node",
+  "id": 663203446,
+  "lat": 42.9601451,
+  "lon": -2.3406093,
+  "tags": {
+    "name": "Arbelar",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241721230,
+  "lat": 42.942252,
+  "lon": -2.3589731,
+  "tags": {
+    "name": "Milpiribil",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241723533,
+  "lat": 42.9355517,
+  "lon": -2.3540792,
+  "tags": {
+    "name": "Milpiribil",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241735279,
+  "lat": 42.9388585,
+  "lon": -2.3512499,
+  "tags": {
+    "name": "Zelaibizkar",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241752964,
+  "lat": 42.9370047,
+  "lon": -2.3691393,
+  "tags": {
+    "name": "Poizeta",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241758785,
+  "lat": 42.9369641,
+  "lon": -2.3490669,
+  "tags": {
+    "name": "Kaskabeltza",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241766794,
+  "lat": 42.9387077,
+  "lon": -2.3644643,
+  "tags": {
+    "name": "Zakamendi",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1242983088,
+  "lat": 42.9383801,
+  "lon": -2.3384837,
+  "tags": {
+    "name": "Sutoki",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1242983302,
+  "lat": 42.9687266,
+  "lon": -2.3503932,
+  "tags": {
+    "name": "Iruiturrieta",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1242983312,
+  "lat": 42.9488826,
+  "lon": -2.3335503,
+  "tags": {
+    "name": "Oltzipurdi",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1242983844,
+  "lat": 42.9558717,
+  "lon": -2.3437883,
+  "tags": {
+    "name": "Aizgaizto",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1242984010,
+  "lat": 42.9432253,
+  "lon": -2.349549,
+  "tags": {
+    "name": "Zubiondo",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1242984265,
+  "lat": 42.96317,
+  "lon": -2.3649305,
+  "tags": {
+    "name": "Elorrola",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1242984294,
+  "lat": 42.967946,
+  "lon": -2.3388162,
+  "tags": {
+    "name": "Aizkorritxo",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1242984514,
+  "lat": 42.9441109,
+  "lon": -2.3344383,
+  "tags": {
+    "name": "Zulonpo",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1242985547,
+  "lat": 42.9533627,
+  "lon": -2.342822,
+  "tags": {
+    "name": "Lanbieta",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1242986629,
+  "lat": 42.9422289,
+  "lon": -2.3367454,
+  "tags": {
+    "name": "Aldazbarreneta",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1242986803,
+  "lat": 42.9404571,
+  "lon": -2.3441853,
+  "tags": {
+    "name": "Burgalaitz",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1242986975,
+  "lat": 42.9626609,
+  "lon": -2.3220626,
+  "tags": {
+    "name": "Trintzelaieta",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1242987286,
+  "lat": 42.9533044,
+  "lon": -2.3579019,
+  "tags": {
+    "name": "Ollantzu",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1242987697,
+  "lat": 42.9446887,
+  "lon": -2.3270039,
+  "tags": {
+    "name": "Aiztontor Altua",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1242988006,
+  "lat": 42.9458812,
+  "lon": -2.3510165,
+  "tags": {
+    "name": "Astozulo",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1242988580,
+  "lat": 42.9403943,
+  "lon": -2.3241214,
+  "tags": {
+    "name": "Mandabide",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1242988659,
+  "lat": 42.9418369,
+  "lon": -2.3480819,
+  "tags": {
+    "name": "Pinpil",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1242988949,
+  "lat": 42.9549524,
+  "lon": -2.321353,
+  "tags": {
+    "name": "Nardaundi",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1242989255,
+  "lat": 42.9589978,
+  "lon": -2.343819,
+  "tags": {
+    "name": "Zoileku",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1242989918,
+  "lat": 42.9367161,
+  "lon": -2.3388202,
+  "tags": {
+    "name": "Askiola",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1242990483,
+  "lat": 42.9567711,
+  "lon": -2.3594473,
+  "tags": {
+    "name": "Bolaleku",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1242991260,
+  "lat": 42.9505374,
+  "lon": -2.3429771,
+  "tags": {
+    "name": "Urdabide",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1242991849,
+  "lat": 42.9502389,
+  "lon": -2.3515333,
+  "tags": {
+    "name": "Perusaroi",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1242992039,
+  "lat": 42.9383886,
+  "lon": -2.3306639,
+  "tags": {
+    "name": "Altzania",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1242992182,
+  "lat": 42.9385031,
+  "lon": -2.3225856,
+  "tags": {
+    "name": "Domeniko Zelaia",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1242992517,
+  "lat": 42.9494026,
+  "lon": -2.3369821,
+  "tags": {
+    "name": "Oltzako zelaia",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1242992595,
+  "lat": 42.965845,
+  "lon": -2.3685496,
+  "tags": {
+    "name": "Gorostiaran",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1242992814,
+  "lat": 42.9610826,
+  "lon": -2.3511262,
+  "tags": {
+    "name": "Pagobakoitza",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1242993559,
+  "lat": 42.9686952,
+  "lon": -2.3623869,
+  "tags": {
+    "name": "Mandabideta",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1242993579,
+  "lat": 42.9658844,
+  "lon": -2.3389241,
+  "tags": {
+    "name": "Lugaitzeko Lepoa",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1242993590,
+  "lat": 42.9535756,
+  "lon": -2.3242654,
+  "tags": {
+    "name": "Sakonaundi",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1242993840,
+  "lat": 42.9452526,
+  "lon": -2.3456815,
+  "tags": {
+    "name": "Pagomakur",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1242994259,
+  "lat": 42.954283,
+  "lon": -2.3494677,
+  "tags": {
+    "name": "Laskaolatza",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 3869551042,
+  "lat": 42.9543992,
+  "lon": -2.3531673,
+  "tags": {
+    "name": "Ollantzuko txabolak",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 3873809366,
+  "lat": 42.9472827,
+  "lon": -2.3465123,
+  "tags": {
+    "name": "Urkizlarre",
+    "place": "locality",
+    "source": "survey"
+  }
+},
+{
+  "type": "node",
+  "id": 5606912337,
+  "lat": 42.9674726,
+  "lon": -2.3265929,
+  "tags": {
+    "name": "Itzubia",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 8259820126,
+  "lat": 42.9589824,
+  "lon": -2.3345121,
+  "tags": {
+    "name": "Pagobakar",
+    "place": "locality",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 10262325403,
+  "lat": 42.9623123,
+  "lon": -2.3344359,
+  "tags": {
+    "name": "Luebaieta",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 10262325404,
+  "lat": 42.9580077,
+  "lon": -2.3288041,
+  "tags": {
+    "name": "Kanalaundi",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 10578473103,
+  "lat": 42.9575345,
+  "lon": -2.3235234,
+  "tags": {
+    "name": "Aizkorrondo",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 10578473104,
+  "lat": 42.958491,
+  "lon": -2.3229201,
+  "tags": {
+    "name": "Larrondoegi",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 10578489864,
+  "lat": 42.954676,
+  "lon": -2.3270699,
+  "tags": {
+    "name": "Artxabal",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 10578489865,
+  "lat": 42.9555191,
+  "lon": -2.3283411,
+  "tags": {
+    "name": "Kanaltxiki",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 10578489866,
+  "lat": 42.9567176,
+  "lon": -2.3305127,
+  "tags": {
+    "name": "Kanalaundi",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 10580928422,
+  "lat": 42.9598965,
+  "lon": -2.3297016,
+  "tags": {
+    "name": "Aarilepoeta",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 10583971521,
+  "lat": 42.9648962,
+  "lon": -2.3378245,
+  "tags": {
+    "name": "Lugaietabizkar",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 10583971522,
+  "lat": 42.9608673,
+  "lon": -2.3313302,
+  "tags": {
+    "name": "Negusaroi",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241711401,
+  "lat": 42.9370456,
+  "lon": -2.4052587,
+  "tags": {
+    "name": "Saroizar",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241719601,
+  "lat": 42.9382082,
+  "lon": -2.3850485,
+  "tags": {
+    "name": "Ardatxo",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241725523,
+  "lat": 42.9443618,
+  "lon": -2.4095273,
+  "tags": {
+    "name": "Menditxuri",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241728950,
+  "lat": 42.9482853,
+  "lon": -2.3952328,
+  "tags": {
+    "name": "Urkitxa",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241730644,
+  "lat": 42.9378502,
+  "lon": -2.373874,
+  "tags": {
+    "name": "Gallarri",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241731894,
+  "lat": 42.9454123,
+  "lon": -2.3833829,
+  "tags": {
+    "name": "Zurkurtz",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241733832,
+  "lat": 42.9416286,
+  "lon": -2.4173614,
+  "tags": {
+    "name": "Tantadui",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241734134,
+  "lat": 42.9452315,
+  "lon": -2.4193009,
+  "tags": {
+    "name": "Zulokotxe",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241736833,
+  "lat": 42.9493438,
+  "lon": -2.4064639,
+  "tags": {
+    "name": "Egiluz",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241738746,
+  "lat": 42.9357078,
+  "lon": -2.3740061,
+  "tags": {
+    "name": "Zela",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241740322,
+  "lat": 42.9357105,
+  "lon": -2.3945352,
+  "tags": {
+    "name": "Mojabaso",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241743192,
+  "lat": 42.9447503,
+  "lon": -2.3726393,
+  "tags": {
+    "name": "Uburu",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241747737,
+  "lat": 42.9394338,
+  "lon": -2.3987517,
+  "tags": {
+    "name": "Txuringana",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241751337,
+  "lat": 42.9525441,
+  "lon": -2.4002174,
+  "tags": {
+    "name": "Atxuintxa",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241754301,
+  "lat": 42.9416199,
+  "lon": -2.3898683,
+  "tags": {
+    "name": "Los Acebales",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241756506,
+  "lat": 42.9372689,
+  "lon": -2.4171208,
+  "tags": {
+    "name": "El Jaral",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241756707,
+  "lat": 42.9514936,
+  "lon": -2.4199773,
+  "tags": {
+    "name": "Atxorain",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241760998,
+  "lat": 42.9466647,
+  "lon": -2.4004218,
+  "tags": {
+    "name": "Barreneruz",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1241764458,
+  "lat": 42.950312,
+  "lon": -2.3919398,
+  "tags": {
+    "name": "Zurkurtz",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 1242983275,
+  "lat": 42.9500343,
+  "lon": -2.3804926,
+  "tags": {
+    "name": "Zabalenegi",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1242986367,
+  "lat": 42.966947,
+  "lon": -2.3790104,
+  "tags": {
+    "name": "Otxarri",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1242987949,
+  "lat": 42.9615898,
+  "lon": -2.4079765,
+  "tags": {
+    "name": "Artasoro",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1242988872,
+  "lat": 42.9662274,
+  "lon": -2.3816331,
+  "tags": {
+    "name": "Iturrigorri",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1242991729,
+  "lat": 42.9663064,
+  "lon": -2.4110458,
+  "tags": {
+    "name": "Gallerdi",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1242992486,
+  "lat": 42.9578864,
+  "lon": -2.3754603,
+  "tags": {
+    "name": "Arbelgaizto",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1242993824,
+  "lat": 42.9667071,
+  "lon": -2.3879398,
+  "tags": {
+    "name": "Troska",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1242994273,
+  "lat": 42.9660891,
+  "lon": -2.4160876,
+  "tags": {
+    "name": "Kerextui",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1242994368,
+  "lat": 42.9623558,
+  "lon": -2.4150685,
+  "tags": {
+    "name": "San Juan Artía",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 3849837180,
+  "lat": 42.9597192,
+  "lon": -2.4089225,
+  "tags": {
+    "name": "Artaso",
+    "place": "locality",
+    "source": "survey"
+  }
+},
+{
+  "type": "node",
+  "id": 3849837181,
+  "lat": 42.96342,
+  "lon": -2.4096802,
+  "tags": {
+    "name": "Artaso",
+    "place": "locality",
+    "source": "survey"
+  }
+},
+{
+  "type": "node",
+  "id": 27552544,
+  "lat": 42.9758111,
+  "lon": -2.290301,
+  "tags": {
+    "alt_name:es": "Cegama",
+    "capital": "8",
+    "ele": "301",
+    "name": "Zegama",
+    "name:es": "Zegama",
+    "name:eu": "Zegama",
+    "old_name:-1981": "Cegama",
+    "place": "village",
+    "population": "1320",
+    "population:date": "2025",
+    "ref:ine": "20025000301",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "2011-06",
+    "source:ele": "MDT5",
+    "source:name": "Nomenclátor Geográfico de Municipios y Entidades de Población",
+    "wikidata": "Q1442954",
+    "wikipedia": "eu:Zegama"
+  }
+},
+{
+  "type": "node",
+  "id": 1242983146,
+  "lat": 42.9843503,
+  "lon": -2.2990223,
+  "tags": {
+    "name": "Mendibil",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1242985125,
+  "lat": 42.9842915,
+  "lon": -2.3115706,
+  "tags": {
+    "name": "Gaztelaneta",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1242985450,
+  "lat": 42.9901052,
+  "lon": -2.3006005,
+  "tags": {
+    "name": "Akana-aitze",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1242986409,
+  "lat": 42.9810975,
+  "lon": -2.294325,
+  "tags": {
+    "name": "Murgixarri",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1242986443,
+  "lat": 42.988206,
+  "lon": -2.3141151,
+  "tags": {
+    "name": "Aportuneta",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1242987482,
+  "lat": 42.9934221,
+  "lon": -2.3174796,
+  "tags": {
+    "name": "Arranoaitz",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1242988638,
+  "lat": 42.9846324,
+  "lon": -2.3173562,
+  "tags": {
+    "name": "Ormakio",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1242991401,
+  "lat": 42.9959923,
+  "lon": -2.3002393,
+  "tags": {
+    "name": "Bostaitzeta",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1242992083,
+  "lat": 42.9853205,
+  "lon": -2.3015748,
+  "tags": {
+    "name": "Soata",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1242992566,
+  "lat": 42.9939817,
+  "lon": -2.3087021,
+  "tags": {
+    "name": "Eskolatza",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1242993427,
+  "lat": 42.9938588,
+  "lon": -2.3018215,
+  "tags": {
+    "name": "Ameztitxo",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 10584135083,
+  "lat": 42.9743942,
+  "lon": -2.3032745,
+  "tags": {
+    "ele": "443",
+    "name": "Arrieta",
+    "place": "neighbourhood",
+    "population": "59",
+    "population:date": "2025",
+    "ref:ine": "20025000199"
+  }
+},
+{
+  "type": "node",
+  "id": 10584596311,
+  "lat": 42.9716498,
+  "lon": -2.2942122,
+  "tags": {
+    "name": "Olaberri",
+    "place": "neighbourhood"
+  }
+},
+{
+  "type": "node",
+  "id": 1242983165,
+  "lat": 42.9819025,
+  "lon": -2.3495333,
+  "tags": {
+    "name": "Urdamuno",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1242983261,
+  "lat": 42.9909391,
+  "lon": -2.3614963,
+  "tags": {
+    "name": "Ariztiaundi",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1242984119,
+  "lat": 42.9864815,
+  "lon": -2.3315765,
+  "tags": {
+    "name": "Ormakiondo",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1242984347,
+  "lat": 42.9916211,
+  "lon": -2.3265894,
+  "tags": {
+    "name": "Seigarren Putzua",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1242984427,
+  "lat": 42.9849947,
+  "lon": -2.3689172,
+  "tags": {
+    "name": "Baltsa",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1242984983,
+  "lat": 42.9841363,
+  "lon": -2.3446775,
+  "tags": {
+    "name": "Altzola",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1242985502,
+  "lat": 42.9752356,
+  "lon": -2.3512396,
+  "tags": {
+    "name": "Kargalekueta",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1242986380,
+  "lat": 42.9745619,
+  "lon": -2.3367707,
+  "tags": {
+    "name": "Iturtzegieta",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1242986529,
+  "lat": 42.9859364,
+  "lon": -2.3587,
+  "tags": {
+    "name": "Meatzeak",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1242987331,
+  "lat": 42.9863294,
+  "lon": -2.353657,
+  "tags": {
+    "name": "Txiplategieta",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1242989125,
+  "lat": 42.989526,
+  "lon": -2.3668962,
+  "tags": {
+    "name": "Katabera",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1242990730,
+  "lat": 42.9953381,
+  "lon": -2.3262175,
+  "tags": {
+    "name": "Herexa",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1242992014,
+  "lat": 42.9987572,
+  "lon": -2.352249,
+  "tags": {
+    "name": "Olarriaga",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1242992115,
+  "lat": 42.972264,
+  "lon": -2.3443005,
+  "tags": {
+    "name": "Ezata",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1242993359,
+  "lat": 42.9883063,
+  "lon": -2.346583,
+  "tags": {
+    "name": "Pagola",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1242993623,
+  "lat": 42.9965113,
+  "lon": -2.3205737,
+  "tags": {
+    "name": "Irumugarrieta",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 2561248095,
+  "lat": 42.9703676,
+  "lon": -2.3435645,
+  "tags": {
+    "name": "Mearreko pasabidea",
+    "name:es": "Paso de Andraitz",
+    "name:eu": "Mearreko pasabidea",
+    "place": "locality",
+    "source": "own gps track & Bing Sat"
+  }
+},
+{
+  "type": "node",
+  "id": 3744644131,
+  "lat": 42.9841286,
+  "lon": -2.3602317,
+  "tags": {
+    "name": "Arriurdin",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 5572051058,
+  "lat": 42.9808441,
+  "lon": -2.3249176,
+  "tags": {
+    "name": "Oazurtzako txabolak",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 5572051060,
+  "lat": 42.981731,
+  "lon": -2.326201,
+  "tags": {
+    "ele": "735",
+    "name": "Intzuzaetako lepoa",
+    "place": "locality",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 8259812463,
+  "lat": 42.9783831,
+  "lon": -2.356694,
+  "tags": {
+    "name": "Kargalekuetako zeharra",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 8259812464,
+  "lat": 42.9716873,
+  "lon": -2.3533841,
+  "tags": {
+    "name": "Miralekugain",
+    "place": "locality",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 8259823316,
+  "lat": 42.9765817,
+  "lon": -2.365395,
+  "tags": {
+    "name": "Artzanburuzabal",
+    "place": "locality",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 10584135075,
+  "lat": 42.9810099,
+  "lon": -2.3207618,
+  "tags": {
+    "name": "Elorriaundi",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 10584135076,
+  "lat": 42.9769546,
+  "lon": -2.3220957,
+  "tags": {
+    "name": "Ildiazelaiko zabala",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 10584135077,
+  "lat": 42.9784871,
+  "lon": -2.3233604,
+  "tags": {
+    "name": "Aztibai",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 10584135078,
+  "lat": 42.9793618,
+  "lon": -2.3243485,
+  "tags": {
+    "name": "Añazabal",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 10584135079,
+  "lat": 42.9773666,
+  "lon": -2.3242793,
+  "tags": {
+    "name": "Makatzeta",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 10584135080,
+  "lat": 42.9773955,
+  "lon": -2.3207124,
+  "tags": {
+    "name": "Añabelar",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 10584135081,
+  "lat": 42.9762317,
+  "lon": -2.3206333,
+  "tags": {
+    "name": "Larrondo",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 12346362117,
+  "lat": 42.9971085,
+  "lon": -2.3603142,
+  "tags": {
+    "name": "Trikuetxeta",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 12346362124,
+  "lat": 42.9941534,
+  "lon": -2.3653915,
+  "tags": {
+    "name": "Ollegi",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 576425120,
+  "lat": 42.9791292,
+  "lon": -2.3990537,
+  "tags": {
+    "ele": "720",
+    "name": "Arantzazu",
+    "name:eu": "Arantzazu",
+    "place": "hamlet",
+    "population": "26",
+    "population:date": "2025",
+    "ref:ine": "20059000101",
+    "source": "b5m;Instituto Geográfico Nacional",
+    "source:date": "2011-06",
+    "source:ele": "MDT5",
+    "source:name": "Nomenclátor Geográfico de Municipios y Entidades de Población",
+    "wikidata": "Q12253851"
+  }
+},
+{
+  "type": "node",
+  "id": 1242983530,
+  "lat": 42.9726158,
+  "lon": -2.3716197,
+  "tags": {
+    "name": "Iferrutz",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1242984251,
+  "lat": 42.9983445,
+  "lon": -2.3934403,
+  "tags": {
+    "name": "Porrui",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1242984471,
+  "lat": 42.9839546,
+  "lon": -2.3934841,
+  "tags": {
+    "name": "Duru",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1242984933,
+  "lat": 42.9976288,
+  "lon": -2.4185607,
+  "tags": {
+    "name": "Atxuriko haizgaña",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1242985256,
+  "lat": 42.9982847,
+  "lon": -2.3707442,
+  "tags": {
+    "name": "Jarondo korta",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1242985300,
+  "lat": 42.977038,
+  "lon": -2.3866351,
+  "tags": {
+    "name": "Erroitegi",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1242986353,
+  "lat": 42.9952265,
+  "lon": -2.4015433,
+  "tags": {
+    "name": "Obieta",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1242987564,
+  "lat": 42.987394,
+  "lon": -2.3866423,
+  "tags": {
+    "name": "Burgolaitz",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1242987632,
+  "lat": 42.9716833,
+  "lon": -2.3789258,
+  "tags": {
+    "name": "Otraitz",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1242987895,
+  "lat": 42.9842966,
+  "lon": -2.3790558,
+  "tags": {
+    "name": "Eskista",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1242988783,
+  "lat": 42.9898858,
+  "lon": -2.4065879,
+  "tags": {
+    "name": "Azkonarzuloeta",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1242989159,
+  "lat": 42.9805799,
+  "lon": -2.387164,
+  "tags": {
+    "name": "Arlepo",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1242990957,
+  "lat": 42.9902855,
+  "lon": -2.3952371,
+  "tags": {
+    "name": "Kosotxo",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1242991136,
+  "lat": 42.9720918,
+  "lon": -2.3946188,
+  "tags": {
+    "name": "Prailebaso",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1242992460,
+  "lat": 42.9945255,
+  "lon": -2.4174614,
+  "tags": {
+    "name": "Kortakogain",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1242992688,
+  "lat": 42.983065,
+  "lon": -2.3854344,
+  "tags": {
+    "name": "Malla",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1242993785,
+  "lat": 42.9836533,
+  "lon": -2.3743894,
+  "tags": {
+    "name": "Amabirjiña iturria",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1307005463,
+  "lat": 42.9893679,
+  "lon": -2.3797447,
+  "tags": {
+    "mountain_pass": "yes",
+    "name": "Urrabiatza",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 12351317262,
+  "lat": 42.9870041,
+  "lon": -2.3988478,
+  "tags": {
+    "name": "Unaimendi",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 12351317263,
+  "lat": 42.9994326,
+  "lon": -2.3977805,
+  "tags": {
+    "name": "Zeargutxi",
+    "place": "locality"
+  }
 }
 
   ]

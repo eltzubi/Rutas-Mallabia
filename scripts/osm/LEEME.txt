@@ -17,6 +17,10 @@ de arriba; en las iglesias que son vias, el centro es la media de sus nodos.
 Se anadieron al final de cada fichero sin tocar lo que habia. Datos de OSM de
 ese dia.
 
+Y el mismo 21 de diciembre, para la ruta arantzazuaizkorri (Aratz, Aizkorri y
+Aketegi), el recuadro 42.90-43.00 N / 2.29-2.42 O, de la misma manera (API de
+OpenStreetMap, 9 recuadros).
+
 Los CRUCES no se guardan aqui, sino ya hechos en data/cruces-zona.json, que es
 lo que baja el navegador GPS. Los hace scripts/make_cruces.py -pasalo sin
 argumentos y dice la consulta de Overpass que hay que bajar-. La respuesta cruda

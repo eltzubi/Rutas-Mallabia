@@ -14516,6 +14516,1762 @@
     "religion": "christian",
     "source": "Eusko Jaurlaritza/Gobierno Vasco"
   }
+},
+{
+  "type": "node",
+  "id": 509282810,
+  "lat": 42.9209473,
+  "lon": -2.3049446,
+  "tags": {
+    "alt_name": "Araz;Araiz;Peña Araz;Monte Araiz;Peña Horadada;Peña de San Adrián",
+    "ele": "1443",
+    "name": "Arazko gaina",
+    "natural": "peak",
+    "summit:cross": "no",
+    "summit:register": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 509287690,
+  "lat": 42.9021551,
+  "lon": -2.2902787,
+  "tags": {
+    "ele": "1224",
+    "name": "Umandiko gaina",
+    "natural": "peak",
+    "wikidata": "Q12268553"
+  }
+},
+{
+  "type": "node",
+  "id": 746566872,
+  "lat": 42.9230545,
+  "lon": -2.3067876,
+  "tags": {
+    "ele": "1430",
+    "name": "Elurzuloak",
+    "natural": "peak",
+    "summit:cross": "yes",
+    "summit:register": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 792969510,
+  "lat": 42.9175061,
+  "lon": -2.3028436,
+  "tags": {
+    "mountain_pass": "yes",
+    "name": "Collado Aratzarte"
+  }
+},
+{
+  "type": "node",
+  "id": 792990669,
+  "lat": 42.9136524,
+  "lon": -2.2994852,
+  "tags": {
+    "mountain_pass": "yes",
+    "name": "Allarteko lepoa",
+    "name:es": "Collado de Allarte",
+    "name:eu": "Allarteko lepoa",
+    "natural": "saddle"
+  }
+},
+{
+  "type": "node",
+  "id": 793209176,
+  "lat": 42.9101819,
+  "lon": -2.29689,
+  "tags": {
+    "alt_name": "Allarte",
+    "ele": "1245",
+    "name": "Allaitz",
+    "natural": "peak",
+    "note": "Allarte es en realidad el nombre del collado Allarte = All(aitz)arte",
+    "wikidata": "Q12253200"
+  }
+},
+{
+  "type": "node",
+  "id": 1174925625,
+  "lat": 42.9023895,
+  "lon": -2.3157119,
+  "tags": {
+    "ele": "873",
+    "name": "San Migel",
+    "natural": "peak",
+    "wikidata": "Q12266915",
+    "wikipedia": "eu:San Migel Haitza"
+  }
+},
+{
+  "type": "node",
+  "id": 1380454890,
+  "lat": 42.9157454,
+  "lon": -2.3024792,
+  "tags": {
+    "ele": "1317",
+    "name": "Imeleku",
+    "natural": "peak",
+    "summit:cross": "no",
+    "summit:register": "yes",
+    "wikidata": "Q12259561",
+    "wikipedia": "eu:Imeleku"
+  }
+},
+{
+  "type": "node",
+  "id": 1801794277,
+  "lat": 42.9267989,
+  "lon": -2.3091064,
+  "tags": {
+    "alt_name": "Gatzarri",
+    "ele": "1311",
+    "name": "Argorri",
+    "natural": "peak",
+    "summit:cross": "no",
+    "summit:register": "yes",
+    "wikidata": "Q12253938"
+  }
+},
+{
+  "type": "node",
+  "id": 1894969547,
+  "lat": 42.9054033,
+  "lon": -2.2932068,
+  "tags": {
+    "ele": "1085",
+    "mountain_pass": "yes",
+    "name": "Atabarrateko lepoa",
+    "natural": "saddle"
+  }
+},
+{
+  "type": "node",
+  "id": 1929023999,
+  "lat": 42.9070843,
+  "lon": -2.295435,
+  "tags": {
+    "alt_name": "Allaitz Txiki",
+    "ele": "1172",
+    "name": "Allaiztxiki",
+    "natural": "peak",
+    "wikidata": "Q12253202"
+  }
+},
+{
+  "type": "node",
+  "id": 4390145568,
+  "lat": 42.9299678,
+  "lon": -2.3198752,
+  "tags": {
+    "alt_name": "Gorosotxo;Leizarrategaña;Arlaban,Arboligarra",
+    "ele": "1201",
+    "name": "Arboligaina",
+    "natural": "peak",
+    "wikidata": "Q12253879",
+    "wikipedia": "eu:Arboligaina"
+  }
+},
+{
+  "type": "node",
+  "id": 4391845090,
+  "lat": 42.900448,
+  "lon": -2.3043665,
+  "tags": {
+    "ele": "894",
+    "name": "Arrazpi",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 7106778902,
+  "lat": 42.9274251,
+  "lon": -2.3052493,
+  "tags": {
+    "alt_name": "Mallukategaña",
+    "ele": "1329",
+    "name": "Maillukate",
+    "natural": "peak",
+    "wikidata": "Q12262861"
+  }
+},
+{
+  "type": "node",
+  "id": 7170525056,
+  "lat": 42.9040432,
+  "lon": -2.3151669,
+  "tags": {
+    "ele": "869",
+    "name": "Azpileta",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 8049920980,
+  "lat": 42.9220148,
+  "lon": -2.3132157,
+  "tags": {
+    "ele": "1223",
+    "name": "Los Aguines",
+    "natural": "peak",
+    "wikidata": "Q12258839",
+    "wikipedia": "eu:Hagineta"
+  }
+},
+{
+  "type": "node",
+  "id": 8049924301,
+  "lat": 42.9049493,
+  "lon": -2.3191258,
+  "tags": {
+    "alt_name": "Murutegi, Morutegi",
+    "ele": "865",
+    "name": "El Castillo",
+    "natural": "peak",
+    "wikidata": "Q12263193",
+    "wikipedia": "eu:Marutegi"
+  }
+},
+{
+  "type": "node",
+  "id": 1249812576,
+  "lat": 42.9116768,
+  "lon": -2.3690755,
+  "tags": {
+    "ele": "755",
+    "name": "Gorpidaran",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 1249814668,
+  "lat": 42.9046679,
+  "lon": -2.3560862,
+  "tags": {
+    "ele": "754",
+    "name": "Korrosparri",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 1249816290,
+  "lat": 42.9099589,
+  "lon": -2.3650477,
+  "tags": {
+    "ele": "767",
+    "name": "Kabranetako tontorra",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 4384031951,
+  "lat": 42.9332662,
+  "lon": -2.332503,
+  "tags": {
+    "alt_name": "Askiola; Asquiola; Tontortxiki",
+    "ele": "1208",
+    "name": "Askiolagaña",
+    "name:es": "Asquiola",
+    "name:eu": "Askiolagaña",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 12071169476,
+  "lat": 42.93149,
+  "lon": -2.3229047,
+  "tags": {
+    "ele": "1135",
+    "name": "Portuzarra",
+    "name:es": "Alto de la Horca",
+    "name:eu": "Portuzarra",
+    "natural": "saddle"
+  }
+},
+{
+  "type": "node",
+  "id": 1249812617,
+  "lat": 42.9187531,
+  "lon": -2.4115047,
+  "tags": {
+    "ele": "688",
+    "name": "Alto Bokario",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 1249816633,
+  "lat": 42.9041897,
+  "lon": -2.3990836,
+  "tags": {
+    "ele": "624",
+    "name": "Sorogain",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 1249817350,
+  "lat": 42.9316181,
+  "lon": -2.4143602,
+  "tags": {
+    "ele": "665",
+    "name": "Zanpau tontorra",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2119662039,
+  "lat": 42.9174892,
+  "lon": -2.3843566,
+  "tags": {
+    "ele": "708.1",
+    "name": "Arriolate",
+    "name:eu": "Arriolako ataka",
+    "natural": "saddle"
+  }
+},
+{
+  "type": "node",
+  "id": 6574864949,
+  "lat": 42.9329991,
+  "lon": -2.3818874,
+  "tags": {
+    "name": "Urkateko ur-jauzia",
+    "name:es": "Cascada de Urkate",
+    "name:eu": "Urkateko ur-jauzia",
+    "waterway": "waterfall"
+  }
+},
+{
+  "type": "node",
+  "id": 7895211884,
+  "lat": 42.915127,
+  "lon": -2.417371,
+  "tags": {
+    "ele": "657",
+    "name": "Altorredondo",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 7895225685,
+  "lat": 42.9152373,
+  "lon": -2.4153546,
+  "tags": {
+    "name": "Llate",
+    "name:es": "Llate",
+    "name:eu": "Llateko lepoa",
+    "natural": "saddle"
+  }
+},
+{
+  "type": "node",
+  "id": 7895225687,
+  "lat": 42.9191059,
+  "lon": -2.3894589,
+  "tags": {
+    "ele": "731",
+    "name": "El Montico",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 4779098558,
+  "lat": 42.9351204,
+  "lon": -2.3153666,
+  "tags": {
+    "ele": "1053",
+    "name": "Leizarrate",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 10036510217,
+  "lat": 42.9662145,
+  "lon": -2.3170618,
+  "tags": {
+    "name": "cabaña",
+    "waterway": "waterfall"
+  }
+},
+{
+  "type": "node",
+  "id": 1242984732,
+  "lat": 42.9584514,
+  "lon": -2.3537357,
+  "tags": {
+    "ele": "1187",
+    "name": "Kalparmuño",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 1249814311,
+  "lat": 42.9420696,
+  "lon": -2.364724,
+  "tags": {
+    "ele": "1246",
+    "name": "Malkorreko gaina",
+    "natural": "peak",
+    "wikidata": "Q12262919"
+  }
+},
+{
+  "type": "node",
+  "id": 1249945654,
+  "lat": 42.9468853,
+  "lon": -2.3627315,
+  "tags": {
+    "ele": "1240",
+    "name": "Uburuko punta",
+    "natural": "peak",
+    "wikidata": "Q12264981"
+  }
+},
+{
+  "type": "node",
+  "id": 1249946114,
+  "lat": 42.952118,
+  "lon": -2.3504676,
+  "tags": {
+    "ele": "1220",
+    "name": "Peruaitz",
+    "natural": "peak",
+    "wikidata": "Q12265770"
+  }
+},
+{
+  "type": "node",
+  "id": 1249949961,
+  "lat": 42.9635754,
+  "lon": -2.3364425,
+  "tags": {
+    "ele": "1506",
+    "name": "Arbelaitz",
+    "natural": "peak",
+    "wikidata": "Q12253873"
+  }
+},
+{
+  "type": "node",
+  "id": 1249953656,
+  "lat": 42.9504818,
+  "lon": -2.3546676,
+  "tags": {
+    "alt_name": "Artzanasi;Artzanegi",
+    "ele": "1215",
+    "name": "Artzanesi",
+    "name:es": "Artzanegi",
+    "name:eu": "Petrinaitz",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 1249956256,
+  "lat": 42.9697317,
+  "lon": -2.3405579,
+  "tags": {
+    "ele": "1431",
+    "name": "Burnikurutz",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 1249957910,
+  "lat": 42.9595119,
+  "lon": -2.3581506,
+  "tags": {
+    "ele": "1262",
+    "name": "Zabalaizko punta",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 1249960820,
+  "lat": 42.9694772,
+  "lon": -2.3656376,
+  "tags": {
+    "ele": "1296",
+    "name": "Enaizko gaina",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 1337212245,
+  "lat": 42.9398636,
+  "lon": -2.3487578,
+  "tags": {
+    "alt_name": "Pinpil",
+    "ele": "1277",
+    "name": "Milpiribil",
+    "natural": "peak",
+    "wikidata": "Q12263661"
+  }
+},
+{
+  "type": "node",
+  "id": 2557322380,
+  "lat": 42.9607133,
+  "lon": -2.333592,
+  "tags": {
+    "ele": "1507",
+    "name": "Iraule",
+    "natural": "peak",
+    "wikidata": "Q12259729"
+  }
+},
+{
+  "type": "node",
+  "id": 3849837183,
+  "lat": 42.9483957,
+  "lon": -2.3582922,
+  "tags": {
+    "ele": "1150",
+    "name": "Burdingurutzeko lepoa",
+    "natural": "saddle"
+  }
+},
+{
+  "type": "node",
+  "id": 4038706085,
+  "lat": 42.9585682,
+  "lon": -2.3568888,
+  "tags": {
+    "ele": "1236",
+    "name": "Kalparmuño",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 4038706086,
+  "lat": 42.9649238,
+  "lon": -2.3584362,
+  "tags": {
+    "ele": "1191",
+    "name": "Aizpotorreta",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 4635099755,
+  "lat": 42.9535148,
+  "lon": -2.3268535,
+  "tags": {
+    "alt_name": "Aitzabal",
+    "ele": "1508",
+    "name": "Aitxuri",
+    "natural": "peak",
+    "wikidata": "Q411031",
+    "wikipedia": "eu:Aitxuri"
+  }
+},
+{
+  "type": "node",
+  "id": 4779087530,
+  "lat": 42.9581214,
+  "lon": -2.3291517,
+  "tags": {
+    "ele": "1548",
+    "name": "Aketegi erpina",
+    "natural": "peak",
+    "wikidata": "Q2828988",
+    "wikipedia": "eu:Aketegi erpina"
+  }
+},
+{
+  "type": "node",
+  "id": 4779089024,
+  "lat": 42.9587829,
+  "lon": -2.329947,
+  "tags": {
+    "ele": "1549",
+    "name": "Aketegi",
+    "natural": "peak",
+    "wikidata": "Q115694749",
+    "wikipedia": "eu:Aketegi"
+  }
+},
+{
+  "type": "node",
+  "id": 4779092288,
+  "lat": 42.9569041,
+  "lon": -2.328208,
+  "tags": {
+    "alt_name": "Illarrabeltxgaina",
+    "ele": "1533",
+    "name": "Illarrabeltxeko gaina",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 4779095126,
+  "lat": 42.9469033,
+  "lon": -2.3227516,
+  "tags": {
+    "ele": "1454",
+    "name": "Aiztontor Altuna",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 4779095127,
+  "lat": 42.9489299,
+  "lon": -2.3243598,
+  "tags": {
+    "ele": "1484",
+    "name": "Tontorraundi",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 4846184416,
+  "lat": 42.9685268,
+  "lon": -2.3384293,
+  "tags": {
+    "ele": "1410",
+    "name": "Kantoizulueta",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 4846184655,
+  "lat": 42.9672221,
+  "lon": -2.342608,
+  "tags": {
+    "ele": "1360",
+    "name": "Lekunberriko punta",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 5150267116,
+  "lat": 42.9401723,
+  "lon": -2.3409146,
+  "tags": {
+    "ele": "1282",
+    "name": "Burgalaitz",
+    "natural": "peak",
+    "wikidata": "Q101671559"
+  }
+},
+{
+  "type": "node",
+  "id": 5151134855,
+  "lat": 42.9694478,
+  "lon": -2.3462926,
+  "tags": {
+    "ele": "1344",
+    "name": "Aizkorritxo",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 5153560854,
+  "lat": 42.9614852,
+  "lon": -2.3614486,
+  "tags": {
+    "ele": "1253",
+    "name": "Elorrolako Haitza",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 5153567704,
+  "lat": 42.9635949,
+  "lon": -2.3630819,
+  "tags": {
+    "ele": "1164",
+    "mountain_pass": "yes",
+    "name": "Elorrola lepoa"
+  }
+},
+{
+  "type": "node",
+  "id": 5182240730,
+  "lat": 42.951335,
+  "lon": -2.3252345,
+  "tags": {
+    "ele": "1524",
+    "name": "Aizkorriko gurutzea",
+    "natural": "peak",
+    "summit:cross": "yes",
+    "summit:register": "yes",
+    "wikidata": "Q2828834",
+    "wikimedia_commons": "File:Aizkorri_ekialdera.JPG",
+    "wikipedia": "es:Aitzgorri"
+  }
+},
+{
+  "type": "node",
+  "id": 9766923270,
+  "lat": 42.9366436,
+  "lon": -2.3418065,
+  "tags": {
+    "ele": "1234",
+    "name": "Askiolagaña",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 12312708626,
+  "lat": 42.9510569,
+  "lon": -2.3563515,
+  "tags": {
+    "alt_name": "Aizluze, Lengokoaitz",
+    "ele": "1193",
+    "name": "Petrinaitz",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 1249943769,
+  "lat": 42.956737,
+  "lon": -2.4001377,
+  "tags": {
+    "ele": "1126",
+    "name": "Larrangoiti",
+    "natural": "peak",
+    "wikidata": "Q12261919"
+  }
+},
+{
+  "type": "node",
+  "id": 1249950638,
+  "lat": 42.9590577,
+  "lon": -2.4145291,
+  "tags": {
+    "ele": "1132",
+    "name": "Keristuigaña",
+    "natural": "peak",
+    "wikidata": "Q12261410"
+  }
+},
+{
+  "type": "node",
+  "id": 1249959914,
+  "lat": 42.9524689,
+  "lon": -2.3909375,
+  "tags": {
+    "ele": "1182",
+    "name": "Trango",
+    "natural": "peak",
+    "wikidata": "Q12268150"
+  }
+},
+{
+  "type": "node",
+  "id": 1249961325,
+  "lat": 42.964566,
+  "lon": -2.3864837,
+  "tags": {
+    "ele": "930",
+    "name": "Egiederreko tontorra",
+    "natural": "peak",
+    "wikidata": "Q12254138"
+  }
+},
+{
+  "type": "node",
+  "id": 1268537900,
+  "lat": 42.9571702,
+  "lon": -2.4188695,
+  "tags": {
+    "mountain_pass": "yes",
+    "name": "Eizertako Lepoa"
+  }
+},
+{
+  "type": "node",
+  "id": 5150373530,
+  "lat": 42.9487927,
+  "lon": -2.3781708,
+  "tags": {
+    "ele": "1225",
+    "name": "Naparbasoko punta",
+    "natural": "peak",
+    "wikidata": "Q12264703"
+  }
+},
+{
+  "type": "node",
+  "id": 5150414832,
+  "lat": 42.9520156,
+  "lon": -2.3876991,
+  "tags": {
+    "ele": "1130",
+    "name": "Zurkutzeko lepoa",
+    "natural": "saddle"
+  }
+},
+{
+  "type": "node",
+  "id": 5150421561,
+  "lat": 42.9597545,
+  "lon": -2.4090212,
+  "tags": {
+    "ele": "1050",
+    "name": "Artasoko lepoa",
+    "natural": "saddle"
+  }
+},
+{
+  "type": "node",
+  "id": 8715166855,
+  "lat": 42.9507463,
+  "lon": -2.3837156,
+  "tags": {
+    "ele": "1214",
+    "name": "Zurkurutzeko gaina",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 1215388868,
+  "lat": 42.9998857,
+  "lon": -2.3123367,
+  "tags": {
+    "ele": "866",
+    "name": "Oamendigaña",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 1249944935,
+  "lat": 42.9962814,
+  "lon": -2.2914062,
+  "tags": {
+    "ele": "514",
+    "name": "Txaramuño",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 3623294286,
+  "lat": 42.9875018,
+  "lon": -2.3176017,
+  "tags": {
+    "alt_name": "Elor Txuri",
+    "ele": "865",
+    "name": "Elortxiki",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 3950228707,
+  "lat": 42.9919329,
+  "lon": -2.3136153,
+  "tags": {
+    "ele": "875",
+    "name": "Arranoaitz",
+    "natural": "peak",
+    "wikidata": "Q112780639",
+    "wikipedia": "eu:Arranoaitz"
+  }
+},
+{
+  "type": "node",
+  "id": 12512681029,
+  "lat": 42.9807385,
+  "lon": -2.2927303,
+  "tags": {
+    "ele": "393",
+    "name": "Murgisarri",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 1249943523,
+  "lat": 42.9732449,
+  "lon": -2.3470445,
+  "tags": {
+    "ele": "1369",
+    "name": "Azkolatxiki",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 1249945842,
+  "lat": 42.9817067,
+  "lon": -2.3657449,
+  "tags": {
+    "ele": "1363",
+    "name": "Artzanburu",
+    "natural": "peak",
+    "wikidata": "Q112780882",
+    "wikipedia": "eu:Artzanburu"
+  }
+},
+{
+  "type": "node",
+  "id": 1249949003,
+  "lat": 42.9914029,
+  "lon": -2.3351987,
+  "tags": {
+    "alt_name": "Urkimendi",
+    "ele": "786",
+    "name": "Pagaolako punta",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 1249949730,
+  "lat": 42.9974643,
+  "lon": -2.3574491,
+  "tags": {
+    "ele": "726",
+    "name": "Trikuetxeta",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 3971433041,
+  "lat": 42.9842672,
+  "lon": -2.3207532,
+  "tags": {
+    "ele": "838",
+    "name": "Illarradizabaleta",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 4846255179,
+  "lat": 42.989681,
+  "lon": -2.3505382,
+  "tags": {
+    "ele": "776",
+    "name": "Pikandiaingaña",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 4846258152,
+  "lat": 42.9882178,
+  "lon": -2.3434513,
+  "tags": {
+    "ele": "834",
+    "name": "Urkimendi",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 4846259897,
+  "lat": 42.9928655,
+  "lon": -2.3554157,
+  "tags": {
+    "ele": "732",
+    "name": "Bederatzi Iturrieta",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 4846259902,
+  "lat": 42.9945064,
+  "lon": -2.3408574,
+  "tags": {
+    "ele": "743",
+    "name": "Muñazorrotzaundi",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 5184270346,
+  "lat": 42.9751293,
+  "lon": -2.3490358,
+  "tags": {
+    "ele": "1371",
+    "name": "Azkolaundi",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 5184270347,
+  "lat": 42.9758383,
+  "lon": -2.3526032,
+  "tags": {
+    "ele": "1352",
+    "name": "Azkolatxiki",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 5184270348,
+  "lat": 42.9758075,
+  "lon": -2.354302,
+  "tags": {
+    "ele": "1355",
+    "name": "Minaetagaña",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 5184270349,
+  "lat": 42.979567,
+  "lon": -2.3596959,
+  "tags": {
+    "ele": "1357",
+    "name": "Adarraitz",
+    "natural": "peak",
+    "old_name": "Arlabain"
+  }
+},
+{
+  "type": "node",
+  "id": 5224793265,
+  "lat": 42.9796822,
+  "lon": -2.3627977,
+  "tags": {
+    "ele": "1354",
+    "name": "Artzanburutxiki",
+    "natural": "peak",
+    "old_name": "Adarraitz"
+  }
+},
+{
+  "type": "node",
+  "id": 10304872347,
+  "lat": 42.984321,
+  "lon": -2.3391754,
+  "tags": {
+    "ele": "864",
+    "name": "Altzolako punta",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 11204952759,
+  "lat": 42.9852859,
+  "lon": -2.3681152,
+  "tags": {
+    "name": "Biozkornako lepoa",
+    "natural": "saddle"
+  }
+},
+{
+  "type": "node",
+  "id": 948466251,
+  "lat": 42.9944848,
+  "lon": -2.3922708,
+  "tags": {
+    "alt_name": "Botraeitz",
+    "ele": "1318",
+    "name": "Buetraitz",
+    "natural": "peak",
+    "wikidata": "Q115499985"
+  }
+},
+{
+  "type": "node",
+  "id": 1242986583,
+  "lat": 42.9804417,
+  "lon": -2.3797397,
+  "tags": {
+    "ele": "1174",
+    "name": "Tellakaskoeta",
+    "natural": "peak",
+    "wikidata": "Q12267874"
+  }
+},
+{
+  "type": "node",
+  "id": 1249947823,
+  "lat": 42.9704163,
+  "lon": -2.3859105,
+  "tags": {
+    "ele": "917",
+    "name": "Gazteluaitz",
+    "natural": "peak",
+    "wikidata": "Q112783416",
+    "wikipedia": "eu:Gazteluaitz"
+  }
+},
+{
+  "type": "node",
+  "id": 1249947974,
+  "lat": 42.9725565,
+  "lon": -2.4058291,
+  "tags": {
+    "ele": "761",
+    "name": "Katarreta",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 1249949367,
+  "lat": 42.9701071,
+  "lon": -2.4058282,
+  "tags": {
+    "ele": "772",
+    "name": "Lopitzengo haitza",
+    "natural": "peak",
+    "note": "If you change this node, please, report in http://wiki.openstreetmap.org/wiki/ES:NGBE/Correcciones or to nomenclatorign at gmail dot com. Thank you.",
+    "note:es": "Si realizas algún cambio en este nodo, por favor, comunícalo en http://wiki.openstreetmap.org/wiki/ES:NGBE/Correcciones o a nomenclatorign at gmail dot com. Gracias."
+  }
+},
+{
+  "type": "node",
+  "id": 1249955298,
+  "lat": 42.9779837,
+  "lon": -2.405274,
+  "tags": {
+    "ele": "760",
+    "name": "Aitzabal",
+    "natural": "peak",
+    "wikidata": "Q12252968"
+  }
+},
+{
+  "type": "node",
+  "id": 1307005143,
+  "lat": 42.9867974,
+  "lon": -2.3727823,
+  "tags": {
+    "alt_name": "Harriurdin;Biozkornia",
+    "ele": "1269",
+    "name": "Biozkorna",
+    "name:es": "Harriurdin",
+    "name:eu": "Biozkorna",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 1307005182,
+  "lat": 42.9917207,
+  "lon": -2.3856248,
+  "tags": {
+    "ele": "1311",
+    "name": "Akaitz",
+    "natural": "peak",
+    "wikidata": "Q12253986"
+  }
+},
+{
+  "type": "node",
+  "id": 1307005394,
+  "lat": 42.97353,
+  "lon": -2.3948076,
+  "tags": {
+    "alt_name": "Erbizkun",
+    "ele": "884",
+    "name": "Erbizaskun",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 1307005459,
+  "lat": 42.9949671,
+  "lon": -2.3832451,
+  "tags": {
+    "mountain_pass": "yes",
+    "name": "Aginaga",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 1307005463,
+  "lat": 42.9893679,
+  "lon": -2.3797447,
+  "tags": {
+    "mountain_pass": "yes",
+    "name": "Urrabiatza",
+    "place": "locality",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 4193600597,
+  "lat": 42.9984432,
+  "lon": -2.4000958,
+  "tags": {
+    "alt_name": "Gorgomendi",
+    "ele": "1242",
+    "name": "Gorgomendi",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 4745675482,
+  "lat": 42.9766611,
+  "lon": -2.4003199,
+  "tags": {
+    "ele": "785",
+    "name": "Uztao",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 4814152731,
+  "lat": 42.9961515,
+  "lon": -2.3953557,
+  "tags": {
+    "ele": "1287",
+    "name": "Kurtzezar",
+    "natural": "peak",
+    "wikidata": "Q12261692"
+  }
+},
+{
+  "type": "node",
+  "id": 4814158712,
+  "lat": 42.9903315,
+  "lon": -2.3818237,
+  "tags": {
+    "alt_name": "Errikoaitz",
+    "ele": "1264",
+    "name": "Erriko haitza",
+    "natural": "peak"
+  }
+},
+{
+  "type": "way",
+  "id": 505275211,
+  "center": {
+    "lat": 42.90216569444445,
+    "lon": -2.3843794055555554
+  },
+  "nodes": [
+    4952483593,
+    4952483599,
+    4952483597,
+    4952483605,
+    4952483602,
+    4952483609,
+    4952483607,
+    4952483613,
+    4952483611,
+    4952483617,
+    4952483615,
+    4952483577,
+    4952483575,
+    4952483581,
+    4952483579,
+    4952483584,
+    4952483583,
+    4952483593
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "denomination": "catholic",
+    "name": "Iglesia de Nuestra Señora de la Asunción",
+    "religion": "christian",
+    "source": "Eusko Jaurlaritza-Gobierno Vasco"
+  }
+},
+{
+  "type": "way",
+  "id": 507068776,
+  "center": {
+    "lat": 42.908052024999996,
+    "lon": -2.413445841666667
+  },
+  "nodes": [
+    4966617966,
+    4966617964,
+    4966617962,
+    4966617960,
+    4966617974,
+    4966617972,
+    4966617970,
+    4966617968,
+    4966617981,
+    4966617979,
+    4966617977,
+    4966617966
+  ],
+  "tags": {
+    "addr:city": "Narbaiza",
+    "addr:housenumber": "2",
+    "addr:postcode": "01208",
+    "addr:street": "Plaza de San Esteban",
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "denomination": "catholic",
+    "name": "Iglesia de San Esteban",
+    "religion": "christian",
+    "source": "Eusko Jaurlaritza-Gobierno Vasco"
+  }
+},
+{
+  "type": "way",
+  "id": 507070444,
+  "center": {
+    "lat": 42.91252636428572,
+    "lon": -2.390829792857143
+  },
+  "nodes": [
+    4966628794,
+    4966628793,
+    4966628801,
+    4966628800,
+    4966628799,
+    4966628797,
+    4966628807,
+    4966628805,
+    4966628803,
+    4966628802,
+    4966628816,
+    4966628815,
+    4966628813,
+    4966628794
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Iglesia de Nuestra Señora de la Asunción",
+    "religion": "christian",
+    "source": "Eusko Jaurlaritza-Gobierno Vasco",
+    "wikimedia_commons": "Category:Iglesia de Nuestra Señora de la Asunción, Arriola"
+  }
+},
+{
+  "type": "way",
+  "id": 43462127,
+  "center": {
+    "lat": 42.9389719,
+    "lon": -2.30871154
+  },
+  "nodes": [
+    548479287,
+    548479291,
+    548479294,
+    548479298,
+    548479287
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "denomination": "roman_catholic",
+    "historic": "yes",
+    "image": "https://commons.wikimedia.org/wiki/File:Sancti_Spiritus_ermita_-_Zegama.jpg",
+    "name": "Sancti Spiritus ermita",
+    "name:es": "Ermita de Sancti Spiritus",
+    "name:eu": "Sancti Spiritus ermita",
+    "religion": "christian",
+    "wikidata": "Q12266954"
+  }
+},
+{
+  "type": "way",
+  "id": 43462128,
+  "center": {
+    "lat": 42.938964774999995,
+    "lon": -2.308617058333333
+  },
+  "nodes": [
+    548479300,
+    548479294,
+    548479291,
+    548479302,
+    548479307,
+    3649560257,
+    3649560256,
+    3649560253,
+    3649560254,
+    3649560251,
+    548479309,
+    548479300
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "denomination": "catholic",
+    "name": "Santi Espiritu ermita",
+    "name:es": "Ermita del Sancti Spiritu",
+    "name:eu": "Santi Espiritu ermita",
+    "religion": "christian"
+  }
+},
+{
+  "type": "way",
+  "id": 360409357,
+  "center": {
+    "lat": 42.95616244,
+    "lon": -2.29544486
+  },
+  "nodes": [
+    3649560816,
+    3649560820,
+    3649560814,
+    3649560810,
+    3649560816
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "chapel",
+    "denomination": "roman_catholic",
+    "name": "San Pedro ermita",
+    "religion": "christian",
+    "wikidata": "Q65683797"
+  }
+},
+{
+  "type": "way",
+  "id": 360409395,
+  "center": {
+    "lat": 42.95563924,
+    "lon": -2.3001758000000003
+  },
+  "nodes": [
+    3649560776,
+    3649560782,
+    3649560777,
+    3649560774,
+    3649560776
+  ],
+  "tags": {
+    "alt_name": "Elurretako Gure Ama",
+    "alt_name:es": "Ermita de Nuestra Señora de las Nieves",
+    "alt_name:eu": "Elurretako Gure Ama",
+    "amenity": "place_of_worship",
+    "building": "chapel",
+    "denomination": "roman_catholic",
+    "image": "File:Iruetxetako_ermita.jpg",
+    "name": "Iruetxetako ermita",
+    "name:es": "Ermita de Iruetxeta",
+    "name:eu": "Iruetxetako ermita",
+    "religion": "christian",
+    "wikidata": "Q65683800"
+  }
+},
+{
+  "type": "way",
+  "id": 364512038,
+  "center": {
+    "lat": 42.935269840000004,
+    "lon": -2.31555414
+  },
+  "nodes": [
+    3685508642,
+    3685508641,
+    3685508643,
+    3685508644,
+    3685508642
+  ],
+  "tags": {
+    "alt_name": "San Adrian",
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "denomination": "roman_catholic",
+    "image": "https://commons.wikimedia.org/wiki/File:San_Adrian_ermita.jpg",
+    "name": "San Adriango baseliza",
+    "name:eu": "San Adriango baseliza",
+    "religion": "christian",
+    "wikidata": "Q12266833"
+  }
+},
+{
+  "type": "way",
+  "id": 43460899,
+  "center": {
+    "lat": 42.95118497,
+    "lon": -2.32484701
+  },
+  "nodes": [
+    548445098,
+    548445103,
+    13087026439,
+    548445107,
+    548445111,
+    13086986581,
+    548445114,
+    13910794406,
+    548445120,
+    548445098
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "church",
+    "check_date": "2024-06-21",
+    "denomination": "catholic",
+    "name": "Kristo Santuaren ermita",
+    "name:es": "Ermita del Santo Cristo",
+    "name:eu": "Kristo Santuaren ermita",
+    "religion": "christian",
+    "source": "B5M",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 51722299,
+  "center": {
+    "lat": 42.96330821111111,
+    "lon": -2.357934822222222
+  },
+  "nodes": [
+    660130764,
+    660130765,
+    660130766,
+    660130767,
+    660130768,
+    660130769,
+    660130770,
+    660130771,
+    660130764
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "chapel",
+    "construction_date": "1924/09/28",
+    "denomination": "roman_catholic",
+    "name": "Andra Mari",
+    "religion": "christian",
+    "source": "B5M",
+    "wikimedia_commons": "File:Andra_Mari_ermita.jpg"
+  }
+},
+{
+  "type": "way",
+  "id": 45982451,
+  "center": {
+    "lat": 42.97611521785715,
+    "lon": -2.2904065357142858
+  },
+  "nodes": [
+    586226079,
+    586226080,
+    586226082,
+    586226083,
+    586226084,
+    4927478942,
+    4927478941,
+    4927478943,
+    586226088,
+    586226093,
+    586226094,
+    3623296208,
+    586226095,
+    586226099,
+    10807346346,
+    586226109,
+    3623296205,
+    3623296224,
+    3623296227,
+    3623296222,
+    3623296225,
+    3623296231,
+    3623296234,
+    3623296226,
+    3623296230,
+    3623296236,
+    3623296237,
+    586226079
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "denomination": "roman_catholic",
+    "name": "San Martin eliza",
+    "religion": "christian",
+    "source": "B5M",
+    "wikidata": "Q25478770",
+    "wikimedia_commons": "File:San_Martin_eliza.jpg"
+  }
+},
+{
+  "type": "way",
+  "id": 356929366,
+  "center": {
+    "lat": 42.97131328,
+    "lon": -2.29476332
+  },
+  "nodes": [
+    3623295658,
+    3623295646,
+    3623295630,
+    3623295647,
+    3623295658
+  ],
+  "tags": {
+    "addr:city": "Zegama",
+    "addr:postcode": "20215",
+    "addr:street": "Olaberria kalea",
+    "alt_name": "Gurutze Santuaren ermita",
+    "amenity": "place_of_worship",
+    "building": "chapel",
+    "check_date": "2024-03-16",
+    "denomination": "roman_catholic",
+    "name": "Kurutzesantu ermita",
+    "nohousenumber": "yes",
+    "religion": "christian"
+  }
+},
+{
+  "type": "way",
+  "id": 356929374,
+  "center": {
+    "lat": 42.97638058333333,
+    "lon": -2.2924678833333334
+  },
+  "nodes": [
+    3623296273,
+    3623296271,
+    3623296248,
+    3623296253,
+    3649561552,
+    3623296273
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "church",
+    "denomination": "roman_catholic",
+    "heritage": "yes",
+    "historic": "yes",
+    "name": "San Bartolome ermita",
+    "religion": "christian",
+    "wikidata": "Q65683829",
+    "wikimedia_commons": "File:San_Bartolome_ermita.jpg"
+  }
+},
+{
+  "type": "way",
+  "id": 45344404,
+  "center": {
+    "lat": 42.979068527027025,
+    "lon": -2.3983811702702704
+  },
+  "nodes": [
+    576418059,
+    3613534473,
+    3613534461,
+    576418064,
+    576418065,
+    576418066,
+    576418067,
+    3613534462,
+    576418068,
+    3613534466,
+    576418069,
+    3613534471,
+    576418070,
+    3613534480,
+    576418072,
+    3613534495,
+    3613534499,
+    576418073,
+    3613534507,
+    3613534511,
+    576418074,
+    576418075,
+    576419715,
+    576418077,
+    3613534545,
+    576418079,
+    576418076,
+    3613534539,
+    3613534536,
+    576418081,
+    3613534535,
+    576418061,
+    576418062,
+    3613534520,
+    3613534504,
+    3613534506,
+    576418059
+  ],
+  "tags": {
+    "addr:city": "Oñati",
+    "addr:housenumber": "7",
+    "addr:postcode": "20567",
+    "addr:street": "Arantzazu auzoa",
+    "amenity": "place_of_worship",
+    "architect": "Francisco Javier Sáenz de Oíza",
+    "architect:wikidata": "Q78586551",
+    "basilica": "minor",
+    "building": "church",
+    "denomination": "roman_catholic",
+    "height": "20",
+    "name": "Arantzazuko Amaren Santutegia",
+    "name:es": "Basílica de Nuestra Señora de Aránzazu",
+    "religion": "christian",
+    "start_date": "1950",
+    "tourism": "attraction",
+    "wikidata": "Q133296977",
+    "wikimedia_commons": "File:Santuario_de_Aranzazu.jpg"
+  }
+},
+{
+  "type": "way",
+  "id": 355811744,
+  "center": {
+    "lat": 42.98189636,
+    "lon": -2.4026389200000002
+  },
+  "nodes": [
+    3613535201,
+    3613535198,
+    3613535193,
+    3613535194,
+    3613535201
+  ],
+  "tags": {
+    "addr:city": "Oñati",
+    "addr:housenumber": "39",
+    "addr:postcode": "20567",
+    "addr:street": "Arantzazu auzoa",
+    "amenity": "place_of_worship",
+    "building": "chapel",
+    "check_date": "2024-07-07",
+    "denomination": "roman_catholic",
+    "name": "Koronaziñoko Ermita",
+    "religion": "christian"
+  }
 }
 
   ]
