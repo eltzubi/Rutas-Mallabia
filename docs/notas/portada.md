@@ -342,6 +342,12 @@ nombre. El autor propuso «un 360 desde Trabakua», y es lo que hay ahora, con e
   quede medio cuadro de cielo. El sol va a su altura real y se esconde tras las crestas. Nombres solo
   de cimas de las fichas: la elegida (amarilla) y luego las más altas, en cuatro alturas sin pisarse;
   las demás quedan en punto, que también se toca.
+- **El valle con el color de la estación (21-dic-2026, pedido por el autor):** cada monte va del color de su luz
+  en la cresta al de la estación en sus 90 px de abajo: verde de marzo a septiembre, tonos de otoño (óxido,
+  ocre, rojo de haya y algún verde, uno por franja) en octubre y noviembre, y verde apagado tirando a pardo en
+  invierno. Se apaga hacia la bruma en las franjas lejanas. De noche va con la mitad de fuerza
+  (`VALLE_FUERZA`): más bajo no se ve y más alto parece iluminado. Se le enseñaron cuatro opciones fijas y
+  eligió la que cambia con la estación.
 - **Deslizar gira la vista** (360°); tocar un nombre o un punto, o las flechas, eligen monte y la vista
   gira hasta él.
 - Crédito de los datos (Copernicus EU-DEM) en el aviso legal, en los dos idiomas.
