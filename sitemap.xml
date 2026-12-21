@@ -2,6 +2,16 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
+    <loc>https://trabakutik.com/urkiolaanboto.html</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://trabakutik.com/urkiolaanboto.html"/>
+    <xhtml:link rel="alternate" hreflang="eu" href="https://trabakutik.com/urkiolaanboto.eu.html"/>
+  </url>
+  <url>
+    <loc>https://trabakutik.com/urkiolaanboto.eu.html</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://trabakutik.com/urkiolaanboto.html"/>
+    <xhtml:link rel="alternate" hreflang="eu" href="https://trabakutik.com/urkiolaanboto.eu.html"/>
+  </url>
+  <url>
     <loc>https://trabakutik.com/trabakuaastarlokoatxa.html</loc>
     <lastmod>2026-12-13</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://trabakutik.com/trabakuaastarlokoatxa.html"/>
