@@ -1567,6 +1567,18 @@ footer a:hover{ text-decoration:underline; }
 .route-card[data-difficulty="dificil"] .route-card-tags .v:last-child::before{
   --b1:var(--on); --b2:var(--on); --b3:var(--on);
 }
+/* Y con su color, como en las filas y en «Elige un monte» (lo pidio el
+   autor el 21 dic 2026: en la rejilla faltaban). Es el mismo verde, ambar y
+   rojo de esas pastillas; las barritas toman el color del texto. */
+.route-card[data-difficulty] .route-card-tags .v + .v{
+  padding:3px 10px; border-radius:999px; font-weight:700;
+}
+.route-card[data-difficulty] .route-card-tags .v + .v::before{
+  --on:currentcolor; --off:color-mix(in srgb, currentcolor 28%, transparent);
+}
+.route-card[data-difficulty="facil"] .route-card-tags .v + .v{ background:#A6FF4D; color:#0b1a03; }
+.route-card[data-difficulty="media"] .route-card-tags .v + .v{ background:#FFC94D; color:#2a1c00; }
+.route-card[data-difficulty="dificil"] .route-card-tags .v + .v{ background:#FF6B5B; color:#2a0500; }
 
 /* El mapa de la ruta, dentro de la foto. La foto dice como es el sitio; el
    mapa dice donde cae, que pueblos toca y si es un circuito o una travesia.
