@@ -317,7 +317,15 @@
     nombre.appendChild(boton);
   });
 
-  var limites = L.featureGroup(marcadores).getBounds();
+  // EL ENCUADRE, SOLO CON LAS DE ALREDEDOR (21 dic 2026). La fuente del camino
+  // a Aratz esta a mas de 30 km de las demas: con todas dentro, las 36 de la
+  // zona quedaban hechas un punto. Se encuadran las que estan a menos de 15 km
+  // de la mediana; las lejanas se ven desde la lista, con «Ver en el mapa».
+  var mediana = function(v){ v = v.slice().sort(function(a, b){ return a - b; }); return v[v.length >> 1]; };
+  var centro = L.latLng(mediana(marcadores.map(function(m){ return m.getLatLng().lat; })),
+                        mediana(marcadores.map(function(m){ return m.getLatLng().lng; })));
+  var cercanos = marcadores.filter(function(m){ return centro.distanceTo(m.getLatLng()) < 15000; });
+  var limites = L.featureGroup(cercanos.length ? cercanos : marcadores).getBounds();
   map.fitBounds(limites, { padding: [34, 34] });
 
   // Ampliar el mapa, como en las fichas: mismo boton, misma clase y el mismo

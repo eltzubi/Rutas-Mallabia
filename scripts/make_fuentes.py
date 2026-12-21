@@ -54,6 +54,7 @@ ZONAS = [
     ("garai", "Garai, Berriz y Gaztelu", "Garai, Berriz eta Gaztelu"),
     ("aixola", "Elgeta y Aixola", "Elgeta eta Aixola"),
     ("markina", "Urko y Markina", "Urko eta Markina"),
+    ("aizkorri", "Aizkorri y Aratz", "Aizkorri eta Aratz"),
 ]
 
 # Cada entrada: de donde sale la coordenada (ruta + indice de waypoint, base 1,
@@ -526,6 +527,20 @@ FUENTES = [
         "nota_es": "Frente al refugio y la bolera, en el collado de Urregarai.",
         "nota_eu": "Aterpearen eta bolatokiaren parean, Urregaraiko lepoan.",
         "rutas": ["santaeufemia", "markinabolibar", "urregarai", "trabakuaondarroa", "lekeitio"],
+    },
+    {
+        "id": "aratzbidea",
+        "zona": "aizkorri",
+        "es": "Fuente del camino a Aratz",
+        "eu": "Aratzerako bideko iturria",
+        # La punta del ida y vuelta de 50 m del GPX del autor (km 12,8): fue a
+        # la fuente y volvio. El autor, 21 dic 2026: «es una fuente, pero no
+        # tiene agua todo el año». No esta en OpenStreetMap.
+        "coord": (42.934868, -2.33787),
+        "punto": ("arantzazuaizkorri", None),
+        "nota_es": "A unos 50 m del camino, entre Arzanegi y Azkiola. No tiene agua todo el año.",
+        "nota_eu": "Bidetik 50 bat metrora, Arzanegi eta Azkiola artean. Ez du urik urte osoan.",
+        "rutas": ["arantzazuaizkorri"],
     },
 ]
 
