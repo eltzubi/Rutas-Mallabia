@@ -2,6 +2,18 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
+    <loc>https://trabakutik.com/arantzazuaizkorri.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://trabakutik.com/arantzazuaizkorri.html"/>
+    <xhtml:link rel="alternate" hreflang="eu" href="https://trabakutik.com/arantzazuaizkorri.eu.html"/>
+  </url>
+  <url>
+    <loc>https://trabakutik.com/arantzazuaizkorri.eu.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://trabakutik.com/arantzazuaizkorri.html"/>
+    <xhtml:link rel="alternate" hreflang="eu" href="https://trabakutik.com/arantzazuaizkorri.eu.html"/>
+  </url>
+  <url>
     <loc>https://trabakutik.com/urkiolaanboto.html</loc>
     <lastmod>2026-12-21</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://trabakutik.com/urkiolaanboto.html"/>
