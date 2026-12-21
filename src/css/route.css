@@ -674,6 +674,9 @@ footer a:hover{ color:var(--ink); }
    .map-layers, footer), asi que aqui solo esta lo propio de esta pagina. */
 
 .agua-map-box{ aspect-ratio:auto; height:clamp(340px,62vh,640px); }
+/* Que los controles del mapa (z-index 1000 de Leaflet) no se monten sobre la
+   barra de abajo, que en la app tambien lleva esta pagina. */
+.agua-map-box{ isolation:isolate; }
 @media (min-width:640px){ .agua-map-box{ aspect-ratio:auto; } }
 /* Ampliado se lleva casi toda la pantalla: a diferencia de una ficha, aqui
    no hay leyenda ni perfil de altura debajo que haya que seguir viendo, asi

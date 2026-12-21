@@ -849,8 +849,29 @@
   var puente = window.TrabakutikRoutes;
   if (!puente || typeof puente.volverAlNavegador !== 'function') return;
   var barra = document.querySelector('.quick-bar');
-  if (!barra) return;
   var eu = (document.documentElement.lang || '').indexOf('eu') === 0;
+  if (!barra) {
+    // Paginas sin barra (aviso legal, preguntas, agua): el boton flotante de
+    // la app tapaba el texto (aviso del autor, 21 dic 2026). Dentro de la app
+    // llevan la misma barra que las fichas: «Rutas» (o «Mapa» en agua, que lo
+    // tiene) y «Navegador». Fuera de la app no cambian.
+    if (!document.querySelector('.masthead')) return;
+    var mapa = document.getElementById('mapa');
+    var icono = mapa
+      ? '<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>'
+      : '<path d="M19 12H5M12 19l-7-7 7-7"/>';
+    barra = document.createElement('nav');
+    barra.className = 'quick-bar';
+    barra.setAttribute('aria-label', eu ? 'Sarbide azkarrak' : 'Accesos rápidos');
+    var primero = document.createElement('a');
+    primero.className = 'quick-bar-btn';
+    primero.href = mapa ? '#mapa' : (eu ? 'index.eu.html' : 'index.html');
+    primero.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"' +
+      ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + icono + '</svg><span></span>';
+    primero.querySelector('span').textContent = mapa ? 'Mapa' : (eu ? 'Ibilbideak' : 'Rutas');
+    barra.appendChild(primero);
+    document.body.appendChild(barra);
+  }
   var b = document.createElement('button');
   b.type = 'button';
   b.className = 'quick-bar-btn quick-bar-nav';
