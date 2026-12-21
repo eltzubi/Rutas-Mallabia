@@ -9336,7 +9336,6 @@ PAGE_STRINGS['urkiolaanboto'] = {
     'Santuario de Urkiola (salida y llegada)': 'Urkiolako santutegia (irteera eta helmuga)',
     '<b>&middot; Santuario de Urkiola</b>': '<b>&middot; Urkiolako santutegia</b>',
     'Distancia medida sobre el GPX. Desnivel positivo indicado por el autor.': 'Distantzia GPXaren arabera neurtuta. Desnibel positiboa egileak emana.',
-    'Senderismo': 'Mendi-ibilia',
     'Circuito': 'Zirkuitua',
     'Vista ampliada de la ruta': 'Ibilbideko argazkia handituta',
 }
