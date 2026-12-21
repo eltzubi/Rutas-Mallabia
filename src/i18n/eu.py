@@ -898,8 +898,8 @@ HOME = {
         'alt="Aixolako presa zuhaitzen artean, lainoa uraren gainean agertzen"',
 
     # footer
-    '¿Alguna duda sobre las rutas?': 'Ibilbideei buruzko zalantzarik?',
-    'Escribe por email': 'Idatzi emailez',
+    '>Aviso legal</a>': '>Lege-oharra</a>',
+    '>Escríbenos</a>': '>Idatzi iezaguzu</a>',
 }
 
 TRABAKUA = {
