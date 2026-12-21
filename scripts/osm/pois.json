@@ -11789,6 +11789,2733 @@
     "type": "multipolygon",
     "website": "https://www.monasteriozenarruza.net/"
   }
+},
+{
+  "type": "node",
+  "id": 1249949449,
+  "lat": 43.0454262,
+  "lon": -2.4008168,
+  "tags": {
+    "ele": "513",
+    "name": "Almendi",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 14157757178,
+  "lat": 43.0452169,
+  "lon": -2.4155098,
+  "tags": {
+    "ele": "399",
+    "name": "Txuruleku",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 14157757179,
+  "lat": 43.0512043,
+  "lon": -2.4091508,
+  "tags": {
+    "ele": "522",
+    "name": "Neguiturri",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 1249961005,
+  "lat": 43.0462721,
+  "lon": -2.4452588,
+  "tags": {
+    "ele": "506",
+    "name": "Otaerre Oriental",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 3833396562,
+  "lat": 43.0338172,
+  "lon": -2.4470115,
+  "tags": {
+    "ele": "640",
+    "name": "Illargaña",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 3833397476,
+  "lat": 43.0453814,
+  "lon": -2.4477282,
+  "tags": {
+    "ele": "516",
+    "name": "Otaerre",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 660964416,
+  "lat": 43.062436,
+  "lon": -2.5017734,
+  "tags": {
+    "addr:city": "Arrasate / Mondragon",
+    "addr:housenumber": "31",
+    "addr:postcode": "20500",
+    "addr:street": "Uribarri auzoa",
+    "amenity": "place_of_worship",
+    "name": "N. Señora De Esperanza, Eliza",
+    "religion": "christian"
+  }
+},
+{
+  "type": "node",
+  "id": 1249950665,
+  "lat": 43.0553801,
+  "lon": -2.5027191,
+  "tags": {
+    "ele": "419",
+    "name": "Olondimendi",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 1249953985,
+  "lat": 43.0310816,
+  "lon": -2.4741758,
+  "tags": {
+    "ele": "547",
+    "name": "Galarriaga",
+    "natural": "peak",
+    "wikidata": "Q12258109"
+  }
+},
+{
+  "type": "node",
+  "id": 1249959170,
+  "lat": 43.0550771,
+  "lon": -2.4815127,
+  "tags": {
+    "alt_name": "Kutetxikimendi",
+    "ele": "531",
+    "name": "Kurutzetxiki",
+    "natural": "peak",
+    "wikidata": "Q12261691"
+  }
+},
+{
+  "type": "node",
+  "id": 1249961348,
+  "lat": 43.0411032,
+  "lon": -2.4898659,
+  "tags": {
+    "ele": "496",
+    "name": "Korua",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 14324875067,
+  "lat": 43.0643753,
+  "lon": -2.493046,
+  "tags": {
+    "ele": "261",
+    "name": "Santa Bárbara",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 3833357048,
+  "lat": 43.0629674,
+  "lon": -2.5254844,
+  "tags": {
+    "ele": "415",
+    "name": "Santagedatx",
+    "natural": "peak",
+    "wikidata": "Q56677139"
+  }
+},
+{
+  "type": "node",
+  "id": 3833406975,
+  "lat": 43.0523216,
+  "lon": -2.5293852,
+  "tags": {
+    "ele": "777",
+    "name": "Murugain",
+    "natural": "peak",
+    "wikidata": "Q8538372"
+  }
+},
+{
+  "type": "node",
+  "id": 4702094113,
+  "lat": 43.0647394,
+  "lon": -2.547209,
+  "tags": {
+    "ele": "626",
+    "name": "Kukutx",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 7644066017,
+  "lat": 43.0422533,
+  "lon": -2.5567148,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Parroquia de San Juan Bautista",
+    "religion": "christian"
+  }
+},
+{
+  "type": "node",
+  "id": 1106341605,
+  "lat": 43.0519815,
+  "lon": -2.6010236,
+  "tags": {
+    "ele": "1112",
+    "name": "Santikurutz",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 2479785902,
+  "lat": 43.0568623,
+  "lon": -2.6010779,
+  "tags": {
+    "alt_name": "Orixol",
+    "ele": "1128",
+    "name": "Orixol",
+    "name:es": "Orixol",
+    "name:eu": "Oriol",
+    "name:fr": "Oriol",
+    "natural": "peak",
+    "wikidata": "Q3055443"
+  }
+},
+{
+  "type": "node",
+  "id": 3389535162,
+  "lat": 43.0475111,
+  "lon": -2.6026377,
+  "tags": {
+    "ele": "1036",
+    "name": "Kastillo",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 1260543016,
+  "lat": 43.0381515,
+  "lon": -2.6631943,
+  "tags": {
+    "ele": "672",
+    "name": "Astakurutz",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 1260547650,
+  "lat": 43.0336588,
+  "lon": -2.657388,
+  "tags": {
+    "ele": "717",
+    "name": "Pagadui",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 3927727180,
+  "lat": 43.0497696,
+  "lon": -2.6668143,
+  "tags": {
+    "ele": "624",
+    "name": "Korostartegana",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 1260541939,
+  "lat": 43.0355533,
+  "lon": -2.707303,
+  "tags": {
+    "ele": "782",
+    "name": "Eneabe",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 1260545163,
+  "lat": 43.0578048,
+  "lon": -2.6953397,
+  "tags": {
+    "ele": "666",
+    "name": "Ogaracorta",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 1260550468,
+  "lat": 43.0402632,
+  "lon": -2.710939,
+  "tags": {
+    "ele": "767",
+    "name": "Upate",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 12670704257,
+  "lat": 43.0659308,
+  "lon": -2.7118099,
+  "tags": {
+    "ele": "605",
+    "mountain_pass": "yes",
+    "name": "Baratzar"
+  }
+},
+{
+  "type": "node",
+  "id": 1249943455,
+  "lat": 43.0814002,
+  "lon": -2.4006629,
+  "tags": {
+    "ele": "791",
+    "name": "Azaldegietaburua",
+    "natural": "peak",
+    "wikidata": "Q24003011"
+  }
+},
+{
+  "type": "node",
+  "id": 1249949893,
+  "lat": 43.0730604,
+  "lon": -2.4143417,
+  "tags": {
+    "alt_name": "Madarizelaieta",
+    "ele": "717",
+    "name": "Madarizelaieta",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 1249950600,
+  "lat": 43.0853125,
+  "lon": -2.4049125,
+  "tags": {
+    "ele": "739",
+    "name": "Trukarriaga",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 11053136059,
+  "lat": 43.0763462,
+  "lon": -2.4019529,
+  "tags": {
+    "ele": "827",
+    "name": "Landarraizko punta",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 11053136085,
+  "lat": 43.0721417,
+  "lon": -2.4062269,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Gorospikarreko ermita"
+  }
+},
+{
+  "type": "node",
+  "id": 1249943708,
+  "lat": 43.0926937,
+  "lon": -2.4568402,
+  "tags": {
+    "ele": "623",
+    "name": "Irutontorreta",
+    "natural": "peak",
+    "wikidata": "Q112783695",
+    "wikipedia": "eu:Irutontorreta"
+  }
+},
+{
+  "type": "node",
+  "id": 1249947237,
+  "lat": 43.0721216,
+  "lon": -2.4558243,
+  "tags": {
+    "ele": "483",
+    "name": "Artzubiko korta",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 1249948964,
+  "lat": 43.0765073,
+  "lon": -2.4222578,
+  "tags": {
+    "ele": "686",
+    "name": "Klabeliñaitz",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 1249959007,
+  "lat": 43.0936101,
+  "lon": -2.4529817,
+  "tags": {
+    "ele": "613",
+    "name": "Aspeltxikieta",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 1249959060,
+  "lat": 43.0674123,
+  "lon": -2.4577881,
+  "tags": {
+    "ele": "481",
+    "name": "Arriaundiburu",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 1249961291,
+  "lat": 43.0975887,
+  "lon": -2.442536,
+  "tags": {
+    "ele": "442",
+    "name": "Sospetxu",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 5462725,
+  "lat": 43.0967181,
+  "lon": -2.5057445,
+  "tags": {
+    "ele": "457",
+    "mountain_pass": "yes",
+    "name": "Kanpazar Mendatea",
+    "natural": "saddle",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011"
+  }
+},
+{
+  "type": "node",
+  "id": 576491353,
+  "lat": 43.0879869,
+  "lon": -2.546399,
+  "tags": {
+    "ele": "556",
+    "name": "Besaide",
+    "natural": "peak",
+    "wikidata": "Q964280"
+  }
+},
+{
+  "type": "node",
+  "id": 791219084,
+  "lat": 43.0881252,
+  "lon": -2.5121439,
+  "tags": {
+    "alt_name": "Udalatx ekialdeko punta",
+    "alt_name:es": "Udalatx punta oriental",
+    "alt_name:eu": "Udalatx ekialdeko punta",
+    "ele": "1066",
+    "name": "Kurtzebarri",
+    "natural": "peak",
+    "summit:cross": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 948467356,
+  "lat": 43.0900137,
+  "lon": -2.5136771,
+  "tags": {
+    "ele": "1118",
+    "name": "Udalatx",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 1249949373,
+  "lat": 43.0754137,
+  "lon": -2.5071348,
+  "tags": {
+    "ele": "516",
+    "name": "Artetagain",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 1249959961,
+  "lat": 43.0719809,
+  "lon": -2.4897819,
+  "tags": {
+    "ele": "399",
+    "name": "Looko tontorra",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 1260547857,
+  "lat": 43.0918869,
+  "lon": -2.5179627,
+  "tags": {
+    "alt_name": "Erdiko Axpunta",
+    "ele": "1029",
+    "name": "Erdiko atxa",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 3833427997,
+  "lat": 43.0876488,
+  "lon": -2.481629,
+  "tags": {
+    "ele": "585",
+    "name": "Iturritxipiko gaina",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 13972216272,
+  "lat": 43.0683967,
+  "lon": -2.4937103,
+  "tags": {
+    "amenity": "place_of_worship",
+    "denomination": "catholic",
+    "name": "San Kristobal baseliza",
+    "religion": "christian"
+  }
+},
+{
+  "type": "node",
+  "id": 509246907,
+  "lat": 43.0670874,
+  "lon": -2.5604809,
+  "tags": {
+    "ele": "835",
+    "name": "Mugarriondoko tontorra",
+    "natural": "peak",
+    "wikidata": "Q3055491"
+  }
+},
+{
+  "type": "node",
+  "id": 1249813510,
+  "lat": 43.0787573,
+  "lon": -2.5487888,
+  "tags": {
+    "ele": "661",
+    "name": "Larragaña",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 1249949190,
+  "lat": 43.093881,
+  "lon": -2.5297552,
+  "tags": {
+    "ele": "782",
+    "name": "Pozutxuetako gana",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 1260544535,
+  "lat": 43.0961858,
+  "lon": -2.5446088,
+  "tags": {
+    "ele": "547",
+    "name": "Menditxo",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 1260545632,
+  "lat": 43.0931917,
+  "lon": -2.5602083,
+  "tags": {
+    "ele": "432",
+    "name": "Matxizoleta",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 1260547902,
+  "lat": 43.0961978,
+  "lon": -2.5551487,
+  "tags": {
+    "ele": "488",
+    "name": "Laumunarrieta",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 1260549978,
+  "lat": 43.0983537,
+  "lon": -2.5334935,
+  "tags": {
+    "ele": "707",
+    "name": "Gongetagana",
+    "natural": "saddle"
+  }
+},
+{
+  "type": "node",
+  "id": 3833396592,
+  "lat": 43.0909256,
+  "lon": -2.5381574,
+  "tags": {
+    "ele": "677",
+    "name": "Labasur",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 4390124726,
+  "lat": 43.0722893,
+  "lon": -2.569177,
+  "tags": {
+    "alt_name": "Amillondo; Amillondoko Ama; Kukutxeko Punta; Kukutx",
+    "ele": "776",
+    "name": "Kukutx",
+    "name:es": "Amillondo",
+    "name:eu": "Kukutxeko Punta",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 4855827008,
+  "lat": 43.0742665,
+  "lon": -2.5517452,
+  "tags": {
+    "ele": "669",
+    "name": "Larrabil",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 4855827957,
+  "lat": 43.0693191,
+  "lon": -2.5554414,
+  "tags": {
+    "ele": "788",
+    "name": "Lurgorri",
+    "natural": "peak",
+    "wikidata": "Q8538369"
+  }
+},
+{
+  "type": "node",
+  "id": 6293920136,
+  "lat": 43.0990593,
+  "lon": -2.5636107,
+  "tags": {
+    "ele": "476",
+    "name": "Sanrokeburu",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 7952523119,
+  "lat": 43.0945553,
+  "lon": -2.5229674,
+  "tags": {
+    "ele": "980",
+    "name": "Ormetako gaina",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 14077016746,
+  "lat": 43.0770402,
+  "lon": -2.5373002,
+  "tags": {
+    "ele": "473",
+    "name": "San Bizente",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 26862484,
+  "lat": 43.0879305,
+  "lon": -2.5962445,
+  "tags": {
+    "ele": "1330",
+    "name": "Anboto",
+    "name:eu": "Anboto",
+    "natural": "peak",
+    "wikidata": "Q458478",
+    "wikimedia_commons": "File:Anboto_eta_Mariren_koba.JPG",
+    "wikipedia": "eu:Anboto"
+  }
+},
+{
+  "type": "node",
+  "id": 674586469,
+  "lat": 43.069328,
+  "lon": -2.5967218,
+  "tags": {
+    "mountain_pass": "yes",
+    "name": "Leziagako lepoa",
+    "name:es": "Collado de Leziaga",
+    "name:eu": "Leziagako lepoa"
+  }
+},
+{
+  "type": "node",
+  "id": 1106412244,
+  "lat": 43.0770332,
+  "lon": -2.5908005,
+  "tags": {
+    "ele": "1057",
+    "name": "Iruatxeta",
+    "name:es": "Hiruatxeta",
+    "name:eu": "Ipizte",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 1260540434,
+  "lat": 43.0885251,
+  "lon": -2.6134817,
+  "tags": {
+    "alt_name": "Pagotxilikieta",
+    "ele": "964",
+    "name": "Arluziaga",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 1260543641,
+  "lat": 43.0917277,
+  "lon": -2.6057296,
+  "tags": {
+    "ele": "1245",
+    "name": "Elgoin",
+    "natural": "peak",
+    "wikidata": "Q3050872"
+  }
+},
+{
+  "type": "node",
+  "id": 1260544933,
+  "lat": 43.0861491,
+  "lon": -2.6176704,
+  "tags": {
+    "ele": "904",
+    "name": "Perretxikolarra",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 1260549426,
+  "lat": 43.0941846,
+  "lon": -2.5950238,
+  "tags": {
+    "ele": "974",
+    "name": "Frailea",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 3971306698,
+  "lat": 43.0815926,
+  "lon": -2.58196,
+  "tags": {
+    "alt_name": "Andastoko Harriak; Erlan; Albina; Albinagoya",
+    "ele": "822",
+    "name": "Andasto",
+    "natural": "peak",
+    "wikidata": "Q112785777",
+    "wikipedia": "eu:Andasto"
+  }
+},
+{
+  "type": "node",
+  "id": 4461051028,
+  "lat": 43.09325,
+  "lon": -2.6085152,
+  "tags": {
+    "ele": "1215",
+    "name": "Kurutzeta",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 4524416586,
+  "lat": 43.0724453,
+  "lon": -2.5946265,
+  "tags": {
+    "ele": "994",
+    "name": "Gantzagatxa",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 4611537881,
+  "lat": 43.0899702,
+  "lon": -2.6026938,
+  "tags": {
+    "alt_name": "Saintzen Puntie, Saitze, Zaitze, Saintze, Auntzen Altarie, Auntzen Aldarea, Agindui, Agindi",
+    "ele": "1243",
+    "name": "Agindui",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 4855826955,
+  "lat": 43.0717694,
+  "lon": -2.5746466,
+  "tags": {
+    "ele": "733",
+    "name": "Erkotxa",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 6512136038,
+  "lat": 43.0824434,
+  "lon": -2.5803713,
+  "tags": {
+    "ele": "815",
+    "name": "Erlan",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 6519011958,
+  "lat": 43.0857946,
+  "lon": -2.6047602,
+  "tags": {
+    "ele": "1003",
+    "name": "Pagazelaiburu",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 6519011959,
+  "lat": 43.0880433,
+  "lon": -2.6114084,
+  "tags": {
+    "ele": "948.95",
+    "name": "Bekozelai",
+    "natural": "saddle",
+    "source": "Eusko Jaurlaritza/Gobierno Vasco. geoEuskadi"
+  }
+},
+{
+  "type": "node",
+  "id": 7723919549,
+  "lat": 43.0862498,
+  "lon": -2.592066,
+  "tags": {
+    "ele": "1063",
+    "name": "Azkillar",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 550698151,
+  "lat": 43.09186,
+  "lon": -2.6263955,
+  "tags": {
+    "alt_name": "Urkiolamendi",
+    "ele": "1010",
+    "name": "Urkiolagirre",
+    "natural": "peak",
+    "wikidata": "Q965376"
+  }
+},
+{
+  "type": "node",
+  "id": 1249814040,
+  "lat": 43.0825649,
+  "lon": -2.6323829,
+  "tags": {
+    "ele": "843",
+    "name": "Armora",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 1260542284,
+  "lat": 43.0986943,
+  "lon": -2.6670652,
+  "tags": {
+    "ele": "943",
+    "name": "Saibigan",
+    "natural": "peak",
+    "summit:cross": "yes",
+    "wikidata": "Q3461571"
+  }
+},
+{
+  "type": "node",
+  "id": 1260543931,
+  "lat": 43.0854169,
+  "lon": -2.6687216,
+  "tags": {
+    "ele": "785",
+    "name": "Zabalaundi",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 1260549783,
+  "lat": 43.099324,
+  "lon": -2.657698,
+  "tags": {
+    "ele": "856",
+    "name": "Saibitxiki",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 1260554944,
+  "lat": 43.0883379,
+  "lon": -2.6699472,
+  "tags": {
+    "ele": "742",
+    "name": "Dantzaleku",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 7724032785,
+  "lat": 43.0779056,
+  "lon": -2.6357794,
+  "tags": {
+    "ele": "849",
+    "name": "Dolamendi",
+    "name:es": "Dolamendi",
+    "name:eu": "Maltsaso",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 7724035723,
+  "lat": 43.0735925,
+  "lon": -2.6358541,
+  "tags": {
+    "ele": "757",
+    "name": "Azunardi",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 1260540599,
+  "lat": 43.0771744,
+  "lon": -2.6955198,
+  "tags": {
+    "ele": "685",
+    "name": "Mantxintxikorta",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 1260542145,
+  "lat": 43.0965645,
+  "lon": -2.681257,
+  "tags": {
+    "ele": "742",
+    "name": "Txupitelarra",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 1260543481,
+  "lat": 43.0865224,
+  "lon": -2.7112131,
+  "tags": {
+    "ele": "632",
+    "name": "Pagonabarra",
+    "natural": "peak",
+    "wikidata": "Q56651568"
+  }
+},
+{
+  "type": "node",
+  "id": 1260543790,
+  "lat": 43.0722436,
+  "lon": -2.7022196,
+  "tags": {
+    "ele": "692",
+    "name": "Goikogana",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 1260545028,
+  "lat": 43.0959357,
+  "lon": -2.6769964,
+  "tags": {
+    "ele": "738",
+    "name": "Txupitelarratxiki",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 1260548710,
+  "lat": 43.0745009,
+  "lon": -2.707695,
+  "tags": {
+    "ele": "724",
+    "name": "Zubilarra",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 1260549927,
+  "lat": 43.0654466,
+  "lon": -2.6974141,
+  "tags": {
+    "ele": "683",
+    "name": "Talanti Tontorra",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 1260551895,
+  "lat": 43.0660714,
+  "lon": -2.7038663,
+  "tags": {
+    "ele": "687",
+    "name": "Laurtuondo",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 1260555033,
+  "lat": 43.0691928,
+  "lon": -2.704361,
+  "tags": {
+    "ele": "687",
+    "name": "Dardakako puntea",
+    "name:es": "Punta Dardakako",
+    "name:eu": "Dardakako puntea",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 1260555902,
+  "lat": 43.076047,
+  "lon": -2.7173673,
+  "tags": {
+    "ele": "560",
+    "name": "Larragan",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 1260556148,
+  "lat": 43.0789487,
+  "lon": -2.6789451,
+  "tags": {
+    "ele": "646",
+    "name": "Tontortxo",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 1260596865,
+  "lat": 43.0979403,
+  "lon": -2.6789069,
+  "tags": {
+    "ele": "725",
+    "name": "Antonion",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 6361353672,
+  "lat": 43.0918648,
+  "lon": -2.7086323,
+  "tags": {
+    "ele": "512",
+    "name": "Saldazin",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 6361353673,
+  "lat": 43.0849019,
+  "lon": -2.6974239,
+  "tags": {
+    "ele": "688",
+    "name": "Pagobakar",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 12512539618,
+  "lat": 43.0802847,
+  "lon": -2.7027746,
+  "tags": {
+    "ele": "763",
+    "name": "Altungana",
+    "natural": "peak"
+  }
+},
+{
+  "type": "way",
+  "id": 45984701,
+  "center": {
+    "lat": 43.033226819999996,
+    "lon": -2.4024708
+  },
+  "nodes": [
+    595594509,
+    586358725,
+    586358728,
+    586358723,
+    595594509
+  ],
+  "tags": {
+    "addr:city": "Oñati",
+    "addr:housenumber": "41",
+    "addr:place": "San Lorentzo",
+    "addr:postcode": "20560",
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "San Lorentzoko ermita",
+    "name:es": "Ermita de San Lorenzo",
+    "name:eu": "San Lorentzoko ermita",
+    "religion": "christian"
+  }
+},
+{
+  "type": "way",
+  "id": 45985444,
+  "center": {
+    "lat": 43.03460421,
+    "lon": -2.41494562
+  },
+  "nodes": [
+    577613380,
+    14105779786,
+    586399211,
+    586399209,
+    587051349,
+    587051342,
+    618613152,
+    587051332,
+    586399207,
+    577613380
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "denomination": "catholic",
+    "name": "Laterandarren eliza",
+    "name:es": "Residencia Canonigos Regulares Letran",
+    "name:eu": "Laterandarren eliza",
+    "religion": "christian",
+    "source": "b5m"
+  }
+},
+{
+  "type": "way",
+  "id": 58077342,
+  "center": {
+    "lat": 43.0335191,
+    "lon": -2.42005118
+  },
+  "nodes": [
+    720744735,
+    720744752,
+    720744824,
+    720744705,
+    720744806,
+    720744877,
+    720744758,
+    720744829,
+    720744686,
+    720744735
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "chapel",
+    "denomination": "roman_catholic",
+    "name": "San Juan ermita",
+    "religion": "christian",
+    "wikimedia_commons": "File:San Juan ermita - Oñati.jpg"
+  }
+},
+{
+  "type": "way",
+  "id": 58153454,
+  "center": {
+    "lat": 43.06223124615384,
+    "lon": -2.4409552538461536
+  },
+  "nodes": [
+    721488668,
+    11868882903,
+    721488607,
+    721488639,
+    721488632,
+    721488660,
+    721488642,
+    721488680,
+    721488646,
+    721488684,
+    721488669,
+    721488617,
+    721488600,
+    721488636,
+    721488623,
+    721488653,
+    721488656,
+    721488604,
+    618612165,
+    721488678,
+    10011219475,
+    11868882902,
+    11868882901,
+    721488629,
+    13326098427,
+    721488668
+  ],
+  "tags": {
+    "addr:city": "Oñati",
+    "addr:housenumber": "44",
+    "addr:postcode": "20569",
+    "addr:street": "Zubillaga auzoa",
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "denomination": "catholic",
+    "name": "Done Petri eliza",
+    "name:es": "Iglesia de San Pedro",
+    "name:eu": "Done Petri eliza",
+    "religion": "christian"
+  }
+},
+{
+  "type": "way",
+  "id": 532798924,
+  "center": {
+    "lat": 43.04874265555556,
+    "lon": -2.461191988888889
+  },
+  "nodes": [
+    5169819762,
+    5169819760,
+    5169819759,
+    5169819758,
+    5169819757,
+    5169819756,
+    5169819764,
+    5169819763,
+    5169819762
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "chapel",
+    "denomination": "roman_catholic",
+    "name": "Andramarizuri",
+    "religion": "christian"
+  }
+},
+{
+  "type": "way",
+  "id": 1093041073,
+  "center": {
+    "lat": 43.05280255333333,
+    "lon": -2.4330860000000003
+  },
+  "nodes": [
+    10010457991,
+    10010457992,
+    10010457993,
+    10010457994,
+    10010457995,
+    10010457996,
+    10010457997,
+    10010457998,
+    10010457999,
+    10010458000,
+    10010458001,
+    10010458002,
+    10010458003,
+    10010458004,
+    10010457991
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "denomination": "catholic",
+    "name": "Madalena ermita",
+    "name:es": "Ermita de la Magdalena",
+    "name:eu": "Madalena ermita",
+    "religion": "christian"
+  }
+},
+{
+  "type": "way",
+  "id": 1350875052,
+  "center": {
+    "lat": 43.053795120000004,
+    "lon": -2.4324430599999998
+  },
+  "nodes": [
+    12497784792,
+    12497784793,
+    12497784794,
+    12497784795,
+    12497784792
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "denomination": "catholic",
+    "name": "Madalenako Santutxua",
+    "religion": "christian"
+  }
+},
+{
+  "type": "way",
+  "id": 45107543,
+  "center": {
+    "lat": 43.062748420000005,
+    "lon": -2.495243
+  },
+  "nodes": [
+    571878592,
+    571878609,
+    571878606,
+    571878607,
+    571878592
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "denomination": "catholic",
+    "name": "Eliza",
+    "religion": "christian",
+    "source": "Arrasateko Udala"
+  }
+},
+{
+  "type": "way",
+  "id": 47487494,
+  "center": {
+    "lat": 43.03626095833334,
+    "lon": -2.5047165249999996
+  },
+  "nodes": [
+    652469519,
+    13274766834,
+    13274766835,
+    604405959,
+    604405961,
+    604405946,
+    604405939,
+    652469505,
+    604405929,
+    604405958,
+    604405816,
+    652469519
+  ],
+  "tags": {
+    "addr:city": "Aretxabaleta",
+    "addr:housenumber": "3;5",
+    "addr:postcode": "20550",
+    "addr:street": "Larrin plaza",
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "denomination": "catholic",
+    "name": "iglesia de Nuestra Señora de la Asunción",
+    "religion": "christian",
+    "wikidata": "Q18377639",
+    "wikipedia": "es:Iglesia de Nuestra Señora de la Asunción (Arechavaleta)"
+  }
+},
+{
+  "type": "way",
+  "id": 55081450,
+  "center": {
+    "lat": 43.030776830769234,
+    "lon": -2.4835790615384616
+  },
+  "nodes": [
+    692947041,
+    13320084927,
+    3679327179,
+    692947042,
+    3679327177,
+    692947044,
+    13320084925,
+    692947046,
+    692947048,
+    692947050,
+    692947051,
+    692947052,
+    692947041
+  ],
+  "tags": {
+    "addr:city": "Aretxabaleta",
+    "addr:housenumber": "9",
+    "addr:postcode": "20550",
+    "addr:street": "Larrino Elizaurrea",
+    "amenity": "place_of_worship",
+    "building": "church",
+    "denomination": "roman_catholic",
+    "name": "San Kristobal Eliza",
+    "name:es": "Iglesia de San Cristóbal",
+    "name:eu": "San Kristobal Eliza",
+    "religion": "christian"
+  }
+},
+{
+  "type": "way",
+  "id": 89430247,
+  "center": {
+    "lat": 43.03121316000001,
+    "lon": -2.5179897
+  },
+  "nodes": [
+    1037241293,
+    1037241759,
+    1037241434,
+    1037242091,
+    1037241293
+  ],
+  "tags": {
+    "addr:city": "Eskoriatza",
+    "addr:housenumber": "6",
+    "addr:postcode": "20540",
+    "addr:street": "Apotzaga Elizatea",
+    "amenity": "place_of_worship",
+    "building": "chapel",
+    "denomination": "catholic",
+    "image": "https://commons.wikimedia.org/wiki/File:San_Bernabe_ermita_-_Apotzaga.jpg",
+    "name": "San Bernabe ermita",
+    "religion": "christian"
+  }
+},
+{
+  "type": "way",
+  "id": 89430268,
+  "center": {
+    "lat": 43.0428174,
+    "lon": -2.5174442166666666
+  },
+  "nodes": [
+    1037242067,
+    1037241551,
+    1037241321,
+    10797282649,
+    1037241950,
+    1037242067
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "denomination": "catholic",
+    "name": "Santa Luzia eliza",
+    "name:es": "Iglesia de Santa Lucía",
+    "name:eu": "Santa Luzia eliza",
+    "religion": "christian",
+    "source": "B5M"
+  }
+},
+{
+  "type": "way",
+  "id": 158196194,
+  "center": {
+    "lat": 43.04525755,
+    "lon": -2.4828019375
+  },
+  "nodes": [
+    1704270020,
+    1704269993,
+    12509122492,
+    1704269932,
+    1704269947,
+    1704269960,
+    1704269966,
+    1704270020
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "check_date": "2024-07-23",
+    "denomination": "catholic",
+    "name": "Santa Eulalia, Eliza",
+    "religion": "christian",
+    "source": "GeoEuskadi"
+  }
+},
+{
+  "type": "way",
+  "id": 405528782,
+  "center": {
+    "lat": 43.03516448,
+    "lon": -2.5107362
+  },
+  "nodes": [
+    4077174506,
+    4077174508,
+    4077174507,
+    4077174504,
+    4077174506
+  ],
+  "tags": {
+    "addr:city": "Aretxabaleta",
+    "addr:housenumber": "17",
+    "addr:postcode": "20550",
+    "addr:street": "Apotzaga-Etxebarri auzoa",
+    "amenity": "place_of_worship",
+    "building": "chapel",
+    "denomination": "roman_catholic",
+    "name": "San Blas ermita",
+    "religion": "christian"
+  }
+},
+{
+  "type": "way",
+  "id": 405528783,
+  "center": {
+    "lat": 43.0414156,
+    "lon": -2.5080968363636362
+  },
+  "nodes": [
+    4077174551,
+    4077174549,
+    4077174547,
+    4077174543,
+    4077174538,
+    4077174540,
+    4077174536,
+    4077174537,
+    4077174542,
+    4077174544,
+    4077174551
+  ],
+  "tags": {
+    "addr:city": "Aretxabaleta",
+    "addr:housenumber": "2",
+    "addr:postcode": "20550",
+    "addr:street": "Izurieta elizaurrea",
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "denomination": "roman_catholic",
+    "name": "San Pedro Eliza",
+    "religion": "christian"
+  }
+},
+{
+  "type": "way",
+  "id": 46709931,
+  "center": {
+    "lat": 43.06336333,
+    "lon": -2.52908293
+  },
+  "nodes": [
+    597183058,
+    597183060,
+    597183078,
+    3969265036,
+    597183077,
+    597183062,
+    597183064,
+    597183072,
+    597183074,
+    597183058
+  ],
+  "tags": {
+    "addr:city": "Arrasate / Mondragon",
+    "addr:housenumber": "17",
+    "addr:postcode": "20509",
+    "addr:street": "Gesalibar auzoa",
+    "amenity": "place_of_worship",
+    "building": "church",
+    "denomination": "roman_catholic",
+    "image": "https://commons.wikimedia.org/wiki/File:Santa_Agueda_-_Gesalibar.jpg",
+    "name": "Santa Agueda eliza",
+    "religion": "christian"
+  }
+},
+{
+  "type": "way",
+  "id": 89431836,
+  "center": {
+    "lat": 43.03047293809524,
+    "lon": -2.522571628571429
+  },
+  "nodes": [
+    1037257007,
+    3992593354,
+    3992593353,
+    3992593352,
+    3992593351,
+    3992593350,
+    3992593345,
+    1037257038,
+    1037256975,
+    1037257025,
+    1037256988,
+    1037257040,
+    3992593340,
+    3992593339,
+    3992593336,
+    3992593334,
+    3992593335,
+    1037256978,
+    3992593338,
+    1037257028,
+    1037257007
+  ],
+  "tags": {
+    "addr:city": "Eskoriatza",
+    "addr:housenumber": "1",
+    "addr:postcode": "20540",
+    "addr:street": "Apotzaga Elizatea",
+    "amenity": "place_of_worship",
+    "building": "church",
+    "denomination": "roman_catholic",
+    "image": "https://commons.wikimedia.org/wiki/File:San_Miguel_eliza_-_Apotzaga.jpg",
+    "name": "San Migel eliza",
+    "religion": "christian"
+  }
+},
+{
+  "type": "way",
+  "id": 396453708,
+  "center": {
+    "lat": 43.04156267857143,
+    "lon": -2.5268292214285712
+  },
+  "nodes": [
+    3992593557,
+    3992593540,
+    3992593541,
+    3992593536,
+    3992593537,
+    3992593542,
+    3992593543,
+    3992593547,
+    3992593552,
+    4077174555,
+    3992593553,
+    3992593559,
+    4077174558,
+    3992593557
+  ],
+  "tags": {
+    "addr:city": "Eskoriatza",
+    "addr:housenumber": "1",
+    "addr:postcode": "20540",
+    "addr:street": "Gellao elizatea",
+    "amenity": "place_of_worship",
+    "building": "church",
+    "denomination": "roman_catholic",
+    "image": "https://commons.wikimedia.org/wiki/File:Jasokundearen_eliza_-_Gellao.jpg",
+    "name": "Jasokundearen eliza",
+    "name:es": "Parroquia de Ntra. Sra. de la Ascensión",
+    "name:eu": "Jasokundearen eliza",
+    "religion": "christian"
+  }
+},
+{
+  "type": "way",
+  "id": 504439245,
+  "center": {
+    "lat": 43.04228124545455,
+    "lon": -2.556700454545455
+  },
+  "nodes": [
+    4946022983,
+    4946022981,
+    4946022982,
+    4946022984,
+    4946022985,
+    4946022986,
+    4946022988,
+    4946022987,
+    4946022989,
+    4946022979,
+    4946022983
+  ],
+  "tags": {
+    "addr:city": "Azkoaga",
+    "addr:housenumber": "11Y",
+    "addr:place": "Azkoaga",
+    "addr:postcode": "01169",
+    "amenity": "place_of_worship",
+    "building": "church",
+    "denomination": "roman_catholic",
+    "name": "Parroquia de San Juan Bautista",
+    "religion": "christian",
+    "source": "Eusko Jaurlaritza-Gobierno Vasco",
+    "wikidata": "Q122835110",
+    "wikipedia": "es:Iglesia de San Juan Bautista (Azcoaga)"
+  }
+},
+{
+  "type": "way",
+  "id": 504439257,
+  "center": {
+    "lat": 43.046357809090914,
+    "lon": -2.559418027272727
+  },
+  "nodes": [
+    4946023076,
+    4946023075,
+    4946023074,
+    4946023073,
+    4946023072,
+    4946023071,
+    4946023070,
+    4946023069,
+    4946023068,
+    4946023067,
+    4946023076
+  ],
+  "tags": {
+    "addr:city": "Barajuen",
+    "addr:housenumber": "6",
+    "addr:place": "Barajuen",
+    "addr:postcode": "01169",
+    "amenity": "place_of_worship",
+    "building": "church",
+    "denomination": "roman_catholic",
+    "name": "iglesia de la Asunción de Nuestra Señora",
+    "religion": "christian",
+    "source": "Eusko Jaurlaritza-Gobierno Vasco",
+    "wikidata": "Q122213243",
+    "wikipedia": "es:Iglesia de la Asunción de Nuestra Señora (Barajuén)"
+  }
+},
+{
+  "type": "way",
+  "id": 509423238,
+  "center": {
+    "lat": 43.04067623333333,
+    "lon": -2.5320857
+  },
+  "nodes": [
+    652526306,
+    4986542546,
+    4986542549,
+    4986542548,
+    4986542540,
+    652526306
+  ],
+  "tags": {
+    "addr:city": "Eskoriatza",
+    "addr:housenumber": "11",
+    "addr:postcode": "20540",
+    "addr:street": "Gellao elizatea",
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "denomination": "catholic",
+    "name": "San Antonio Padua ermita",
+    "religion": "christian"
+  }
+},
+{
+  "type": "way",
+  "id": 509423251,
+  "center": {
+    "lat": 43.04253285,
+    "lon": -2.53729116
+  },
+  "nodes": [
+    4986542519,
+    4986542676,
+    4986542725,
+    4986542722,
+    4986542667,
+    4986542662,
+    4986542672,
+    4986542671,
+    4986542656,
+    4986542519
+  ],
+  "tags": {
+    "addr:city": "Untzilla",
+    "addr:housenumber": "5",
+    "addr:place": "Untzilla",
+    "addr:postcode": "01169",
+    "amenity": "place_of_worship",
+    "building": "church",
+    "denomination": "roman_catholic",
+    "image": "https://commons.wikimedia.org/wiki/File:San_Pedro_eliza_-_Untzilla.jpg",
+    "name": "San Pedro eliza",
+    "religion": "christian",
+    "source": "Eusko Jaurlaritza-Gobierno Vasco",
+    "wikidata": "Q122240767",
+    "wikipedia": "es:Iglesia de San Pedro (Uncella)"
+  }
+},
+{
+  "type": "way",
+  "id": 509425290,
+  "center": {
+    "lat": 43.04869179473684,
+    "lon": -2.565671747368421
+  },
+  "nodes": [
+    4986558389,
+    4986558388,
+    4986558387,
+    4986558386,
+    4986558385,
+    4986558384,
+    4986558383,
+    4986558382,
+    4986558381,
+    4986558380,
+    4986558379,
+    4986558378,
+    4986558377,
+    4986558376,
+    4986558375,
+    4986558374,
+    4986558373,
+    4986558372,
+    4986558389
+  ],
+  "tags": {
+    "addr:city": "Ibarra",
+    "addr:housenumber": "37",
+    "addr:postcode": "01160",
+    "addr:street": "Nardeaga kalea",
+    "amenity": "place_of_worship",
+    "building": "chapel",
+    "denomination": "roman_catholic",
+    "name": "Ermita de Santa Ana",
+    "religion": "christian",
+    "source": "Eusko Jaurlaritza-Gobierno Vasco"
+  }
+},
+{
+  "type": "way",
+  "id": 509425528,
+  "center": {
+    "lat": 43.05281383333334,
+    "lon": -2.5648880166666665
+  },
+  "nodes": [
+    4986562445,
+    6845028200,
+    4986562450,
+    4986562448,
+    4986562440,
+    4986562445
+  ],
+  "tags": {
+    "addr:city": "Ibarra",
+    "addr:housenumber": "5",
+    "addr:postcode": "01160",
+    "addr:street": "Bixente Goikoetxea plaza",
+    "amenity": "place_of_worship",
+    "building": "chapel",
+    "denomination": "catholic",
+    "name": "Ermita de San Sebastián de Ibarra \"Sastiña\"",
+    "religion": "christian",
+    "source": "Eusko Jaurlaritza-Gobierno Vasco"
+  }
+},
+{
+  "type": "way",
+  "id": 509425566,
+  "center": {
+    "lat": 43.05107496,
+    "lon": -2.56537582
+  },
+  "nodes": [
+    4986562759,
+    4986562758,
+    4986562757,
+    4986562756,
+    4986562759
+  ],
+  "tags": {
+    "addr:city": "Ibarra",
+    "addr:housenumber": "14",
+    "addr:postcode": "01160",
+    "addr:street": "Nardeaga kalea",
+    "amenity": "place_of_worship",
+    "building": "church",
+    "denomination": "roman_catholic",
+    "name": "San Martín",
+    "religion": "christian",
+    "source": "b5m",
+    "wikidata": "Q122642317"
+  }
+},
+{
+  "type": "way",
+  "id": 504439375,
+  "center": {
+    "lat": 43.0439763,
+    "lon": -2.5813898764705883
+  },
+  "nodes": [
+    4946025000,
+    4946024923,
+    4946024520,
+    4946024925,
+    4946024924,
+    4946024927,
+    4946024926,
+    4946024929,
+    4946024928,
+    4946024933,
+    4946024932,
+    4946024490,
+    4946024488,
+    4946024497,
+    4946024494,
+    4946024999,
+    4946025000
+  ],
+  "tags": {
+    "addr:city": "Arexola",
+    "addr:housenumber": "1",
+    "addr:place": "Arexola",
+    "addr:postcode": "01169",
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "denomination": "roman_catholic",
+    "name": "iglesia de Santa Marina",
+    "religion": "christian",
+    "source": "Eusko Jaurlaritza-Gobierno Vasco",
+    "wikidata": "Q122839875",
+    "wikipedia": "es:Iglesia de Santa Marina (Aréjola)"
+  }
+},
+{
+  "type": "way",
+  "id": 504439379,
+  "center": {
+    "lat": 43.039803785714284,
+    "lon": -2.575641721428571
+  },
+  "nodes": [
+    4946024406,
+    4946024958,
+    4946024957,
+    4946024960,
+    4946024959,
+    4946024963,
+    4946024961,
+    4946024971,
+    4946024967,
+    4946024978,
+    4946024974,
+    4946024411,
+    4946024403,
+    4946024406
+  ],
+  "tags": {
+    "addr:city": "Uribarri",
+    "addr:housenumber": "3",
+    "addr:place": "Uribarri",
+    "addr:postcode": "01169",
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "denomination": "roman_catholic",
+    "name": "iglesia de San Esteban",
+    "religion": "christian",
+    "source": "Eusko Jaurlaritza-Gobierno Vasco",
+    "wikidata": "Q122841482",
+    "wikipedia": "es:Iglesia de San Esteban (Uríbarri)"
+  }
+},
+{
+  "type": "way",
+  "id": 509421519,
+  "center": {
+    "lat": 43.03157212,
+    "lon": -2.58833644
+  },
+  "nodes": [
+    4986527168,
+    4986527166,
+    4986527162,
+    4986527161,
+    4986527168
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "chapel",
+    "denomination": "roman_catholic",
+    "name": "San Kristobal baseliza",
+    "name:es": "Ermita de San Cristóbal",
+    "name:eu": "San Kristobal baseliza",
+    "religion": "christian",
+    "source": "Eusko Jaurlaritza-Gobierno Vasco"
+  }
+},
+{
+  "type": "way",
+  "id": 509421973,
+  "center": {
+    "lat": 43.059551266666666,
+    "lon": -2.5785065
+  },
+  "nodes": [
+    4986531021,
+    4986530417,
+    4986530419,
+    4986530414,
+    4986530416,
+    4986531021
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "chapel",
+    "denomination": "roman_catholic",
+    "name": "Ermita de Santa Lucía de Elosua",
+    "religion": "christian",
+    "source": "Eusko Jaurlaritza-Gobierno Vasco"
+  }
+},
+{
+  "type": "way",
+  "id": 509422027,
+  "center": {
+    "lat": 43.049937,
+    "lon": -2.60064246
+  },
+  "nodes": [
+    4986531307,
+    4986531305,
+    4986531297,
+    4986531295,
+    4986531307
+  ],
+  "tags": {
+    "alt_name": "Santikurtz; Arangioko baseliza; Ermita de Arangio",
+    "amenity": "place_of_worship",
+    "building": "chapel",
+    "denomination": "roman_catholic",
+    "name": "Santikurutze baseliza",
+    "name:es": "Ermita de la Santa Cruz",
+    "name:eu": "Santikurutze baseliza",
+    "religion": "christian",
+    "source": "Eusko Jaurlaritza-Gobierno Vasco"
+  }
+},
+{
+  "type": "way",
+  "id": 509422050,
+  "center": {
+    "lat": 43.058321590909095,
+    "lon": -2.5888831363636364
+  },
+  "nodes": [
+    4986531590,
+    4986531589,
+    4986531592,
+    4986531591,
+    4986531586,
+    4986531585,
+    4986531588,
+    4986531587,
+    4986531584,
+    4986531583,
+    4986531590
+  ],
+  "tags": {
+    "addr:city": "Etxaguen",
+    "addr:housenumber": "7",
+    "addr:place": "Etxaguen",
+    "addr:postcode": "01169",
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "denomination": "roman_catholic",
+    "name": "iglesia de San Miguel",
+    "religion": "christian",
+    "source": "Eusko Jaurlaritza-Gobierno Vasco",
+    "wikidata": "Q122841418",
+    "wikipedia": "es:Iglesia de San Miguel (Echagüen)"
+  }
+},
+{
+  "type": "way",
+  "id": 509422431,
+  "center": {
+    "lat": 43.0644734,
+    "lon": -2.5837686
+  },
+  "nodes": [
+    4986535290,
+    4986535295,
+    4986535292,
+    4986535287,
+    4986535290
+  ],
+  "tags": {
+    "addr:city": "Gantzaga",
+    "addr:housenumber": "6",
+    "addr:place": "Gantzaga",
+    "addr:postcode": "01169",
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "denomination": "roman_catholic",
+    "name": "iglesia de San Millán",
+    "religion": "christian",
+    "wikidata": "Q122841433",
+    "wikipedia": "es:Iglesia de San Millán (Ganzaga)"
+  }
+},
+{
+  "type": "way",
+  "id": 509423939,
+  "center": {
+    "lat": 43.056893525,
+    "lon": -2.5741398625
+  },
+  "nodes": [
+    4986549621,
+    4986548818,
+    4986548819,
+    6470784827,
+    4986548814,
+    4986548808,
+    4986548811,
+    4986549621
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "chapel",
+    "denomination": "roman_catholic",
+    "name": "Ermita de San Andres",
+    "religion": "christian",
+    "source": "Eusko Jaurlaritza-Gobierno Vasco"
+  }
+},
+{
+  "type": "way",
+  "id": 509424940,
+  "center": {
+    "lat": 43.055602385,
+    "lon": -2.57059736
+  },
+  "nodes": [
+    4986554417,
+    4986554418,
+    4986554415,
+    6470749946,
+    4986554412,
+    4986554413,
+    4986554409,
+    4986554411,
+    4986554405,
+    4986554407,
+    4986554402,
+    4986554403,
+    4986554400,
+    4986554401,
+    4986554398,
+    4986554399,
+    4986554396,
+    4986554397,
+    4986554393,
+    4986554417
+  ],
+  "tags": {
+    "addr:city": "Ibarra",
+    "addr:housenumber": "1",
+    "addr:place": "Eguzkierripa",
+    "addr:postcode": "01160",
+    "amenity": "place_of_worship",
+    "building": "chapel",
+    "denomination": "roman_catholic",
+    "name": "Ibabeko Andra Mari baseliza",
+    "name:es": "Ermita Andra Mari de Ibabe",
+    "name:eu": "Ibabeko Andra Mari baseliza",
+    "religion": "christian",
+    "source": "Eusko Jaurlaritza-Gobierno Vasco"
+  }
+},
+{
+  "type": "way",
+  "id": 53666287,
+  "center": {
+    "lat": 43.03980400588235,
+    "lon": -2.6541969294117647
+  },
+  "nodes": [
+    677703936,
+    13985119844,
+    13985119845,
+    677703938,
+    13985119843,
+    13983988535,
+    677703922,
+    13985119847,
+    677703924,
+    677703939,
+    677703941,
+    677703942,
+    677703943,
+    677703944,
+    3828111557,
+    3828111558,
+    677703936
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "church",
+    "check_date": "2025-08-05",
+    "denomination": "catholic",
+    "name": "Santa Marina Eliza",
+    "religion": "christian",
+    "source": "GeoEuskadi",
+    "wikidata": "Q65573900"
+  }
+},
+{
+  "type": "way",
+  "id": 444917340,
+  "center": {
+    "lat": 43.0360912375,
+    "lon": -2.6508102875
+  },
+  "nodes": [
+    4423773290,
+    4423773291,
+    4423773292,
+    4423773293,
+    4423773294,
+    4423773299,
+    4423773295,
+    4423773290
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "chapel",
+    "denomination": "roman_catholic",
+    "name": "San Roke baseliza",
+    "religion": "christian",
+    "wikidata": "Q104789748"
+  }
+},
+{
+  "type": "way",
+  "id": 465433116,
+  "center": {
+    "lat": 43.04681020909091,
+    "lon": -2.6543907363636365
+  },
+  "nodes": [
+    4603967406,
+    4603967405,
+    4603967404,
+    4603967403,
+    4603967402,
+    4603967401,
+    4603967400,
+    4603967399,
+    4603967398,
+    4603967397,
+    4603967406
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "San Antonio ermita",
+    "religion": "christian"
+  }
+},
+{
+  "type": "way",
+  "id": 465443747,
+  "center": {
+    "lat": 43.044123080000006,
+    "lon": -2.6537168600000003
+  },
+  "nodes": [
+    4604074288,
+    4604075889,
+    4604075890,
+    4604075891,
+    4604074288
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "chapel",
+    "denomination": "roman_catholic",
+    "name": "Elexabarria ermita",
+    "name:es": "Nuestra Señora de los Remedios",
+    "name:eu": "Elexabarri ermita",
+    "religion": "christian"
+  }
+},
+{
+  "type": "way",
+  "id": 509421555,
+  "center": {
+    "lat": 43.04692148181818,
+    "lon": -2.631958272727273
+  },
+  "nodes": [
+    4986527310,
+    4986527300,
+    4986527298,
+    4986527304,
+    4986527302,
+    4986527292,
+    4986527290,
+    4986527296,
+    4986527294,
+    4986527286,
+    4986527310
+  ],
+  "tags": {
+    "addr:city": "Oleta",
+    "addr:housenumber": "40",
+    "addr:place": "Oleta",
+    "addr:postcode": "01165",
+    "amenity": "place_of_worship",
+    "building": "church",
+    "denomination": "roman_catholic",
+    "name": "Andra Maria Sortzez Garbia eliza",
+    "name:es": "Iglesia de Nuestra Señora de la Concepción",
+    "name:eu": "Andra Maria Sortzez Garbia eliza",
+    "religion": "christian",
+    "source": "Eusko Jaurlaritza-Gobierno Vasco",
+    "wikidata": "Q122499175",
+    "wikipedia": "es:Iglesia de la Inmaculada Concepción (Olaeta)"
+  }
+},
+{
+  "type": "way",
+  "id": 624346696,
+  "center": {
+    "lat": 43.043795800000005,
+    "lon": -2.66008344
+  },
+  "nodes": [
+    5895831388,
+    5895831389,
+    5895831390,
+    5895831391,
+    5895831388
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "chapel",
+    "denomination": "roman_catholic",
+    "name": "San Martín",
+    "religion": "christian"
+  }
+},
+{
+  "type": "way",
+  "id": 1140080802,
+  "center": {
+    "lat": 43.08218858,
+    "lon": -2.44731896
+  },
+  "nodes": [
+    10623452414,
+    10623452415,
+    10623452416,
+    649071127,
+    10623452414
+  ],
+  "tags": {
+    "addr:city": "Bergara",
+    "addr:housenumber": "1",
+    "addr:postcode": "20570",
+    "addr:street": "Elorregi auzoa",
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "San Prudentzio",
+    "religion": "christian"
+  }
+},
+{
+  "type": "way",
+  "id": 45074881,
+  "center": {
+    "lat": 43.065548847368426,
+    "lon": -2.4905233736842107
+  },
+  "nodes": [
+    571532887,
+    576670187,
+    576670186,
+    571532889,
+    13308198930,
+    13308198921,
+    571532888,
+    13308198926,
+    13308198925,
+    576670189,
+    660964965,
+    576670185,
+    576670184,
+    13308198922,
+    576669217,
+    576669219,
+    12096809725,
+    13308198924,
+    571532887
+  ],
+  "tags": {
+    "addr:city": "Arrasate / Mondragon",
+    "addr:housenumber": "1",
+    "addr:postcode": "20500",
+    "addr:street": "Kanpatorpea",
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "denomination": "catholic",
+    "layer": "1",
+    "name": "Done Joanes Batailatzailearen Parrokia",
+    "name:es": "Parroquia de San Juan Bautista",
+    "name:eu": "Done Joanes Batailatzailearen Parrokia",
+    "religion": "christian"
+  }
+},
+{
+  "type": "way",
+  "id": 45165058,
+  "center": {
+    "lat": 43.067602320000006,
+    "lon": -2.48007966
+  },
+  "nodes": [
+    573122847,
+    573122851,
+    573122852,
+    573122853,
+    573122847
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "denomination": "catholic",
+    "name": "Santa Teresa eliza",
+    "religion": "christian"
+  }
+},
+{
+  "type": "way",
+  "id": 45310504,
+  "center": {
+    "lat": 43.066899263636365,
+    "lon": -2.4893185
+  },
+  "nodes": [
+    571762256,
+    575602551,
+    575610984,
+    12412536022,
+    571647542,
+    575630977,
+    575602554,
+    575630978,
+    575602556,
+    575602558,
+    571762256
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "church",
+    "denomination": "catholic",
+    "heritage": "4",
+    "image": "https://commons.wikimedia.org/wiki/File:San_Frantzisko_eliza_-_Arrasate.jpg",
+    "name": "San Frantzisko eliza",
+    "name:es": "Iglesia de San Francisco",
+    "name:eu": "San Frantzisko eliza",
+    "religion": "christian"
+  }
+},
+{
+  "type": "way",
+  "id": 45729964,
+  "center": {
+    "lat": 43.068873110000006,
+    "lon": -2.51952732
+  },
+  "nodes": [
+    582486502,
+    582486505,
+    582486506,
+    12320379705,
+    582486507,
+    582486508,
+    12320379709,
+    582486509,
+    660965336,
+    582486502
+  ],
+  "tags": {
+    "addr:city": "Arrasate / Mondragon",
+    "addr:housenumber": "44",
+    "addr:postcode": "20509",
+    "addr:street": "Garagartza auzoa",
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "denomination": "catholic",
+    "name": "San Miguel eliza",
+    "religion": "christian"
+  }
+},
+{
+  "type": "way",
+  "id": 45763366,
+  "center": {
+    "lat": 43.069113328571426,
+    "lon": -2.4757687
+  },
+  "nodes": [
+    582805253,
+    582805258,
+    12412536083,
+    12412536082,
+    582805260,
+    582805255,
+    582805253
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "denomination": "catholic",
+    "name": "San Isidro",
+    "religion": "christian"
+  }
+},
+{
+  "type": "way",
+  "id": 47977124,
+  "center": {
+    "lat": 43.079476066666665,
+    "lon": -2.5174056166666667
+  },
+  "nodes": [
+    610236528,
+    610236548,
+    610236542,
+    12600605482,
+    610236514,
+    610236528
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "church",
+    "denomination": "roman_catholic",
+    "image": "https://commons.wikimedia.org/wiki/File:San_Esteban_eliza.jpg",
+    "name": "San Esteban, Eliza",
+    "religion": "christian",
+    "source": "b5m"
+  }
+},
+{
+  "type": "way",
+  "id": 158192632,
+  "center": {
+    "lat": 43.07652025714286,
+    "lon": -2.49853
+  },
+  "nodes": [
+    1704230775,
+    1704230767,
+    1704230760,
+    660965446,
+    1704230762,
+    1704230772,
+    1704230775
+  ],
+  "tags": {
+    "addr:city": "Arrasate / Mondragon",
+    "addr:housenumber": "9",
+    "addr:postcode": "20500",
+    "addr:street": "Meatzerreka auzoa",
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "San Balerio, Ermita",
+    "religion": "christian"
+  }
+},
+{
+  "type": "way",
+  "id": 54818875,
+  "center": {
+    "lat": 43.09883152,
+    "lon": -2.6157619
+  },
+  "nodes": [
+    690117967,
+    690117974,
+    690117982,
+    690117989,
+    690117967
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "chapel",
+    "denomination": "catholic",
+    "name": "Santa Bárbara Baseliza",
+    "religion": "christian",
+    "source": "GeoEuskadi"
+  }
+},
+{
+  "type": "way",
+  "id": 694826888,
+  "center": {
+    "lat": 43.09620936,
+    "lon": -2.57317356
+  },
+  "nodes": [
+    6525577587,
+    6525577586,
+    6525577585,
+    6525506584,
+    6525506583,
+    6525506582,
+    6525506581,
+    6525506580,
+    12506945103,
+    6525577587
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "chapel",
+    "denomination": "roman_catholic",
+    "name": "San Roke baseliza",
+    "name:es": "Ermita de San Roque",
+    "name:eu": "San Roke baseliza",
+    "religion": "christian",
+    "wikidata": "Q104794026"
+  }
+},
+{
+  "type": "way",
+  "id": 53159326,
+  "center": {
+    "lat": 43.09950945714286,
+    "lon": -2.6435545428571428
+  },
+  "nodes": [
+    672741428,
+    672741461,
+    672741234,
+    672741463,
+    672741236,
+    672741430,
+    672741428
+  ],
+  "tags": {
+    "alt_name:es": "Santuario de los Santos Antonios de Urkiola; Santuario de los Santos Antonios Abad y de Padua de Urquiola",
+    "alt_name:eu": "Antonio Santuen Santutegia",
+    "amenity": "place_of_worship",
+    "building": "church",
+    "denomination": "catholic",
+    "name": "Urkiolako santutegia",
+    "name:es": "Santuario de Urkiola",
+    "religion": "christian",
+    "wikidata": "Q3471738"
+  }
+},
+{
+  "type": "way",
+  "id": 558055861,
+  "center": {
+    "lat": 43.097413040000006,
+    "lon": -2.64367398
+  },
+  "nodes": [
+    5381287122,
+    5381287121,
+    3089300503,
+    5381286820,
+    5381287122
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "chapel",
+    "denomination": "catholic",
+    "name": "Ermita de Santa Apolonia",
+    "religion": "christian",
+    "source": "Eusko Jaurlaritza/Gobierno Vasco"
+  }
 }
 
   ]

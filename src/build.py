@@ -881,6 +881,8 @@ MONTE_NOMBRE = {
     "Santamarinazar": "Santamañazar",
     "Santamariñazar": "Santamañazar",
     "Astarloako atxa": "Astarloko Atxa",
+    # En OSM, Urkiolagirre; el autor la llama Urkiolamendi (misma cima, 1.010 m).
+    "Urkiolagirre": "Urkiolamendi",
 }
 
 
