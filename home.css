@@ -2097,6 +2097,42 @@ footer a:hover{ text-decoration:underline; }
 }
 .trip-info-tab[aria-selected="true"] svg{color:var(--link);}
 
+/* Retoques del 21 dic 2026 (pedidos por el autor): las seis pestañas, en una
+   fila de chips que se desliza en vez de una parrilla de cajas (deja más
+   texto a la vista), y el marco de la hoja fino y neutro, para que no
+   compita con la pestaña activa. En pantalla ancha caben y se reparten en
+   dos filas. */
+.trip-info-dialog{
+  border:1px solid var(--line);
+  box-shadow:0 24px 75px rgba(0,0,0,.42);
+}
+.trip-info-tabs{
+  display:flex; flex-wrap:nowrap; gap:6px; overflow-x:auto; overscroll-behavior-x:contain;
+  scroll-snap-type:x proximity; scrollbar-width:none; padding:0 13px 12px;
+}
+.trip-info-tabs::-webkit-scrollbar{ display:none; }
+.trip-info-tab,
+.trip-info-tab[aria-controls="tripPanel-gps"]{
+  flex:none; min-height:38px; padding:7px 14px 7px 11px; gap:7px; scroll-snap-align:start;
+  border:1px solid var(--line); border-radius:999px;
+  background:transparent; color:var(--ink-dim);
+  backdrop-filter:none; -webkit-backdrop-filter:none; box-shadow:none;
+}
+.trip-info-tab svg{ width:16px; height:16px; }
+.trip-info-tab[aria-selected="true"],
+.trip-info-tab[aria-controls="tripPanel-gps"][aria-selected="true"]{
+  color:var(--ink); border:1px solid var(--link);
+  background:color-mix(in srgb,var(--link) 18%,transparent);
+  box-shadow:none; font-weight:700;
+}
+@media(min-width:600px){
+  .trip-info-tabs{ flex-wrap:wrap; overflow:visible; }
+  .trip-info-tab, .trip-info-tab[aria-controls="tripPanel-gps"]{ flex:1 1 auto; justify-content:center; padding:7px 9px; }
+}
+/* La cápsula del título, también con borde neutro: el único borde de color
+   es el de la pestaña activa. */
+.trip-info-heading{ border-color:var(--line); box-shadow:none; }
+
 /* Creador de rutas, junto al resumen del trazado. */
 .draw-plan-controls, .draw-choices{ display:grid; gap:6px; margin-bottom:5px; }
 .draw-plan-controls[hidden], .draw-choices[hidden]{ display:none; }

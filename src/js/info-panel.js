@@ -40,6 +40,8 @@
       if (i === index) panels[i].scrollTop = 0;
     });
     if (focus) tabs[index].focus();
+    // Con las pestañas en una fila que se desliza, la elegida se trae a la vista.
+    try { tabs[index].scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch(err){}
     if (index === 0) {
       badge.classList.add('ya-visto');
       try { sessionStorage.setItem('rutas-mallabia-aviso', '1'); } catch(err){}
