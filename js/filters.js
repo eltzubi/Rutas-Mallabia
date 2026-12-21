@@ -1083,6 +1083,7 @@
       titulo.setAttribute('role', 'heading'); titulo.setAttribute('aria-level', '2');
       titulo.innerHTML = '<span class="fila-nombre"></span> <span class="fila-cuenta"></span>';
       titulo.querySelector('.fila-nombre').textContent = etiquetaActividad(act);
+      titulo.querySelector('.fila-nombre').classList.add(act === 'bici' ? 'fila-bici' : 'fila-pie');
       var ver = document.createElement('button');
       ver.type = 'button'; ver.className = 'fila-ver';
       ver.textContent = eu ? 'Guztiak ikusi →' : 'Ver todas →';

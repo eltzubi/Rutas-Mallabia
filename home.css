@@ -1430,6 +1430,12 @@ footer a:hover{ text-decoration:underline; }
   .fila-cabecera[hidden], .fila-tarjetas[hidden]{ display:none; }
   .fila-titulo{ margin:0; font:700 21px/1.2 'Karla',sans-serif; color:var(--ink); }
   .fila-cuenta{ color:var(--ink-dim); font-weight:600; }
+  /* «A pie» en verde y «E-bike» en naranja, en un recuadro de su color: en
+     blanco no se distinguian. Son los colores del titular (--violet lima,
+     --teal naranja), que ya tienen su tono para el tema claro. */
+  .fila-pie, .fila-bici{ display:inline-block; padding:1px 10px 2px; border:2px solid currentcolor; border-radius:10px; }
+  .fila-pie{ color:var(--violet); }
+  .fila-bici{ color:var(--teal); }
   .fila-ver{ flex:none; border:0; background:none; padding:6px 0; cursor:pointer;
     font:600 14px 'Karla',sans-serif; color:var(--link); }
   .fila-tarjetas{ display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory;
