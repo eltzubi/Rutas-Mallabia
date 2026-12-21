@@ -555,8 +555,23 @@ FUENTES = [
         # Se usa la parada del GPX, no el punto de OSM.
         "coord": (42.93468, -2.31869),
         "punto": ("arantzazuaizkorri", None),
-        "nota_es": "Fuente natural junto a la calzada, antes de llegar al túnel de San Adrián.",
-        "nota_eu": "Iturri naturala galtzadaren ondoan, San Adriango tunelera iritsi aurretik.",
+        "nota_es": "Fuente natural junto a la calzada, antes de llegar al túnel de San Adrián. Agua casi todo el año; en época de sequía, sin comprobar.",
+        "nota_eu": "Iturri naturala galtzadaren ondoan, San Adriango tunelera iritsi aurretik. Ura ia urte osoan; lehorte garaian, egiaztatu gabe.",
+        "rutas": ["arantzazuaizkorri"],
+    },
+    {
+        "id": "urbiafonda",
+        "zona": "aizkorri",
+        "es": "Fuente de la fonda de Urbia",
+        "eu": "Urbiako fondako iturria",
+        # El autor, 21 dic 2026: «km 27,6, otra fuente, enfrente de la fonda;
+        # agua todo el año». Su GPX se para ahi 33 min (la comida). La coordenada
+        # es la del grifo en OpenStreetMap («Fondako iturria»), a 13 m de la
+        # parada y a 17 m de la fonda.
+        "coord": (42.961914, -2.355488),
+        "punto": ("arantzazuaizkorri", None),
+        "nota_es": "Enfrente de la fonda de Urbia. Agua todo el año.",
+        "nota_eu": "Urbiako fondaren parean. Ura urte osoan.",
         "rutas": ["arantzazuaizkorri"],
     },
 ]
