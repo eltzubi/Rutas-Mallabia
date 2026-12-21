@@ -757,6 +757,34 @@
             return { paso: d.paso, f: f, topes: topes, c: d.c, h: d.h };
           });
       }
+      function azar(n){ var q = Math.sin(n * 12.9898) * 43758.5453; return q - Math.floor(q); }
+      // Bosque de primer plano (lo pidio el autor el 21 dic 2026, sobre una
+      // muestra ilustrada): dos franjas de pinos abajo, con claros de prado.
+      // Es decorado, no terreno medido. Cada pino va atado a su rumbo, asi que
+      // al girar el paisaje se mueve con el y no salta.
+      function bosque(cx, capa, luzde, fuerzaValle){
+        var alto = capa === 0 ? 34 : 17, cada = capa === 0 ? 0.9 : 0.5, base = H - (capa === 0 ? 26 : 50);
+        var oscuro = mezclaRgb(mezclaRgb(luzde.cerca, [10, 30, 20], 0.55 * fuerzaValle), [0, 0, 0], capa === 0 ? 0.45 : 0.2);
+        cx.fillStyle = mezcla(oscuro, luzde.bruma, capa === 0 ? 0.05 : 0.28);
+        function suelo(r){ return base + Math.sin(r * 0.11 + capa * 2) * 7 + Math.sin(r * 0.37 + capa) * 3; }
+        var media = W / 2 / PPG + 4, r0 = monte.centro - media, r1 = monte.centro + media;
+        cx.beginPath(); cx.moveTo(-5, H);
+        for (var x = -5; x <= W + 5; x += 4) cx.lineTo(x, suelo(monte.centro + (x - W / 2) / PPG));
+        cx.lineTo(W + 5, H); cx.closePath();
+        for (var j = Math.floor(r0 / cada); j <= Math.ceil(r1 / cada); j++){
+          var rumbo = j * cada, semilla = j * 1.31 + capa * 1000;
+          if (azar(Math.floor(rumbo / 6) + capa * 77.7) < 0.22 || azar(semilla * 1.7) < 0.08) continue;
+          var px = X(rumbo) + (azar(semilla * 3.1) - 0.5) * cada * PPG;
+          if (px < -20 || px > W + 20) continue;
+          var py = suelo(rumbo) + 2, h = alto * (0.5 + 0.5 * azar(semilla * 5.3)), b = h * 0.24;
+          for (var t = 0; t < 3; t++){
+            var arriba = py - h * (1 - t * 0.27), abajo = py - h * (0.52 - t * 0.26), ancho = b * (0.55 + t * 0.3);
+            cx.moveTo(px, arriba); cx.lineTo(px + ancho, abajo); cx.lineTo(px - ancho, abajo); cx.closePath();
+          }
+          cx.rect(px - 0.7, py - h * 0.1, 1.4, h * 0.1 + 3);
+        }
+        cx.fill();
+      }
       function dibuja(){
         if (!W || !H || !monte) return;
         var cx = paisaje.getContext('2d'), mx = marcas.getContext('2d');
@@ -807,6 +835,7 @@
             cx.strokeStyle = luzde.cresta; cx.lineWidth = 1; cx.stroke();
             cx.globalAlpha = 1;
           }
+          bosque(cx, 1, luzde, fuerzaValle); bosque(cx, 0, luzde, fuerzaValle);
           // Las cimas de las fichas: primero los puntos; despues, en cuatro
           // alturas, los nombres que caben sin pisarse (la elegida y luego las
           // mas altas): el resto se queda en punto, que tambien se toca.

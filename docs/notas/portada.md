@@ -357,3 +357,4 @@ nombre. El autor propuso «un 360 desde Trabakua», y es lo que hay ahora, con e
   ~540° (vuelta y media con el dedo) los nombres y puntos se iban fuera del cuadro y solo quedaba el
   relieve. Ahora `dif()` normaliza antes y el centro se guarda siempre entre 0 y 360. Medido: con el
   dedo, 29 de 40 vistas sin nombres antes; 0 después.
+- «Elige un monte» lleva dos franjas de pinos en primer plano (21 dic 2026, el autor lo pidió sobre una muestra ilustrada). Son decorado, no terreno medido; van atadas al rumbo y tienen claros de prado. Código: `bosque()` en `src/js/filters.js`.
