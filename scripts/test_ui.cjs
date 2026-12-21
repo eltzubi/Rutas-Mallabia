@@ -404,13 +404,20 @@ test('el panel de salida reutiliza el contenido y vuelve al botón al cerrar',()
   assert.equal(e.one('#tripInfoDialog').open,true);
   const tabs=e.all('#tripInfoDialog [role="tab"]');
   tabs.forEach((tab,i)=>{
+    // Agua no abre dentro: lleva al mapa de fuentes (21 dic 2026).
+    if(tab.getAttribute('aria-controls')==='tripPanel-agua'){
+      tab.click();
+      assert.match(String(e.context.location.href),/agua(\.eu)?\.html$/);
+      return;
+    }
     tab.click();
     assert.equal(tab.getAttribute('aria-selected'),'true');
     assert.equal(e.all('#tripInfoDialog [role="tabpanel"]').filter(p=>!p.hidden).length,1);
     assert.equal(e.one('#'+tab.getAttribute('aria-controls')).hidden,false);
   });
+  // Las pestañas van en una fila: abajo pasa a la siguiente.
   tabs[0].dispatchEvent({type:'keydown',key:'ArrowDown'});
-  assert.equal(tabs[2].getAttribute('aria-selected'),'true');
+  assert.equal(tabs[1].getAttribute('aria-selected'),'true');
   e.one('#tripInfoClose').click();
   assert.equal(e.one('#tripInfoDialog').open,false);
   assert.equal(trigger.getAttribute('aria-expanded'),'false');

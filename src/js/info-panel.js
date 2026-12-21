@@ -79,9 +79,19 @@
         ev.clientY < rect.top || ev.clientY > rect.bottom) shut();
   });
   tabs.forEach(function(tab, i){
-    tab.addEventListener('click', function(){ select(i, false); });
+    // Agua no tiene mas que un texto corto y el boton al mapa: la pestaña
+    // abre el mapa de fuentes directamente (lo pidio el autor el 21 dic 2026).
+    var mapaAgua = tab.getAttribute('aria-controls') !== 'tripPanel-agua' ? null :
+      Array.prototype.filter.call(panels[i].querySelectorAll('a'), function(a){
+        return /(^|\/)agua(\.eu)?\.html$/.test(a.getAttribute('href') || '');
+      })[0];
+    tab.addEventListener('click', function(){
+      if (mapaAgua) { window.location.href = mapaAgua.getAttribute('href'); return; }
+      select(i, false);
+    });
     tab.addEventListener('keydown', function(ev){
-      var columns = 2;
+      // Las pestañas van en una sola fila: arriba y abajo hacen de izquierda y derecha.
+      var columns = 1;
       var delta = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: columns, ArrowUp: -columns };
       var index = ev.key === 'Home' ? 0 : ev.key === 'End' ? tabs.length - 1 :
         delta[ev.key] !== undefined ? (i + delta[ev.key] + tabs.length) % tabs.length : null;

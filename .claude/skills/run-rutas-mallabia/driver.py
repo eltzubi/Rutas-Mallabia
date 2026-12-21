@@ -675,7 +675,8 @@ def cmd_aviso(a):
                     pg.click('.aviso-boton')
                     assert pg.locator('#tripInfoDialog').evaluate("e => e.open"), pag
                     assert pg.locator('#tripInfoDialog [role=tab]').count() == 6, pag
-                    for slug in ('gps', 'aparcar', 'comer', 'dormir', 'agua', 'preguntas'):
+                    # Agua no abre dentro: lleva al mapa de fuentes (21 dic 2026).
+                    for slug in ('gps', 'aparcar', 'comer', 'dormir', 'preguntas'):
                         pg.click('#tripTab-' + slug)
                         assert pg.locator('#tripPanel-' + slug).is_visible(), pag + ": " + slug
                         assert pg.locator('#tripInfoDialog [role=tabpanel]:visible').count() == 1, pag
@@ -693,6 +694,10 @@ def cmd_aviso(a):
                 pg.click('.aviso-boton')
                 pg.keyboard.press('Escape')
                 assert not pg.locator('#tripInfoDialog').evaluate("e => e.open"), pag
+                pg.click('.aviso-boton')
+                with pg.expect_navigation():
+                    pg.click('#tripTab-agua')
+                assert '/agua' in pg.url, pag + ": Agua no abrio el mapa de fuentes (" + pg.url + ")"
                 print("  " + pag + ": seis secciones, cierre y vuelta al mismo sitio correctos")
                 if pg.errores:
                     print("   errores:", pg.errores[:2]); return 1
