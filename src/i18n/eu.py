@@ -9343,3 +9343,25 @@ PAGE_STRINGS['urkiolaanboto'] = {
 TITLES['urkiolaanboto'] = 'Urkiola – Urkiolamendi – Anboto – Orixol – Oleta · Oinezko ibilbidea — Herriko ibilbideak'
 DESCRIPTIONS['urkiolaanboto'] = 'Ibilbide zirkular eder bezain gogorra Urkiolako Parke Naturalean barrena, Urkiolamendi, Anboto eta Orixol gailurrak lotuz.'
 PAGE_STRINGS['mallabia'].update({'Bonita y exigente circular por el Parque Natural de Urkiola, en la que enlazamos las cimas de Urkiolamendi, Anboto y Orixol.': 'Ibilbide zirkular eder bezain gogorra Urkiolako Parke Naturalean barrena, Urkiolamendi, Anboto eta Orixol gailurrak lotuz.'})
+
+# Fotos de Urkiola – Anboto – Orixol (alt en euskera escritos por Claude: revisar con el autor)
+PAGE_STRINGS['urkiolaanboto'].update({
+    'alt="Caballo en la cima de Urkiolamendi, con montes rocosos y un mar de nubes al fondo"': 'alt="Zaldia Urkiolamendiko gailurrean, mendi harritsuak eta laino-itsasoa atzean"',
+    'alt="Montes rocosos asomando sobre el mar de nubes en la subida a Urkiolamendi"': 'alt="Mendi harritsuak laino-itsasoaren gainetik, Urkiolamendirako igoeran"',
+    'alt="Silueta de un caballo a contraluz en la cima de Urkiolamendi"': 'alt="Zaldi baten silueta argi kontra, Urkiolamendiko gailurrean"',
+    'alt="La fuente de Pol-Pol, con el agua ferruginosa que tiñe la piedra de naranja"': 'alt="Pol-Pol iturria, harria laranjaz tindatzen duen burdinazko urarekin"',
+    'alt="Ovejas pastando bajo la pared rocosa, junto a la pista y un refugio"': 'alt="Ardiak larrean harkaitz-hormaren azpian, pistaren eta aterpe baten ondoan"',
+    'alt="La cresta de Anboto sobre el mar de nubes"': 'alt="Anbotoko gandorra laino-itsasoaren gainean"',
+    'alt="Panorámica desde la cima de Anboto sobre el mar de nubes"': 'alt="Anbotoko gailurretik ikusitako panoramika laino-itsasoaren gainean"',
+    'alt="Bajada de Anboto hacia Zabalandi, con el refugio en la campa"': 'alt="Anbototik Zabalandirako jaitsiera, aterpea zelaian dagoela"',
+    'alt="Sendero hacia Zabalandi entre la niebla"': 'alt="Zabalandirako bidexka lainoaren artean"',
+    'alt="Anboto desde abajo, con el poste indicador en primer plano"': 'alt="Anboto behetik, seinale-zutoina aurrean"',
+    'alt="Hayedo camino de Lezeaga"': 'alt="Pagadia Lezeagarako bidean"',
+    'alt="Borda en ruinas y poste indicador en el hayedo"': 'alt="Borda hondatua eta seinale-zutoina pagadian"',
+    'alt="Sendero entre hayas cubiertas de musgo en la subida a Orixol"': 'alt="Bidexka goroldioz estalitako pagoen artean, Orixolerako igoeran"',
+    'alt="Rocas cubiertas de musgo en el hayedo de Orixol"': 'alt="Goroldioz estalitako harriak Orixoleko pagadian"',
+    'alt="Vértice de la cima de Orixol, con Anboto al fondo"': 'alt="Orixoleko gailurreko erpina, Anboto atzean"',
+    'alt="Anboto desde la cima de Orixol"': 'alt="Anboto Orixoleko gailurretik"',
+    'alt="Postes indicadores en el cruce hacia Oleta y Urkiola"': 'alt="Seinale-zutoinak Oleta eta Urkiolarako bidegurutzean"',
+    'alt="El santuario de Urkiola entre los árboles"': 'alt="Urkiolako santutegia zuhaitzen artean"',
+})
