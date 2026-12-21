@@ -9,6 +9,7 @@
   if (!dialog || !badge || !header || typeof dialog.showModal !== 'function') return;
   var trigger = badge.querySelector('button');
   var close = document.getElementById('tripInfoClose');
+  var VUELTA = 'trabakutik-info-vuelta';
   var tabs = Array.prototype.slice.call(dialog.querySelectorAll('[role="tab"]'));
   var panels = Array.prototype.slice.call(dialog.querySelectorAll('[role="tabpanel"]'));
   var sources = ['#beforeYouGo .info-details-body', '#info-aparcar .info-details-body',
@@ -86,7 +87,15 @@
         return /(^|\/)agua(\.eu)?\.html$/.test(a.getAttribute('href') || '');
       })[0];
     tab.addEventListener('click', function(){
-      if (mapaAgua) { window.location.href = mapaAgua.getAttribute('href'); return; }
+      if (mapaAgua) {
+        // Al volver del mapa (con «← Rutas» o con atras) se reabre el panel
+        // en la pestaña en que se estaba (lo pidio el autor el 21 dic 2026).
+        var antes = 0;
+        tabs.forEach(function(t, k){ if (t.getAttribute('aria-selected') === 'true') antes = k; });
+        try { sessionStorage.setItem(VUELTA, JSON.stringify({ t: Date.now(), tab: antes })); } catch(err){}
+        window.location.href = mapaAgua.getAttribute('href');
+        return;
+      }
       select(i, false);
     });
     tab.addEventListener('keydown', function(ev){
@@ -108,4 +117,16 @@
   }
   window.addEventListener('hashchange', fromHash);
   fromHash();
+  // La vuelta desde el mapa de fuentes. Solo si se llega desde alli (enlace
+  // o atras) y en la media hora siguiente; si no, se olvida.
+  function vuelta(desdeCache){
+    var nota = null;
+    try { nota = JSON.parse(sessionStorage.getItem(VUELTA) || 'null'); sessionStorage.removeItem(VUELTA); } catch(err){}
+    if (!nota || Date.now() - nota.t > 1800000) return;
+    var atras = desdeCache;
+    try { var nav = performance.getEntriesByType('navigation')[0]; atras = atras || (nav && nav.type === 'back_forward'); } catch(err){}
+    if (atras || /agua(\.eu)?\.html/.test(document.referrer || '')) open(nota.tab || 0);
+  }
+  vuelta(false);
+  window.addEventListener('pageshow', function(ev){ if (ev.persisted) vuelta(true); });
 })();
