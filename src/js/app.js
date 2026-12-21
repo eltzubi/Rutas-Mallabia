@@ -855,7 +855,8 @@
     // la app tapaba el texto (aviso del autor, 21 dic 2026). Dentro de la app
     // llevan la misma barra que las fichas: «Rutas» (o «Mapa» en agua, que lo
     // tiene) y «Navegador». Fuera de la app no cambian.
-    if (!document.querySelector('.masthead')) return;
+    // Solo en las paginas con «← Rutas» arriba; la portada ya lleva su barra.
+    if (!document.querySelector('.masthead .back-link')) return;
     var mapa = document.getElementById('mapa');
     var icono = mapa
       ? '<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>'
