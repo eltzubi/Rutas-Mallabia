@@ -2125,10 +2125,12 @@ footer a:hover{ text-decoration:underline; }
   background:color-mix(in srgb,var(--link) 18%,transparent);
   box-shadow:none; font-weight:700;
 }
-@media(min-width:600px){
-  .trip-info-tabs{ flex-wrap:wrap; overflow:visible; }
-  .trip-info-tab, .trip-info-tab[aria-controls="tripPanel-gps"]{ flex:1 1 auto; justify-content:center; padding:7px 9px; }
-}
+/* En el movil tambien se reparten en dos filas, sin deslizar: en una sola
+   fila que se deslizaba, Preguntas (o GPS) quedaba fuera y no se sabia que
+   existia (lo dijo el autor el 21 dic 2026). Dos filas de chips siguen
+   ocupando menos de la mitad que la parrilla de cajas de antes. */
+.trip-info-tabs{ flex-wrap:wrap; overflow:visible; }
+.trip-info-tab, .trip-info-tab[aria-controls="tripPanel-gps"]{ flex:1 1 auto; justify-content:center; padding:7px 9px; }
 /* La cápsula del título, también con borde neutro: el único borde de color
    es el de la pestaña activa. */
 .trip-info-heading{ border-color:var(--line); box-shadow:none; }
