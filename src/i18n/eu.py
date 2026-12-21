@@ -899,7 +899,7 @@ HOME = {
 
     # footer
     '>Aviso legal</a>': '>Lege-oharra</a>',
-    '>Escríbenos</a>': '>Idatzi iezaguzu</a>',
+    '>Escríbenos</a>': '>Idatz iezaguzu</a>',
 }
 
 TRABAKUA = {
