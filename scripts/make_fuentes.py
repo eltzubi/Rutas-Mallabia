@@ -10,7 +10,10 @@ dos verdades.
 
 De cada fuente se guarda ademas que rutas pasan por ella. Solo se apunta una
 ruta cuando su propio texto dice que ahi hay agua: pasar cerca no es lo mismo
-que poder llenar el bidon. El script comprueba que el track de cada una de
+que poder llenar el bidon. DESDE EL 21 DIC 2026, ademas, se apunta sola toda
+ruta cuyo GPX pase a menos de PASA_M de la fuente: lo pidio el autor («falta
+gota de agua en muchos mapas de las rutas»). A menos de 30 m el camino pasa
+por la fuente misma (la de Trabakua la tocan casi todas las salidas). El script comprueba que el track de cada una de
 esas rutas pase de verdad a menos de MAX_RUTA_M de la fuente, y falla si no
 -- es la red que impide que una errata en la tabla publique un dato falso.
 
@@ -44,6 +47,9 @@ ROOT = os.path.dirname(HERE)
 # pueblo (Elgeta, Barinaga) es la del pueblo y otra ruta puede cruzarlo por
 # otra calle.
 MAX_RUTA_M = 350
+
+# A menos de esto, la ruta pasa por la fuente y se apunta sola (ver arriba).
+PASA_M = 30
 
 # zona -> (castellano, euskera). El orden es el de la lista de la pagina:
 # de Trabakua hacia fuera.
@@ -683,6 +689,12 @@ def main():
                     f"pasa a {d:.0f} m (maximo {MAX_RUTA_M} m)")
         faltan = [r for r in f["rutas"]
                   if r not in nombres_es or r not in nombres_eu]
+        rutas = list(f["rutas"])
+        for ruta in sorted(nombres_es):
+            if (ruta not in rutas and ruta in nombres_eu
+                    and os.path.exists(os.path.join(ROOT, "src", ruta + ".gpx"))
+                    and distancia_al_track(ruta, pt) < PASA_M):
+                rutas.append(ruta)
         if faltan:
             problemas.append(f"{f['id']}: rutas sin tarjeta en la portada: {faltan}")
         salida.append({
@@ -696,14 +708,14 @@ def main():
                 "zona": zonas_es[f["zona"]],
                 "nota": f.get("nota_es", ""),
                 "rutas": [{"href": r + ".html", "nombre": nombres_es[r]}
-                          for r in f["rutas"]],
+                          for r in rutas],
             },
             "eu": {
                 "nombre": f["eu"],
                 "zona": zonas_eu[f["zona"]],
                 "nota": f.get("nota_eu", ""),
                 "rutas": [{"href": r + ".html", "nombre": nombres_eu[r]}
-                          for r in f["rutas"]],
+                          for r in rutas],
             },
             "_orden": (orden.index(f["zona"]), len(salida)),
         })
