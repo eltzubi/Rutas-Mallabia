@@ -658,11 +658,13 @@ HOME = {
     'aria-label="Abrir centro de mando"':
         'aria-label="Ireki aginte-zentroa"',
     'Las rutas no est&aacute;n se&ntilde;alizadas, as&iacute; que <b>es imprescindible llevar el '
-    'track cargado en un GPS, reloj o dispositivo de navegaci&oacute;n</b>. La informaci&oacute;n de '
+    'track cargado en un GPS, un reloj o la app Trabakutik GPS</b>, que te gu&iacute;a con avisos de '
+    'voz desde &laquo;Navegar con la app&raquo; en cada ficha (Android). La informaci&oacute;n de '
     'la web sirve como apoyo, pero no sustituye al track.':
         'Ibilbideak ez daude seinalizatuta, beraz <b>ezinbestekoa da trackea GPS, erloju edo '
-        'nabigazio-gailu batean kargatuta eramatea</b>. Webguneko informazioak laguntzeko balio du, '
-        'baina ez du ordezten trackea.',
+        'Trabakutik GPS aplikazioan kargatuta eramatea</b>; aplikazioak ahots-oharrekin gidatzen '
+        'zaitu, fitxa bakoitzeko &laquo;Aplikazioarekin nabigatu&raquo; botoitik (Android). Webguneko '
+        'informazioak laguntzeko balio du, baina ez du ordezten trackea.',
     'Las rutas est&aacute;n recorridas y documentadas sobre el terreno, con datos &uacute;tiles sobre '
     'fuentes, cruces, vistas y puntos de referencia.':
         'Ibilbideak bertatik ibilita eta dokumentatuta daude, ur-iturriei, bidegurutzeei, ikuspegiei '
