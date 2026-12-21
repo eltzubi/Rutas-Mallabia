@@ -542,6 +542,23 @@ FUENTES = [
         "nota_eu": "Bidetik 50 bat metrora, Arzanegi eta Azkiola artean. Ez du urik urte osoan.",
         "rutas": ["arantzazuaizkorri"],
     },
+    {
+        "id": "sanadrianbidea",
+        "zona": "aizkorri",
+        "es": "Fuente de Ezkaratza",
+        "eu": "Ezkaratzako iturria",
+        # Donde el GPX del autor se para unos segundos (km 19,1 del navegador),
+        # bajando de Aratz. El autor, 21 dic 2026: «en el km 19,1 hay una fuente
+        # natural», «cerca de la calzada romana, antes de llegar al tunel de San
+        # Adrian». Es el manantial de Ezkaratza: OpenStreetMap lo tiene a unos 80 m
+        # (Ezkaratzako iturria), al oeste del tunel, junto al Camino de Santiago.
+        # Se usa la parada del GPX, no el punto de OSM.
+        "coord": (42.93468, -2.31869),
+        "punto": ("arantzazuaizkorri", None),
+        "nota_es": "Fuente natural junto a la calzada, antes de llegar al túnel de San Adrián.",
+        "nota_eu": "Iturri naturala galtzadaren ondoan, San Adriango tunelera iritsi aurretik.",
+        "rutas": ["arantzazuaizkorri"],
+    },
 ]
 
 GPX_NS = "{http://www.topografix.com/GPX/1/1}"
