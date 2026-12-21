@@ -578,7 +578,51 @@ def marca_carreteras():
           % (cuantos, len(dif) // 2))
 
 
+def marca_autovias():
+    """Escribe "cruces_autovia": un bit por cruce (en el orden de "dif") que dice
+    si el cruce es de un ENLACE DE AUTOVIA: ninguno de los caminos de
+    data/caminos-zona.json pasa por el, porque make_caminos.py deja fuera a
+    proposito las autopistas y sus ramales (motorway, motorway_link). Un cruce
+    donde se juntan solo esos ramales no tiene ahi ningun nodo de caminos.
+
+    Lo pidio el autor el 21 de diciembre de 2026, en el enlace de Matiena: dos
+    ramales que se abren siete grados, uno a la autopista y otro a la autovia de
+    Elorrio, «era muy importante», y el navegador callaba porque el suyo seguia
+    el mismo camino. El navegador solo usa este bit para decir de que lado se
+    queda el ramal bueno en una horquilla asi; en el resto de cruces no cambia
+    nada. Medido ese dia: 151 de 26.765 cruces.
+    """
+    import make_caminos as mk
+    nodos, _, _ = mk.lee_publicado()
+    cel, rej = 0.0002, {}
+    for i, p in enumerate(nodos):
+        rej.setdefault((int(p[0] / cel), int(p[1] / cel)), []).append(i)
+    salida = os.path.join(ROOT, "data", "cruces-zona.json")
+    doc = json.load(io.open(salida, encoding="utf-8"))
+    esc, dif = doc.get("escala", ESCALA), doc["dif"]
+    bits, x, y, cuantos = bytearray((len(dif) // 2 + 7) // 8), 0, 0, 0
+    for k in range(0, len(dif) - 1, 2):
+        x += dif[k]
+        y += dif[k + 1]
+        p = (x / esc, y / esc)
+        c0 = (int(p[0] / cel), int(p[1] / cel))
+        cerca = any(_m(p, nodos[i]) <= 3.0
+                    for dx in (-1, 0, 1) for dy in (-1, 0, 1)
+                    for i in rej.get((c0[0] + dx, c0[1] + dy), []))
+        if not cerca:
+            bits[(k // 2) // 8] |= 1 << ((k // 2) % 8)
+            cuantos += 1
+    doc["cruces_autovia"] = base64.b64encode(bytes(bits)).decode("ascii")
+    with io.open(salida, "w", encoding="utf-8") as f:
+        json.dump(doc, f, separators=(",", ":"))
+    print("escrito data/cruces-zona.json: %d cruces de enlace de autovia, de %d"
+          % (cuantos, len(dif) // 2))
+
+
 def main():
+    if "--autovias" in sys.argv[1:]:
+        marca_autovias()
+        return
     if "--carreteras" in sys.argv[1:]:
         marca_carreteras()
         return
