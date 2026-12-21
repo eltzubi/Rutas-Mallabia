@@ -663,12 +663,12 @@
      abajo: verde de marzo a septiembre, hayas y helechos de otoño en octubre y noviembre (un tono por franja,
      para que no salga todo igual), y un verde apagado tirando a pardo en invierno. De noche, con la mitad de
      fuerza (mas apagado deja de verse; mas fuerte parece iluminado). Solo colores: ni datos ni servicios nuevos. */
-  var VALLE_FUERZA = { dia: 1, gris: 0.8, nieve: 0.5, ocaso: 0.75, noche: 0.55 };
-  var VALLE_OTONO = [[160, 70, 32], [170, 116, 40], [70, 96, 46], [138, 52, 30]];
+  var VALLE_FUERZA = { dia: 1, gris: 0.9, nieve: 0.5, ocaso: 0.8, noche: 0.62 };
+  var VALLE_OTONO = [[196, 58, 20], [206, 128, 26], [60, 122, 38], [170, 36, 20]];
   function colorValle(mes, k){
-    if (mes >= 2 && mes <= 8) return [78, 142, 60];
+    if (mes >= 2 && mes <= 8) return [62, 162, 48];
     if (mes === 9 || mes === 10) return VALLE_OTONO[(k * 3) % 4];
-    return k % 2 ? [104, 100, 62] : [86, 104, 64];
+    return k % 2 ? [112, 108, 52] : [76, 122, 52];
   }
   function mezclaRgb(a, b, t){ return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]; }
   function mezcla(a, b, t){
@@ -789,15 +789,15 @@
               cx.lineTo(x, Y(v, fila[i0] + (fila[i1] - fila[i0]) * fr));
             }
             cx.lineTo(W, H); cx.closePath();
-            // de la cresta (el color de la luz) a la parte baja (el de la estacion), en 90 px bajo la cumbre
+            // de la cresta (el color de la luz) a la parte baja (el de la estacion), en 65 px bajo la cumbre
             var tope = H;
             for (var xx = 0; xx <= W; xx += 8){
               var az2 = (((monte.centro + (xx - W / 2) / PPG) % 360) + 360) % 360;
               tope = Math.min(tope, Y(v, fila[Math.floor(az2 / paso) % cols]));
             }
             var lejos = bruma * Math.pow(t, 0.8);
-            var valle = mezclaRgb(mezclaRgb(luzde.cerca, colorValle(mes, k), fuerzaValle), luzde.cerca, Math.min(1, t * 1.3));
-            var ladera = cx.createLinearGradient(0, tope, 0, Math.min(H, tope + 90));
+            var valle = mezclaRgb(mezclaRgb(luzde.cerca, colorValle(mes, k), fuerzaValle), luzde.cerca, Math.min(1, t * 1.1));
+            var ladera = cx.createLinearGradient(0, tope, 0, Math.min(H, tope + 65));
             ladera.addColorStop(0, mezcla(luzde.cerca, luzde.bruma, lejos));
             ladera.addColorStop(1, mezcla(valle, luzde.bruma, lejos));
             cx.fillStyle = ladera;
