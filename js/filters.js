@@ -94,6 +94,33 @@
     return searchTerm.split(' ').every(function(w){ return hay.indexOf(w) !== -1; });
   }
   var eu = document.documentElement.lang === 'eu';
+  // «SEGUIR LEYENDO» (22 dic 2026, lo pidio el autor): el texto de la portada
+  // no se quita, se recorta a dos lineas y se abre hacia abajo al tocar. Sin
+  // JavaScript sale entero.
+  (function textoPortada(){
+    var texto = document.querySelector && document.querySelector('.hero-compact-lead');
+    if (!texto || !texto.classList || !texto.parentNode || !document.createElement) return;
+    var boton = document.createElement('button');
+    boton.type = 'button'; boton.className = 'leer-mas';
+    if (!texto.id) texto.id = 'textoPortada';
+    boton.setAttribute('aria-controls', texto.id);
+    var abierto = false;
+    function pinta(){
+      boton.textContent = abierto ? (eu ? 'Gutxiago erakutsi' : 'Leer menos') : (eu ? 'Irakurtzen jarraitu' : 'Seguir leyendo');
+      boton.setAttribute('aria-expanded', String(abierto));
+    }
+    texto.classList.add('recortado');
+    boton.addEventListener('click', function(){
+      var antes = texto.offsetHeight;
+      abierto = !abierto; pinta();
+      texto.classList.toggle('recortado', !abierto);
+      var despues = texto.offsetHeight;
+      var quieto = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!quieto && texto.animate) texto.animate([{height: antes + 'px', overflow: 'hidden'}, {height: despues + 'px', overflow: 'hidden'}], {duration: 280, easing: 'ease'});
+    });
+    pinta();
+    texto.parentNode.insertBefore(boton, texto.nextSibling);
+  })();
   var words = eu ? {
     one: 'ibilbide', many: 'ibilbide', show: function(n){ return n + ' ibilbide ikusi'; },
     distance: 'Distantzia zabaldu', difficulty: 'Zailtasun guztiak ikusi',
@@ -1103,7 +1130,6 @@
     Array.prototype.forEach.call(difficulty.options, function(opt){
       if (opt.value !== 'all') nombresEsfuerzo[opt.value] = opt.textContent.trim();
     });
-    montaMonte(caja);
     ['senderismo', 'bici'].forEach(function(act){
       var cab = document.createElement('div');
       cab.className = 'fila-cabecera';
@@ -1150,6 +1176,8 @@
       });
       caja.appendChild(cab); caja.appendChild(fila);
     });
+    // Debajo de las dos filas: primero las rutas (22 dic 2026).
+    montaMonte(caja);
     results.parentNode.insertBefore(caja, results);
     return caja;
   }
