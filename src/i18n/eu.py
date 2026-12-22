@@ -633,7 +633,7 @@ HOME = {
     '<h1>Trabakutik<br><em><span class="pie">a pie</span> y <span class="bici">en e-bike</span></em></h1>':
         '<h1>Trabakutik<br><em><span class="pie">oinez</span> eta <span class="bici">e-bikez</span></em></h1>',
     'Salimos de casa a tejer caminos.':
-        'Etxetik irteten gara bideak ehuntzera.',
+        'Etxetik ateratzen gara bideak ehuntzera.',
     '<summary>Qué hacemos y qué queremos</summary>':
         '<summary>Zer egiten dugun eta zer nahi dugun</summary>',
     '<b class="q-pie">Qué hacemos</b>Rutas por los barrios, montes y pueblos del entorno de Mallabia. Vamos tejiendo una telaraña de caminos, senderos y pistas.':
