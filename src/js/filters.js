@@ -1103,7 +1103,6 @@
     Array.prototype.forEach.call(difficulty.options, function(opt){
       if (opt.value !== 'all') nombresEsfuerzo[opt.value] = opt.textContent.trim();
     });
-    montaMonte(caja);
     ['senderismo', 'bici'].forEach(function(act){
       var cab = document.createElement('div');
       cab.className = 'fila-cabecera';
@@ -1150,6 +1149,8 @@
       });
       caja.appendChild(cab); caja.appendChild(fila);
     });
+    // Debajo de las dos filas: primero las rutas (22 dic 2026).
+    montaMonte(caja);
     results.parentNode.insertBefore(caja, results);
     return caja;
   }
