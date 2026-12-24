@@ -9415,7 +9415,7 @@ PAGE_STRINGS['arantzazuaizkorri'].update({
 })
 
 
-# Trabakua – Mendibil por su cara noroeste (24 dic 2026). Los dos textos son del autor.
+# Trabakua – Mendibil, bajada por su cara noroeste (24 dic 2026). Los dos textos son del autor.
 PAGE_STRINGS['mendibilatzetik'] = {
     'alt="Foto ampliada del recorrido de Trabakua Mendibil"': 'alt="Trabakua Mendibilgo ibilbidearen argazki handitua"',
     '<span>Circuito</span></p>': '<span>Zirkuitua</span></p>',
@@ -9459,6 +9459,6 @@ PAGE_STRINGS['mendibilatzetik'] = {
     '<p>Continuamos de frente hasta llegar al cruce por el que hemos pasado anteriormente para subir al Mendibil. Giramos ahora a mano derecha y descendemos hasta la carretera, en Donagarai, desde donde volvemos a subir al alto de Trabakua para finalizar la vuelta.</p>': '<p>Aurrera jarraitzen dugu Mendibilera igotzeko lehen pasatzen garen bidegurutzeraino. Orain eskuinaldetik biratu eta Donagaraiko errepideraino jaisten gara, bertatik Trabakuako gainera igo eta buelta amaitzeko.</p>',
     '<p>8,65 km y +424 m de desnivel hasta la cima del Mendibil, con la vuelta por su cara noroeste.</p>': '<p>8,65 km eta +424 m-ko desnibela Mendibilgo gailurreraino, itzulera ipar-mendebaldeko aurpegitik eginda.</p>',
 }
-TITLES['mendibilatzetik'] = 'Trabakua – Mendibil ipar-mendebaldeko aurpegitik · Oinezko ibilbidea — Herriko ibilbideak'
+TITLES['mendibilatzetik'] = 'Trabakua – Mendibil, jaitsiera ipar-mendebaldeko aurpegitik · Oinezko ibilbidea — Herriko ibilbideak'
 DESCRIPTIONS['mendibilatzetik'] = 'Mendibilera Trabakutik igotzen gara betiko bidetik, baina oraingo honetan bueltako ibilbidea aldatzen dugu. Mendia ipar-mendebaldeko aurpegitik inguratzen dugu eta Aldundiaren pistak aprobetxatzen ditugu zirkularra apur bat luzatzeko.'
-PAGE_STRINGS['mallabia'].update({'Subimos al Mendibil desde Trabakua por el camino de siempre, pero esta vez cambiamos el recorrido de vuelta. Bordeamos el monte por su cara noroeste y aprovechamos las pistas de la Diputación para alargar un poco la circular.': 'Mendibilera Trabakutik igotzen gara betiko bidetik, baina oraingo honetan bueltako ibilbidea aldatzen dugu. Mendia ipar-mendebaldeko aurpegitik inguratzen dugu eta Aldundiaren pistak aprobetxatzen ditugu zirkularra apur bat luzatzeko.', 'Trabakua – Mendibil por su cara noroeste': 'Trabakua – Mendibil ipar-mendebaldeko aurpegitik'})
+PAGE_STRINGS['mallabia'].update({'Subimos al Mendibil desde Trabakua por el camino de siempre, pero esta vez cambiamos el recorrido de vuelta. Bordeamos el monte por su cara noroeste y aprovechamos las pistas de la Diputación para alargar un poco la circular.': 'Mendibilera Trabakutik igotzen gara betiko bidetik, baina oraingo honetan bueltako ibilbidea aldatzen dugu. Mendia ipar-mendebaldeko aurpegitik inguratzen dugu eta Aldundiaren pistak aprobetxatzen ditugu zirkularra apur bat luzatzeko.', 'Trabakua – Mendibil, bajada por su cara noroeste': 'Trabakua – Mendibil, jaitsiera ipar-mendebaldeko aurpegitik'})
