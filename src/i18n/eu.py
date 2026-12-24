@@ -632,16 +632,8 @@ HOME = {
         '<span>Inguruko auzoak, mendiak eta herriak</span>',
     '<h1>Trabakutik<br><em><span class="pie">a pie</span> y <span class="bici">en e-bike</span></em></h1>':
         '<h1>Trabakutik<br><em><span class="pie">oinez</span> eta <span class="bici">e-bikez</span></em></h1>',
-    'Salimos de casa a tejer caminos.':
-        'Etxetik ateratzen gara bideak ehuntzera.',
-    '<summary>Qué hacemos y qué queremos</summary>':
-        '<summary>Zer egiten dugun eta zer nahi dugun</summary>',
-    '<b class="q-pie">Qué hacemos</b>Rutas por los barrios, montes y pueblos del entorno de Mallabia. Vamos tejiendo una telaraña de caminos, senderos y pistas.':
-        '<b class="q-pie">Zer egiten dugu</b>Mallabia inguruko auzoak, mendiak eta herriak zeharkatzen dituzten ibilbideak. Bide, bidezidor eta pisten sare bat ehuntzen ari gara.',
-    '<b class="q-bici">Qué queremos</b>Descubrir nuevos recorridos y enlazar los que ya conocemos.':
-        '<b class="q-bici">Zer nahi dugu</b>Ibilbide berriak ezagutzea eta lehendik ezagutzen ditugunak elkarrekin lotzea.',
-    '<b>Cómo lo contamos</b>Todo documentado sobre el terreno, con datos de verdad, no de folleto.':
-        '<b>Nola kontatzen dugu</b>Dena bertatik bertara dokumentatuta, benetako datuekin, ez liburuxka batekoekin.',
+    'Rutas por los barrios, montes y pueblos del entorno de Mallabia, donde vamos tejiendo una telaraña de caminos, senderos y pistas que nos permite descubrir nuevos recorridos y enlazar los que ya conocemos. Todo documentado sobre el terreno, con datos de verdad, no de folleto.':
+        'Mallabia inguruko auzoak, mendiak eta herriak zeharkatzen dituzten ibilbideak. Bertan bide, bidezidor eta pisten sare bat ehuntzen ari gara, ibilbide berriak ezagutzeko eta lehendik ezagutzen ditugunak elkarrekin lotzeko. Dena bertatik bertara dokumentatuta, benetako datuekin, ez liburuxka batekoekin.',
 
     # readout
 
