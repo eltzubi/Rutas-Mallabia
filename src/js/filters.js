@@ -537,6 +537,17 @@
         nube(nubesHechas[0], 3, -h * 0.23, h * 0.92, (noche ? 0.26 : 0.85) * f, 1.75);
         nube(nubesHechas[1], 8, -h * 0.04, h * 0.65, (noche ? 0.22 : 0.58) * f, 1.25);
       }
+      /* Al atardecer, los cielos grises salian casi como a mediodia: un tono
+         calido hacia el horizonte. Mas suave cuanto mas tapa; en cubierto, el
+         que mas se ve aqui, rebajado porque lo pidio el autor. */
+      if (luz === 'dusk' && !despejado && !nubes){
+        var fuerza = tormenta ? 0.45 : lluvia ? 0.65 : llovizna ? 0.75 : niebla || nieve ? 1 : 0.6;
+        var cal = cx.createLinearGradient(0, 0, 0, h * 0.62);
+        cal.addColorStop(0, 'rgba(88,62,112,' + 0.22 * fuerza + ')');
+        cal.addColorStop(0.6, 'rgba(196,112,110,' + 0.34 * fuerza + ')');
+        cal.addColorStop(1, 'rgba(244,156,82,' + 0.55 * fuerza + ')');
+        cx.fillStyle = cal; cx.fillRect(0, 0, w, h);
+      }
       if (lluvia || llovizna){
         var q = cx.createLinearGradient(0, 0, 0, h);
         q.addColorStop(0, luz === 'night' ? '#0007' : '#16263835'); q.addColorStop(1, '#0000');
