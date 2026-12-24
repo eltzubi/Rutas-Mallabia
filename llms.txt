@@ -8,7 +8,7 @@ Idiomas: cada página existe en castellano (`nombre.html`) y en euskera (`nombre
 
 ## Rutas
 
-- [Trabakua Mendibil · vuelta por el noroeste](https://trabakutik.com/mendibilatzetik.html): 8,65 km, desnivel +424 m, dificultad fácil, Senderismo
+- [Trabakua – Mendibil por su cara noroeste](https://trabakutik.com/mendibilatzetik.html): 8,65 km, desnivel +424 m, dificultad fácil, Senderismo
 - [Arantzazu – Aratz – Aizkorri – Aketegi](https://trabakutik.com/arantzazuaizkorri.html): 34,40 km, desnivel +2.140 m, dificultad difícil, Senderismo
 - [Urkiola – Urkiolamendi – Anboto – Orixol – Oleta](https://trabakutik.com/urkiolaanboto.html): 20,81 km, desnivel +1.330 m, dificultad difícil, Senderismo
 - [Trabakua – Barinaga – Asta – Barandiku](https://trabakutik.com/astabarandiku.html): 15,13 km, desnivel +713 m, dificultad media, E-bike
