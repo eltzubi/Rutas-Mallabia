@@ -537,16 +537,19 @@
         nube(nubesHechas[0], 3, -h * 0.23, h * 0.92, (noche ? 0.26 : 0.85) * f, 1.75);
         nube(nubesHechas[1], 8, -h * 0.04, h * 0.65, (noche ? 0.22 : 0.58) * f, 1.25);
       }
-      /* Al atardecer, los cielos grises salian casi como a mediodia: un tono
-         calido hacia el horizonte. Mas suave cuanto mas tapa; en cubierto, el
-         que mas se ve aqui, rebajado porque lo pidio el autor. */
-      if (luz === 'dusk' && !despejado && !nubes){
-        var fuerza = tormenta ? 0.45 : lluvia ? 0.65 : llovizna ? 0.75 : niebla || nieve ? 1 : 0.6;
-        var cal = cx.createLinearGradient(0, 0, 0, h * 0.62);
-        cal.addColorStop(0, 'rgba(88,62,112,' + 0.22 * fuerza + ')');
-        cal.addColorStop(0.6, 'rgba(196,112,110,' + 0.34 * fuerza + ')');
-        cal.addColorStop(1, 'rgba(244,156,82,' + 0.55 * fuerza + ')');
-        cx.fillStyle = cal; cx.fillRect(0, 0, w, h);
+      /* El cielo llega al horizonte con el color de los montes lejanos (la
+         bruma), para que no se corte contra la foto del terreno; al atardecer,
+         un toque calido muy leve. Solo se pinta el cielo. */
+      var bruma = luz === 'night' ? [44,62,88] : luz === 'dusk' ? [200,196,200] : [190,210,218];
+      var peso = luz === 'night' ? 0.7 : tormenta ? 0.6 : 0.92;
+      var hz = cx.createLinearGradient(0, h * 0.10, 0, h * 0.46);
+      [[0,0],[0.35,0.18],[0.65,0.52],[0.85,0.82],[1,1]].forEach(function(p){
+        hz.addColorStop(p[0], 'rgba(' + bruma + ',' + p[1] * peso + ')'); });
+      cx.fillStyle = hz; cx.fillRect(0, h * 0.10, w, h * 0.90);
+      if (luz === 'dusk'){
+        var ca = cx.createLinearGradient(0, h * 0.14, 0, h * 0.46);
+        ca.addColorStop(0, 'rgba(236,170,130,0)'); ca.addColorStop(0.7, 'rgba(236,178,134,.22)'); ca.addColorStop(1, 'rgba(236,190,150,.08)');
+        cx.fillStyle = ca; cx.fillRect(0, h * 0.14, w, h * 0.32);
       }
       if (lluvia || llovizna){
         var q = cx.createLinearGradient(0, 0, 0, h);
