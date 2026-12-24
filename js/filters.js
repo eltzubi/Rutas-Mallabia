@@ -736,7 +736,6 @@
          pintado en la propia imagen (el autor lo prefirio al dibujado). El
          resto del tiempo, el cielo animado. */
       function ficheroDe(tipo){
-        if (tipo === 'topo') return 'topo2';
         var t = bloque.dataset.tiempo;
         return tipo === 'natural' && bloque.dataset.fase === 'dia' && (t === 'despejado' || t === 'nubes') ? 'natural-nubes' : tipo;
       }
