@@ -571,15 +571,16 @@
     var visible = true, raf = 0, ultimo = 0;
     function anima(ts){
       raf = 0;
-      if (quieto || !visible || document.hidden) return;
+      if (quieto || !visible || document.hidden || cielo.dataset.fijo) return;
       if (!ultimo) ultimo = ts;
       if (ts - ultimo >= 32){ t += Math.min(0.075, (ts - ultimo) / 1000); ultimo = ts; pinta(); }
       raf = requestAnimationFrame(anima);
     }
-    function arranca(){ if (!raf && !quieto && visible && !document.hidden){ ultimo = 0; raf = requestAnimationFrame(anima); } }
+    function arranca(){ if (!raf && !quieto && visible && !document.hidden && !cielo.dataset.fijo){ ultimo = 0; raf = requestAnimationFrame(anima); } }
     function para(){ if (raf) cancelAnimationFrame(raf); raf = 0; ultimo = 0; }
     if (cielo.__paraCielo) cielo.__paraCielo();
     cielo.__paraCielo = para;
+    cielo.__arrancaCielo = arranca;
     document.addEventListener('visibilitychange', function(){ if (document.hidden) para(); else arranca(); });
     if ('IntersectionObserver' in window){
       new IntersectionObserver(function(es){ visible = es[0].isIntersecting; if (visible) arranca(); else para(); }).observe(cielo);
@@ -631,8 +632,10 @@
     var ek = ['iparraldera', 'ipar-ekialdera', 'ekialdera', 'hego-ekialdera', 'hegoaldera', 'hego-mendebaldera', 'mendebaldera', 'ipar-mendebaldera'];
     return (eu ? ek : es)[Math.round(b / 45) % 8];
   }
-  /* La vista de 360 grados desde 200 m por encima de Trabakua: el relieve
-     de verdad (data/vista-trabakua.json, de scripts/make_vistas.py con un
+  /* La vista de 360 grados desde 200 m por encima de Trabakua. Las imágenes
+     cilíndricas usan la misma escala en ambos ejes. Mientras se descargan,
+     o si no hay cobertura, sigue el dibujo de las franjas de relieve
+     (data/vista-trabakua.json, de scripts/make_vistas.py con un
      modelo de elevacion), en 24 franjas de distancia que se dibujan de la mas
      lejana a la mas cercana, cada vez mas tapadas por la bruma. En alto, el
      doble que en la realidad: a escala, en un movil, el horizonte seria una
@@ -683,7 +686,9 @@
     bloque.className = 'monte'; bloque.hidden = true;
     bloque.innerHTML = '<div class="fila-cabecera monte-cabecera"><p class="fila-titulo" role="heading" aria-level="2"></p>' +
       '<span class="monte-sol"></span></div>' +
-      '<div class="monte-cielo"><canvas class="monte-paisaje" aria-hidden="true"></canvas><canvas class="monte-marcas"></canvas></div>' +
+      '<div class="monte-cielo"><canvas class="monte-paisaje" aria-hidden="true"></canvas><canvas class="monte-marcas"></canvas>' +
+      '<label class="monte-estilo" hidden><span aria-hidden="true"></span><select></select></label>' +
+      '<span class="monte-aviso" role="status"></span></div>' +
       '<div class="monte-ficha"><div class="monte-fila"><p class="monte-nombre"><b></b> <span></span></p>' +
       '<span class="monte-flechas"><button type="button" class="monte-ant"></button><button type="button" class="monte-sig"></button></span></div>' +
       '<p class="monte-cuenta"></p><ul class="monte-rutas"></ul>' +
@@ -705,6 +710,58 @@
       cimas.forEach(function(c){ porNombre[c.n] = c; });
       var cielo = bloque.querySelector('.monte-cielo');
       var paisaje = bloque.querySelector('.monte-paisaje'), marcas = bloque.querySelector('.monte-marcas');
+      var selector = cielo.querySelector('.monte-estilo'), estilos = selector.querySelector('select');
+      var rotulo = selector.querySelector('span'), aviso = cielo.querySelector('.monte-aviso');
+      var modos = eu ? { natural: 'Naturala', tarde: 'Ilunabarra', topo: 'Topografikoa' }
+                     : { natural: 'Natural', tarde: 'Atardecer', topo: 'Topográfico' };
+      estilos.setAttribute('aria-label', eu ? 'Ikuspegiaren estiloa' : 'Estilo del paisaje');
+      Object.keys(modos).forEach(function(k){ estilos.add(new Option(modos[k], k)); });
+      var imagen = null, modo = '', pendiente = null, quitaAviso;
+      function cargaPaisaje(){
+        // Una sola descarga por elección. Nunca dejar que una respuesta
+        // tardía sustituya la vista que se acaba de escoger.
+        var tipo = estilos.value;
+        var foto = pendiente = new Image();
+        selector.setAttribute('aria-busy', 'true');
+        rotulo.textContent = modos[tipo];
+        aviso.textContent = '';
+        foto.onload = function(){
+          if (pendiente !== foto) return;
+          imagen = foto; modo = tipo;
+          selector.removeAttribute('aria-busy');
+          if (tipo === 'natural'){
+            delete cielo.dataset.fijo;
+            if (cielo.__arrancaCielo) cielo.__arrancaCielo();
+          } else {
+            cielo.dataset.fijo = tipo;
+            if (cielo.__paraCielo) cielo.__paraCielo();
+          }
+          dibuja();
+        };
+        foto.onerror = function(){
+          if (pendiente !== foto) return;
+          selector.removeAttribute('aria-busy');
+          estilos.value = modo;
+          rotulo.textContent = modos[modo] || (eu ? 'Marrazkia' : 'Dibujo');
+          aviso.textContent = eu ? 'Ezin izan da kargatu' : 'No se pudo cargar';
+          clearTimeout(quitaAviso);
+          quitaAviso = setTimeout(function(){ aviso.textContent = ''; }, 3000);
+        };
+        foto.src = 'img/trabakua-360-' + tipo + '.webp';
+      }
+      estilos.addEventListener('change', cargaPaisaje);
+      function iniciaPaisajes(){
+        selector.hidden = false;
+        estilos.value = 'natural';
+        rotulo.textContent = modos.natural;
+        if (!('IntersectionObserver' in window)){ cargaPaisaje(); return; }
+        var cerca = new IntersectionObserver(function(entradas){
+          if (!entradas[0].isIntersecting) return;
+          cerca.disconnect();
+          if (!pendiente) cargaPaisaje();
+        }, { rootMargin: '200px' });
+        cerca.observe(cielo);
+      }
       marcas.setAttribute('role', 'img');
       var W = 0, H = 0, PPG = 5.6, s = null, objetivos = [], anim = 0;
       var quieto = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -715,7 +772,17 @@
       function dif(a, b){ return ((((a - b) % 360) + 540) % 360) - 180; }
       function vuelta(r){ return ((r % 360) + 360) % 360; }
       function X(b){ return W / 2 + dif(b, monte.centro) * PPG; }
-      function Y(v, a){ return 88 + (topeEn(v, monte.centro) - a) * PPG * VISTA_ALTO; }
+      var horizonte;
+      function Y(a){ return horizonte - a * PPG * (imagen ? 1 : VISTA_ALTO); }
+      // 360° en horizontal, de +32° a -40° en vertical. Al cruzar el norte
+      // se unen el final y el principio de la misma imagen sin mover las marcas.
+      function pintaPaisaje(cx){
+        var escala = imagen.naturalWidth / 360, ancho = W / PPG;
+        var x = vuelta(monte.centro - ancho / 2), y = 32 - horizonte / PPG;
+        var tramo = Math.min(360 - x, ancho), corte = Math.round(tramo * PPG);
+        if (corte > 0) cx.drawImage(imagen, x * escala, y * escala, tramo * escala, H / PPG * escala, 0, 0, corte, H);
+        if (corte < W) cx.drawImage(imagen, 0, y * escala, (ancho - tramo) * escala, H / PPG * escala, corte, 0, W - corte, H);
+      }
       function topeEn(v, rumbo){
         var p = ((rumbo % 360) + 360) % 360 / v.paso, i0 = Math.floor(p) % v.topes.length, i1 = (i0 + 1) % v.topes.length;
         return v.topes[i0] + (v.topes[i1] - v.topes[i0]) * (p - Math.floor(p));
@@ -724,7 +791,7 @@
       function lienzos(){
         var r = cielo.getBoundingClientRect(), ratio = Math.min(window.devicePixelRatio || 1, 2);
         W = Math.round(r.width); H = Math.round(r.height);
-        PPG = W < 560 ? W / 70 : W / 100;
+        PPG = Math.max(H / 72, W < 560 ? W / 70 : W / 100);
         [paisaje, marcas].forEach(function(c){
           c.width = Math.round(W * ratio); c.height = Math.round(H * ratio);
           c.getContext('2d').setTransform(ratio, 0, 0, ratio, 0, 0);
@@ -754,6 +821,10 @@
               for (j = -suave; j <= suave; j++) suma += local[(i + j + n) % n];
               topes.push(suma / (2 * suave + 1));
             }
+            d.c.forEach(function(c){
+              // El modelo de 30 m redondea las cumbres más afiladas.
+              c.marca = Math.min(c.a, arriba[Math.round(c.b / d.paso) % n]);
+            });
             return { paso: d.paso, f: f, topes: topes, c: d.c, h: d.h };
           });
       }
@@ -785,6 +856,39 @@
         }
         cx.fill();
       }
+      function pintaFranjas(cx, v, luzde, gris, nieve, fase){
+        var n = v.f.length, cols = v.f[0].length, paso = v.paso;
+        var bruma = gris ? 0.95 : 0.85;
+        var mes = new Date().getMonth(), fuerzaValle = VALLE_FUERZA[nieve ? 'nieve' : gris && fase === 'dia' ? 'gris' : fase] || 1;
+        for (var k = n - 1; k >= 0; k--){
+          var fila = v.f[k], t = k / (n - 1);
+          cx.beginPath(); cx.moveTo(0, H);
+          for (var x = 0; x <= W; x += 1){
+            var az = (((monte.centro + (x - W / 2) / PPG) % 360) + 360) % 360, p = az / paso;
+            var i0 = Math.floor(p) % cols, i1 = (i0 + 1) % cols, fr = p - Math.floor(p);
+            cx.lineTo(x, Y(fila[i0] + (fila[i1] - fila[i0]) * fr));
+          }
+          cx.lineTo(W, H); cx.closePath();
+          // de la cresta (el color de la luz) a la parte baja (el de la estacion), en 65 px bajo la cumbre
+          var tope = H;
+          for (var xx = 0; xx <= W; xx += 8){
+            var az2 = (((monte.centro + (xx - W / 2) / PPG) % 360) + 360) % 360;
+            tope = Math.min(tope, Y(fila[Math.floor(az2 / paso) % cols]));
+          }
+          var lejos = bruma * Math.pow(t, 0.8);
+          var valle = mezclaRgb(mezclaRgb(luzde.cerca, colorValle(mes, k), fuerzaValle), luzde.cerca, Math.min(1, t * 1.1));
+          var ladera = cx.createLinearGradient(0, tope, 0, Math.min(H, tope + 65));
+          ladera.addColorStop(0, mezcla(luzde.cerca, luzde.bruma, lejos));
+          ladera.addColorStop(1, mezcla(valle, luzde.bruma, lejos));
+          cx.fillStyle = ladera;
+          cx.fill();
+          // la cresta, marcada en las lejanas y apenas en las de cerca
+          cx.globalAlpha = 0.35 + 0.65 * t;
+          cx.strokeStyle = luzde.cresta; cx.lineWidth = 1; cx.stroke();
+          cx.globalAlpha = 1;
+        }
+        bosque(cx, 1, luzde, fuerzaValle); bosque(cx, 0, luzde, fuerzaValle);
+      }
       function dibuja(){
         if (!W || !H || !monte) return;
         var cx = paisaje.getContext('2d'), mx = marcas.getContext('2d');
@@ -795,9 +899,12 @@
         var luzde = VISTA_LUZ[nieve ? 'nieve' : gris && fase === 'dia' ? 'gris' : fase];
         objetivos = [];
         if (v){
+          var topeLocal = topeEn(v, monte.centro);
+          horizonte = imagen ? Math.min(32 * PPG, Math.max(H - 40 * PPG, 99 + topeLocal * PPG))
+                            : 88 + topeLocal * PPG * VISTA_ALTO;
           // el sol, a su altura de verdad: al ponerse se esconde tras las crestas
-          if (s && s.alt > -2 && !gris && !nieve){
-            var sx = X(s.az), sy = Math.max(46, Y(v, s.alt));
+          if (!cielo.dataset.fijo && s && s.alt > -2 && !gris && !nieve){
+            var sx = X(s.az), sy = Math.max(46, Y(s.alt));
             if (sx > -60 && sx < W + 60){
               var halo = cx.createRadialGradient(sx, sy, 2, sx, sy, 55);
               halo.addColorStop(0, 'rgba(255,240,200,.9)'); halo.addColorStop(0.25, 'rgba(253,230,138,.35)'); halo.addColorStop(1, 'rgba(253,230,138,0)');
@@ -805,37 +912,8 @@
               cx.fillStyle = '#fff7d6'; cx.beginPath(); cx.arc(sx, sy, 8, 0, Math.PI * 2); cx.fill();
             }
           }
-          var n = v.f.length, cols = v.f[0].length, paso = v.paso;
-          var bruma = gris ? 0.95 : 0.85;
-          var mes = new Date().getMonth(), fuerzaValle = VALLE_FUERZA[nieve ? 'nieve' : gris && fase === 'dia' ? 'gris' : fase] || 1;
-          for (var k = n - 1; k >= 0; k--){
-            var fila = v.f[k], t = k / (n - 1);
-            cx.beginPath(); cx.moveTo(0, H);
-            for (var x = 0; x <= W; x += 1){
-              var az = (((monte.centro + (x - W / 2) / PPG) % 360) + 360) % 360, p = az / paso;
-              var i0 = Math.floor(p) % cols, i1 = (i0 + 1) % cols, fr = p - Math.floor(p);
-              cx.lineTo(x, Y(v, fila[i0] + (fila[i1] - fila[i0]) * fr));
-            }
-            cx.lineTo(W, H); cx.closePath();
-            // de la cresta (el color de la luz) a la parte baja (el de la estacion), en 65 px bajo la cumbre
-            var tope = H;
-            for (var xx = 0; xx <= W; xx += 8){
-              var az2 = (((monte.centro + (xx - W / 2) / PPG) % 360) + 360) % 360;
-              tope = Math.min(tope, Y(v, fila[Math.floor(az2 / paso) % cols]));
-            }
-            var lejos = bruma * Math.pow(t, 0.8);
-            var valle = mezclaRgb(mezclaRgb(luzde.cerca, colorValle(mes, k), fuerzaValle), luzde.cerca, Math.min(1, t * 1.1));
-            var ladera = cx.createLinearGradient(0, tope, 0, Math.min(H, tope + 65));
-            ladera.addColorStop(0, mezcla(luzde.cerca, luzde.bruma, lejos));
-            ladera.addColorStop(1, mezcla(valle, luzde.bruma, lejos));
-            cx.fillStyle = ladera;
-            cx.fill();
-            // la cresta, marcada en las lejanas y apenas en las de cerca
-            cx.globalAlpha = 0.35 + 0.65 * t;
-            cx.strokeStyle = luzde.cresta; cx.lineWidth = 1; cx.stroke();
-            cx.globalAlpha = 1;
-          }
-          bosque(cx, 1, luzde, fuerzaValle); bosque(cx, 0, luzde, fuerzaValle);
+          if (imagen) pintaPaisaje(cx);
+          else pintaFranjas(cx, v, luzde, gris, nieve, fase);
           // Las cimas de las fichas: primero los puntos; despues, en cuatro
           // alturas, los nombres que caben sin pisarse (la elegida y luego las
           // mas altas): el resto se queda en punto, que tambien se toca.
@@ -844,16 +922,20 @@
             .sort(function(a, b){ return (porNombre[b.n] === sel) - (porNombre[a.n] === sel) || porNombre[b.n].e - porNombre[a.n].e; });
           var puntos = [];
           lista.forEach(function(m){
-            var c = porNombre[m.n], x = X(m.b), y = Y(v, m.a);
+            var c = porNombre[m.n], x = X(m.b), y = Y(imagen ? m.marca : m.a);
             if (x < 6 || x > W - 6) return;
             mx.beginPath(); mx.arc(x, y, c === sel ? 4.5 : 2.5, 0, Math.PI * 2);
             if (m.o){ mx.strokeStyle = c === sel ? '#fde68a' : 'rgba(255,255,255,.55)'; mx.lineWidth = 1.2; mx.stroke(); }
-            else { mx.fillStyle = c.off ? 'rgba(255,255,255,.35)' : c === sel ? '#fde68a' : '#fff'; mx.fill(); }
+            else {
+              mx.fillStyle = c.off ? 'rgba(255,255,255,.35)' : c === sel ? '#fde68a' : '#fff';
+              mx.fill();
+              if (!c.off){ mx.strokeStyle = 'rgba(7,19,32,.8)'; mx.lineWidth = 1; mx.stroke(); }
+            }
             if (!c.off) puntos.push({ x: x, y: y, arriba: y - 10, ancho: 16, alto: 0, c: c });
           });
           mx.textAlign = 'center';
           lista.forEach(function(m){
-            var c = porNombre[m.n], x = X(m.b), y = Y(v, m.a), elegida = c === sel;
+            var c = porNombre[m.n], x = X(m.b), y = Y(imagen ? m.marca : m.a), elegida = c === sel;
             if (c.off || (m.o && !elegida)) return;
             mx.font = elegida ? '700 13px Karla,sans-serif' : '700 11px Karla,sans-serif';
             var texto = m.n + (m.o ? (eu ? ' (ezkutuan)' : ' (no se ve)') : ' ' +
@@ -883,7 +965,7 @@
           objetivos = objetivos.concat(puntos);
           // donde estas
           mx.textAlign = 'left'; mx.font = '700 12px Karla,sans-serif';
-          var aqui = eu ? 'Trabakuatik 200 m gorago ikusita' : 'Vista desde 200 m sobre Trabakua';
+          var aqui = eu ? 'Trabakuatik 200 m gora' : '200 m sobre Trabakua';
           mx.fillStyle = 'rgba(9,25,40,.6)';
           mx.fillRect(0, H - 24, mx.measureText(aqui).width + 20, 24);
           mx.fillStyle = '#fde68a'; mx.fillText(aqui, 10, H - 8);
@@ -896,7 +978,7 @@
           var gx = X(d0), gd = ((d0 % 360) + 360) % 360;
           mx.fillStyle = 'rgba(255,255,255,.7)';
           mx.fillRect(Math.round(gx), 0, 1, gd % 10 === 0 ? 10 : gd % 5 === 0 ? 6 : 3);
-          if (gd % 10 === 0 && Math.abs(gx - W / 2) > 70){
+          if (gd % 10 === 0 && gx > 15 && gx < W - 15 && Math.abs(gx - W / 2) > 80){
             mx.fillStyle = gd % 90 === 0 ? '#fff' : 'rgba(255,255,255,.62)';
             mx.font = gd % 90 === 0 ? '800 13px Karla,sans-serif' : '600 11px "IBM Plex Mono",monospace';
             mx.fillText(gd % 90 === 0 ? card[gd / 90] : gd + '°', gx, 25);
@@ -986,6 +1068,7 @@
       // vista gira hasta ella; las flechas pasan al monte de al lado.
       var abajo = null;
       cielo.addEventListener('pointerdown', function(ev){
+        if (selector.contains(ev.target)) return;
         abajo = { x: ev.clientX, y: ev.clientY, centro: monte.centro, movido: false };
         if (anim){ cancelAnimationFrame(anim); anim = 0; }
       });
@@ -1020,6 +1103,7 @@
       eligeMonte(alta);
       cargaVista().then(function(v){
         monte.vista = v;
+        iniciaPaisajes();
         if (monte.elegida){ var m = marcaDe(monte.elegida); monte.centro = m ? m.b : monte.elegida.b; }
         textoSol();
         dibuja();

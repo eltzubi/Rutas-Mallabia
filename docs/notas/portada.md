@@ -358,3 +358,18 @@ nombre. El autor propuso «un 360 desde Trabakua», y es lo que hay ahora, con e
   relieve. Ahora `dif()` normaliza antes y el centro se guarda siempre entre 0 y 360. Medido: con el
   dedo, 29 de 40 vistas sin nombres antes; 0 después.
 - «Elige un monte» lleva dos franjas de pinos en primer plano (21 dic 2026, el autor lo pidió sobre una muestra ilustrada). Son decorado, no terreno medido; van atadas al rumbo y tienen claros de prado. Código: `bosque()` en `src/js/filters.js`.
+
+## «Elige un monte» · tres vistas con un solo selector (24 diciembre 2026)
+
+- En la esquina inferior derecha de la panorámica hay un selector nativo. Conserva los 236 px de alto,
+  el rumbo, la cima elegida, el esfuerzo y la ficha al cambiar de estilo. El área táctil mide 44 px de alto.
+- Natural (inicial) deja el cielo transparente para conservar el sol, las nubes y la precipitación.
+  Atardecer simula luz de poniente. Topográfico dibuja curvas cada 25 m, resaltadas cada 100 m.
+  En estos dos estilos se detiene la animación del cielo. El parte de la cabecera se mantiene.
+- Los tres WebP de `img/trabakua-360-*.webp` son panorámicas cilíndricas a 14 píxeles por grado.
+  El norte está en ambos bordes, y la vertical va de +32° a −40°. Punto de vista, rumbos y corrección
+  de la curvatura como en `make_vistas.py`, sin duplicar la altura. Se proyectan las ortofotos de 2025
+  de Eusko Jaurlaritza / Gobierno Vasco. geoEuskadi sobre el modelo de elevación de Terrain Tiles.
+  Las imágenes se sirven desde la propia web. Si cambia el punto de vista habrá que regenerarlas.
+- La primera imagen se pide al acercarse a la panorámica y las otras al elegirlas. Mientras tanto se
+  dibujan las franjas y los pinos de antes. Si falla la descarga se sigue viendo el último paisaje disponible.
