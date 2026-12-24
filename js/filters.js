@@ -607,6 +607,7 @@
     function pon(tipo, temp){
       bloque.dataset.tiempo = tipo;
       try { cieloAnimado(bloque, tipo); } catch (e) { /* sin canvas: el cielo de la hora */ }
+      if (bloque.__revisaPaisaje) bloque.__revisaPaisaje();
       if (bloque.__repinta) bloque.__repinta();
       var linea = bloque.querySelector('.monte-ahora');
       if (!linea){
@@ -731,11 +732,28 @@
       estilos.setAttribute('aria-label', eu ? 'Ikuspegiaren estiloa' : 'Estilo del paisaje');
       Object.keys(modos).forEach(function(k){ estilos.add(new Option(modos[k], k)); });
       var imagen = null, modo = '', pendiente = null, quitaAviso;
+      /* De dia, despejado o con algunas nubes, la vista natural lleva el cielo
+         pintado en la propia imagen (el autor lo prefirio al dibujado). El
+         resto del tiempo, el cielo animado. */
+      function ficheroDe(tipo){
+        if (tipo === 'topo') return 'topo2';
+        var t = bloque.dataset.tiempo;
+        return tipo === 'natural' && bloque.dataset.fase === 'dia' && (t === 'despejado' || t === 'nubes') ? 'natural-nubes' : tipo;
+      }
+      function cabeceraPintada(){
+        if (imagen && imagen.__fichero === 'natural-nubes')
+          bloque.querySelector('.monte-cabecera').style.background = '#4e7fb4';
+      }
+      bloque.__revisaPaisaje = function(){
+        if (pendiente && pendiente.__fichero !== ficheroDe(estilos.value)) cargaPaisaje();
+        else cabeceraPintada();
+      };
       function cargaPaisaje(){
         // Una sola descarga por elección. Nunca dejar que una respuesta
         // tardía sustituya la vista que se acaba de escoger.
         var tipo = estilos.value;
         var foto = pendiente = new Image();
+        foto.__fichero = ficheroDe(tipo);
         selector.setAttribute('aria-busy', 'true');
         rotulo.textContent = modos[tipo];
         aviso.textContent = '';
@@ -750,6 +768,7 @@
             cielo.dataset.fijo = tipo;
             if (cielo.__paraCielo) cielo.__paraCielo();
           }
+          cabeceraPintada();
           dibuja();
         };
         foto.onerror = function(){
@@ -761,7 +780,7 @@
           clearTimeout(quitaAviso);
           quitaAviso = setTimeout(function(){ aviso.textContent = ''; }, 3000);
         };
-        foto.src = 'img/trabakua-360-' + tipo + '.webp';
+        foto.src = 'img/trabakua-360-' + foto.__fichero + '.webp';
       }
       estilos.addEventListener('change', cargaPaisaje);
       function iniciaPaisajes(){
@@ -1060,6 +1079,7 @@
           try { cieloAnimado(bloque, bloque.dataset.tiempo); } catch (e) {}
         }
         cieloConTiempo(bloque, datos.lat, datos.lon);
+        if (bloque.__revisaPaisaje) bloque.__revisaPaisaje();
         dibuja();
       }
       monte = { bloque: bloque, cimas: cimas, elegida: null, abierta: false, centro: 0, vista: null, dibuja: dibuja, mira: mira };
