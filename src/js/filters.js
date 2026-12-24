@@ -588,6 +588,16 @@
     else window.addEventListener('resize', medida);
     medida(); arranca();
   }
+  /* El «cubierto» de Open-Meteo cuenta toda la nube, tambien las altas y finas
+     (cirros), que dejan el cielo claro. Para lo que se ve pesan las bajas y las
+     medias; las altas, poco. Solo para los codigos de nubes (0 a 3): niebla,
+     lluvia y demas se quedan como vienen. */
+  function tiempoAhora(c){
+    var capas = [c.cloud_cover_low, c.cloud_cover_mid, c.cloud_cover_high];
+    if (c.weather_code > 3 || !capas.every(function(n){ return typeof n === 'number'; })) return tiempoDeCodigo(c.weather_code);
+    var tapa = Math.max(capas[0], capas[1], capas[2] * 0.4);
+    return tapa < 25 ? 'despejado' : tapa < 75 ? 'nubes' : 'cubierto';
+  }
   function cieloConTiempo(bloque, lat, lon){
     function pon(tipo, temp){
       bloque.dataset.tiempo = tipo;
@@ -611,12 +621,12 @@
     } catch (e) {}
     if (navigator.onLine === false || typeof fetch !== 'function') return;
     var url = 'https://api.open-meteo.com/v1/forecast?latitude=' + Number(lat).toFixed(2) +
-      '&longitude=' + Number(lon).toFixed(2) + '&current=weather_code,temperature_2m&timezone=Europe%2FMadrid';
+      '&longitude=' + Number(lon).toFixed(2) + '&current=weather_code,temperature_2m,cloud_cover_low,cloud_cover_mid,cloud_cover_high&timezone=Europe%2FMadrid';
     fetch(url, { mode: 'cors' }).then(function(r){ return r.ok ? r.json() : Promise.reject(r.status); })
       .then(function(d){
         var c = d && d.current;
         if (!c || typeof c.weather_code !== 'number') return;
-        var tipo = tiempoDeCodigo(c.weather_code);
+        var tipo = tiempoAhora(c);
         try { sessionStorage.setItem(clave, JSON.stringify({ t: Date.now(), tipo: tipo, temp: c.temperature_2m })); } catch (e) {}
         pon(tipo, c.temperature_2m);
       })
