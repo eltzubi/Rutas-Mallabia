@@ -1467,7 +1467,7 @@ footer a:hover{ text-decoration:underline; }
      cielo es cielo de dia, de atardecer o de noche, haya tema claro u oscuro. */
   .monte[hidden]{ display:none; }
   .monte{ border-radius:22px; overflow:hidden; background:#0a0f1d; color:#fff; margin:6px 0 4px; }
-  .monte-cabecera{ flex-direction:column; align-items:flex-start; gap:2px; margin:0; padding:16px 16px 0; }
+  .monte-cabecera{ flex-direction:column; align-items:flex-start; gap:2px; margin:0; padding:14px 16px 12px; }
   .monte .fila-titulo{ color:#fff; }
   .monte-sol{ font:500 12px 'IBM Plex Mono',monospace; color:#fde68a; }
   .monte-cielo{ background:linear-gradient(180deg,#1d4ed8 0%,#60a5fa 55%,#bfdbfe 80%); }
