@@ -10,11 +10,11 @@ Idiomas: cada página existe en castellano (`nombre.html`) y en euskera (`nombre
 
 - [Trabakua – DH Bide – Ermua – Lixibaeta – Arandomendi – Asuntza](https://trabakutik.com/dhbide.html): 19,58 km, desnivel +864 m, dificultad media, E-bike
 - [Trabakua – Mendibil, bajada por su cara noroeste](https://trabakutik.com/mendibilatzetik.html): 8,65 km, desnivel +424 m, dificultad fácil, Senderismo
-- [Arantzazu – Aratz – Aizkorri – Aketegi](https://trabakutik.com/arantzazuaizkorri.html): 34,40 km, desnivel +2.140 m, dificultad difícil, Senderismo
-- [Urkiola – Urkiolamendi – Anboto – Orixol – Oleta](https://trabakutik.com/urkiolaanboto.html): 20,81 km, desnivel +1.330 m, dificultad difícil, Senderismo
 - [Trabakua – Barinaga – Asta – Barandiku](https://trabakutik.com/astabarandiku.html): 15,13 km, desnivel +713 m, dificultad media, E-bike
-- [Trabakua – Astarloko Atxa](https://trabakutik.com/trabakuaastarlokoatxa.html): 11,58 km, desnivel +400 m, dificultad fácil, Senderismo
+- [Arantzazu – Aratz – Aizkorri – Aketegi](https://trabakutik.com/arantzazuaizkorri.html): 34,40 km, desnivel +2.140 m, dificultad difícil, Senderismo
 - [Trabakua – Bajada directa a Barinaga – Iturreta](https://trabakutik.com/barinagazuzen.html): 19,40 km, desnivel +787 m, dificultad media, E-bike
+- [Urkiola – Urkiolamendi – Anboto – Orixol – Oleta](https://trabakutik.com/urkiolaanboto.html): 20,81 km, desnivel +1.330 m, dificultad difícil, Senderismo
+- [Trabakua – Astarloko Atxa](https://trabakutik.com/trabakuaastarlokoatxa.html): 11,58 km, desnivel +400 m, dificultad fácil, Senderismo
 - [Trabakua, cascadas de Gerea, hayedo de Iturzuri y bajada nueva a Gerea](https://trabakutik.com/gereaiturzuri.html): 9,66 km, desnivel +516 m, dificultad media, Senderismo
 - [Trabakua – Zengotitagane – Askako – Garai – Matiena](https://trabakutik.com/garaimatiena.html): 31,01 km, desnivel +1.143 m, dificultad media, E-bike
 - [Trabakua – Zengotitagane – Hayedo de Iturzuri – Bajada a Gerea y más (e-bike)](https://trabakutik.com/gereaiturzuriebike.html): 18,19 km, desnivel +794 m, dificultad media, E-bike
