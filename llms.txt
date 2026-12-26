@@ -2,12 +2,13 @@
 
 > Rutas de senderismo y BTT por los barrios, montes y pueblos de Mallabia (Bizkaia) y el Duranguesado. Documentadas sobre el terreno por su autor, con tracks GPX reales, fotos propias y datos verificados — no generadas ni copiadas de un folleto. Sitio bilingüe (castellano / euskera).
 
-Casi todas las rutas salen (o pasan) por Trabakua, el puerto/collado que hace de punto de encuentro de la red de senderos, a 5,7 km del pueblo de Mallabia. Cada ficha de ruta incluye: distancia y desnivel reales medidos sobre el track (no estimados), perfil de elevación, waypoints numerados con nombre y ubicación, fotos propias del recorrido, un track GPX descargable y un mapa interactivo. La portada permite filtrar las 85 rutas por actividad (a pie / en bici), distancia y dificultad.
+Casi todas las rutas salen (o pasan) por Trabakua, el puerto/collado que hace de punto de encuentro de la red de senderos, a 5,7 km del pueblo de Mallabia. Cada ficha de ruta incluye: distancia y desnivel reales medidos sobre el track (no estimados), perfil de elevación, waypoints numerados con nombre y ubicación, fotos propias del recorrido, un track GPX descargable y un mapa interactivo. La portada permite filtrar las 86 rutas por actividad (a pie / en bici), distancia y dificultad.
 
 Idiomas: cada página existe en castellano (`nombre.html`) y en euskera (`nombre.eu.html`), generada automáticamente a partir de la versión en castellano — el contenido es equivalente en ambos idiomas.
 
 ## Rutas
 
+- [Trabakua – DH Bide – Ermua – Lixibaeta – Arandomendi – Asuntza](https://trabakutik.com/dhbide.html): 19,58 km, desnivel +864 m, dificultad media, E-bike
 - [Trabakua – Mendibil, bajada por su cara noroeste](https://trabakutik.com/mendibilatzetik.html): 8,65 km, desnivel +424 m, dificultad fácil, Senderismo
 - [Arantzazu – Aratz – Aizkorri – Aketegi](https://trabakutik.com/arantzazuaizkorri.html): 34,40 km, desnivel +2.140 m, dificultad difícil, Senderismo
 - [Urkiola – Urkiolamendi – Anboto – Orixol – Oleta](https://trabakutik.com/urkiolaanboto.html): 20,81 km, desnivel +1.330 m, dificultad difícil, Senderismo

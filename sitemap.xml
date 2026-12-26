@@ -2,6 +2,16 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
+    <loc>https://trabakutik.com/dhbide.html</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://trabakutik.com/dhbide.html"/>
+    <xhtml:link rel="alternate" hreflang="eu" href="https://trabakutik.com/dhbide.eu.html"/>
+  </url>
+  <url>
+    <loc>https://trabakutik.com/dhbide.eu.html</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://trabakutik.com/dhbide.html"/>
+    <xhtml:link rel="alternate" hreflang="eu" href="https://trabakutik.com/dhbide.eu.html"/>
+  </url>
+  <url>
     <loc>https://trabakutik.com/mendibilatzetik.html</loc>
     <lastmod>2026-12-24</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://trabakutik.com/mendibilatzetik.html"/>
