@@ -613,6 +613,143 @@ def cmd_mio(a):
     return 0
 
 
+def cmd_monte(a):
+    """«Guardar para el monte» guarda de verdad, y publicar no lo borra.
+
+    El 26 de diciembre de 2026 el boton decia «Listas para el monte» habiendo
+    guardado solo el HTML: sin red, la ficha salia sin trazado y sin GPX. Lo
+    decia incluso sin cobertura, porque el service worker contestaba con
+    offline.html y un 200. Y cada publicacion con un css o js cambiado borraba
+    los recorridos guardados. Aqui se corta el servidor de verdad y se publica
+    una version nueva de verdad.
+    """
+    from playwright.sync_api import sync_playwright
+    estado = {"corta": False, "sin": None, "nueva": False}
+
+    class Mano(http.server.SimpleHTTPRequestHandler):
+        def __init__(self, *x, **k):
+            super().__init__(*x, directory=str(RAIZ), **k)
+
+        def log_message(self, *x):
+            pass
+
+        def do_GET(self):
+            ruta = self.path.split("?")[0]
+            if estado["corta"] or (estado["sin"] and ruta.endswith(estado["sin"])):
+                self.close_connection = True
+                self.connection.close()
+                return
+            if ruta == "/sw.js" and estado["nueva"]:
+                cuerpo = re.sub(r'const VERSION = "[^"]+"', 'const VERSION = "otra"',
+                                (RAIZ / "sw.js").read_text(encoding="utf-8")).encode()
+                self.send_response(200)
+                self.send_header("Content-Type", "text/javascript")
+                self.send_header("Content-Length", str(len(cuerpo)))
+                self.end_headers()
+                self.wfile.write(cuerpo)
+                return
+            super().do_GET()
+
+        def do_HEAD(self):
+            if estado["corta"]:
+                self.close_connection = True
+                self.connection.close()
+                return
+            super().do_HEAD()
+
+        def finish(self):
+            try:
+                super().finish()
+            except (OSError, ValueError):
+                pass
+
+    class Servidor(http.server.ThreadingHTTPServer):
+        daemon_threads = True
+
+        def handle_error(self, *x):
+            pass
+
+    srv = Servidor(("127.0.0.1", 0), Mano)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    base = f"http://127.0.0.1:{srv.server_address[1]}"
+    fallos = []
+
+    def mira(bien, caso):
+        print(f"  {'bien ' if bien else 'FALLA'} {caso}")
+        if not bien:
+            fallos.append(caso)
+
+    def pulsa(pg):
+        pg.click("#mioGuardar")
+        pg.wait_for_function("() => !document.getElementById('mioGuardar').disabled", timeout=40000)
+        return pg.text_content("#mioGuardarNota")
+
+    def sin_red(pg, ficha, caso):
+        estado["corta"] = True
+        pg.goto(f"{base}/{ficha}", wait_until="load")
+        try:
+            pg.evaluate("document.querySelector('[data-map-src]').scrollIntoView()")
+            pg.wait_for_function("() => document.querySelectorAll('.leaflet-overlay-pane path').length > 0",
+                                 timeout=8000)
+            mira(True, f"{caso}: {ficha} pinta el recorrido sin red")
+        except Exception:                # noqa: BLE001
+            mira(False, f"{caso}: {ficha} pinta el recorrido sin red")
+        try:
+            with pg.expect_download(timeout=6000) as d:
+                pg.evaluate("document.querySelector('a[download][href$=\".gpx\"]').click()")
+            malo = d.value.failure()
+            texto = "" if malo else Path(d.value.path()).read_text(encoding="utf-8")
+            mira("<trkpt" in texto and d.value.suggested_filename.endswith(".gpx"),
+                 f"{caso}: {ficha} baja su GPX sin red ({malo or d.value.suggested_filename})")
+        except Exception:                # noqa: BLE001
+            mira(False, f"{caso}: {ficha} baja su GPX sin red")
+        estado["corta"] = False
+
+    try:
+        with sync_playwright() as p:
+            nav = p.chromium.launch(executable_path=navegador(), args=["--no-sandbox"])
+            for idioma, desde, hecho in (("es", "urko.html", "Listas para el monte"),
+                                         ("eu", "urko.eu.html", "Mendirako prest")):
+                fin = ".eu.html" if idioma == "eu" else ".html"
+                estado.update(corta=False, sin=None, nueva=False)
+                ctx = nav.new_context(viewport={"width": 390, "height": 844}, accept_downloads=True)
+                ctx.route(re.compile(r"^https:"), lambda r: r.abort())
+                pg = ctx.new_page()
+                pg.goto(f"{base}/{desde}", wait_until="load")
+                pg.wait_for_function("() => navigator.serviceWorker.controller !== null", timeout=15000)
+                pg.evaluate("localStorage.setItem('trabakutik_favs', JSON.stringify(['oiz','arteta']))")
+                pg.reload(wait_until="load")
+                pg.click("#mioAbrir")
+                pg.wait_for_selector("#mioGuardar:not([hidden])")
+                estado["corta"] = True
+                mira(pulsa(pg) != hecho, f"[{idioma}] sin red no dice que esten listas")
+                estado["corta"] = False
+                for falta in ("oiz.json", "oiz.gpx"):
+                    estado["sin"] = falta
+                    # Sin copia de antes: con ella, el service worker la da y si que esta.
+                    pg.evaluate("async () => { for (const k of ['paginas-v1', 'datos-v1']) await caches.delete(k); }")
+                    mira(pulsa(pg) != hecho, f"[{idioma}] si no llega {falta}, no lo dice")
+                estado["sin"] = None
+                mira(pulsa(pg) == hecho, f"[{idioma}] con red, listas")
+                sin_red(pg, "oiz" + fin, f"[{idioma}] guardada")
+                # Y ahora se publica un css o js nuevo: entra otra concha.
+                estado["nueva"] = True
+                pg.goto(f"{base}/{desde}", wait_until="load")
+                pg.evaluate("async () => { await (await navigator.serviceWorker.getRegistration()).update(); }")
+                pg.wait_for_function("async () => { const k = await caches.keys();"
+                                     " return k.includes('concha-otra')"
+                                     " && k.filter(n => n.startsWith('concha-')).length === 1; }",
+                                     timeout=20000)
+                sin_red(pg, "arteta" + fin, f"[{idioma}] tras publicar")
+                ctx.close()
+            nav.close()
+    finally:
+        srv.shutdown()
+    print("\n" + ("guardar para el monte, correcto" if not fallos
+                   else f"guardar para el monte: {len(fallos)} fallo(s)"))
+    return 1 if fallos else 0
+
+
 def cmd_visor(a):
     """La foto ampliada: pasar de una a otra y salir tocando fuera.
 
@@ -712,11 +849,12 @@ def cmd_todo(a):
                             ("temas", cmd_temas, argparse.Namespace(pagina="index.html")),
                             ("offline", cmd_offline, argparse.Namespace(pagina="index.html")),
                             ("mio", cmd_mio, a),
+                            ("monte", cmd_monte, a),
                             ("visor", cmd_visor, a),
                             ("aviso", cmd_aviso, a)):
         print(f"\n=== {nombre}")
         fallos += 1 if fn(arg) else 0
-    print("\n" + ("navegador: las 8 comprobaciones, correctas" if not fallos
+    print("\n" + ("navegador: las 9 comprobaciones, correctas" if not fallos
                    else f"navegador: {fallos} comprobacion(es) fallidas"))
     return 1 if fallos else 0
 
@@ -763,6 +901,7 @@ def main():
     sub.add_parser("serve").set_defaults(fn=cmd_serve)
     sub.add_parser("filtros").set_defaults(fn=cmd_filtros)
     sub.add_parser("mio").set_defaults(fn=cmd_mio)
+    sub.add_parser("monte").set_defaults(fn=cmd_monte)
     sub.add_parser("visor").set_defaults(fn=cmd_visor)
     sub.add_parser("aviso").set_defaults(fn=cmd_aviso)
     sub.add_parser("todo").set_defaults(fn=cmd_todo)

@@ -210,3 +210,12 @@ si hay **otra versión del mismo fichero guardada** (`ignoreSearch`) y la red no
 falla, se sirve esa; la nueva se sigue bajando por detrás (`waitUntil`) y queda para la próxima. Medido:
 con la red a 10 s, el js llega en 4,0 s y la versión nueva queda guardada. Solo vale desde que el móvil
 tiene este `sw.js`.
+
+**«Guardar para el monte» y los recorridos (26 dic 2026).** El botón decía «Listas para el monte» habiendo guardado
+solo el HTML: sin red, ni trazado ni GPX. Lo decía incluso sin cobertura, porque `sw.js` contestaba a su `fetch()` con
+`offline.html` y un 200. Ahora `app.js` escribe la ficha, su `data/<ruta>.json` y su GPX, más la portada y
+`data/rutas.json`, y solo dice «listas» con todo escrito. Las fotos no van (son MB por ruta y `medios-v1` tiene tope).
+Los recorridos viven en `datos-v1`, aparte de la concha: dentro de ella, cada publicación con un css o js cambiado los
+borraba. Al activarse, `sw.js` pasa los que hubiera en la concha vieja, y de cada fichero deja una sola copia (la de
+otro `?v=` es un trazado ya corregido). El enlace del GPX no pasa por el service worker y sin red fallaba aunque
+estuviera guardado; de eso se ocupa `app.js`. Lo comprueba `driver.py monte`, que está dentro de `verifica`.

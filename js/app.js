@@ -717,23 +717,94 @@
   if (cerrar) cerrar.addEventListener('click', function(){ panel.close(); });
   panel.addEventListener('click', function(ev){ if (ev.target === panel) panel.close(); });
 
-  /* Guardar para el monte: pedir cada favorita hace que el service worker la
-     guarde, que es lo que luego la abre sin cobertura. No se inventa ninguna
-     cache nueva: se usa la que ya hay. */
+  /* Guardar para el monte: de cada favorita, su ficha, su recorrido y su GPX.
+     Hasta el 26 de diciembre de 2026 solo se pedia la ficha y se daba por
+     hecho que el service worker la guardaba: sin red salia sin trazado. Ahora
+     lo escribe esta pagina, en las mismas caches que sw.js, y «listas» se dice
+     cuando esta todo escrito. Las fotos no van: son MB por ruta y la cache de
+     fotos tiene tope. */
+  var PAGINAS = 'paginas-v1', DATOS = 'datos-v1';
+
+  function conPlazo(promesa, ms){
+    return Promise.race([promesa, new Promise(function(_, mal){
+      setTimeout(function(){ mal(new Error('plazo')); }, ms);
+    })]);
+  }
+  // Devuelve el texto. El cuerpo se lee entero antes de guardarlo: uno
+  // cortado a medias falla aqui y no llega a la cache.
+  function guardaUno(cache, url){
+    return fetch(url, { cache: 'reload' }).then(function(r){
+      if (!r.ok) throw new Error(url + ' ' + r.status);
+      return r.text().then(function(texto){
+        return caches.open(cache).then(function(c){
+          return c.put(url, new Response(texto, { headers: { 'Content-Type': r.headers.get('Content-Type') || 'text/plain' } }));
+        }).then(function(){ return texto; });
+      });
+    });
+  }
+  function guardaRuta(slug){
+    return guardaUno(PAGINAS, rutas[slug].h).then(function(html){
+      var doc = new DOMParser().parseFromString(html, 'text/html');
+      var mapa = doc.querySelector('[data-map-src]');
+      var gpx = doc.querySelector('a[download][href$=".gpx"]');
+      if (!mapa || !gpx) throw new Error(slug + ': sin mapa o sin GPX');
+      return Promise.all([guardaUno(DATOS, mapa.getAttribute('data-map-src')),
+                          guardaUno(DATOS, gpx.getAttribute('href'))]);
+    });
+  }
+
   if (guardar) guardar.addEventListener('click', function(){
     var favs = favoritas().filter(function(s){ return rutas && rutas[s]; });
     if (!favs.length) return;
     guardar.disabled = true;
     if (nota) { nota.hidden = false; nota.textContent = T.guardando; }
+    // Sin service worker en marcha nadie serviria lo guardado. Y la portada y
+    // la lista de rutas, para poder llegar a las fichas desde este panel.
     var fallos = 0;
-    Promise.all(favs.map(function(slug){
-      return fetch(rutas[slug].h, { cache: 'reload' })
-        .then(function(r){ if (!r.ok) fallos++; })
-        .catch(function(){ fallos++; });
-    })).then(function(){
+    var listo = 'caches' in window && 'serviceWorker' in navigator
+      ? conPlazo(navigator.serviceWorker.ready, 15000) : Promise.reject(new Error('sin service worker'));
+    listo.then(function(){
+      return Promise.all([
+        guardaUno(PAGINAS, eu ? 'index.eu.html' : './'),
+        guardaUno(DATOS, 'data/rutas.json')
+      ].concat(favs.map(guardaRuta)).map(function(p){
+        return conPlazo(p, 30000).catch(function(){ fallos++; });
+      }));
+    }).catch(function(){ fallos++; }).then(function(){
       guardar.disabled = false;
       if (nota) nota.textContent = fallos ? T.fallo : T.hecho;
     });
+  });
+})();
+
+/* El GPX, tambien sin cobertura. Un enlace con «download» no pasa por el
+   service worker: Chrome lo pide directo a la red y sin red falla, aunque el
+   fichero este guardado. Solo si hay copia se pregunta antes a la red -con
+   HEAD, que sw.js deja pasar-: si contesta, la descarga de siempre; si no,
+   la copia. */
+(function(){
+  if (!('caches' in window)) return;
+  document.addEventListener('click', function(ev){
+    var a = ev.target.closest && ev.target.closest('a[download][href$=".gpx"], a[download][href$=".kml"]');
+    if (!a || ev.defaultPrevented) return;
+    if (a.dataset.directo) { delete a.dataset.directo; return; }
+    if (!navigator.serviceWorker || !navigator.serviceWorker.controller) return;
+    ev.preventDefault();
+    function directo(){ a.dataset.directo = '1'; a.click(); }
+    caches.match(a.href).then(function(copia){
+      if (!copia) { directo(); return; }
+      return Promise.race([
+        fetch(a.href, { method: 'HEAD', cache: 'no-store' }),
+        new Promise(function(_, mal){ setTimeout(function(){ mal(new Error('plazo')); }, 4000); })
+      ]).then(directo, function(){
+        return copia.blob().then(function(b){
+          var url = URL.createObjectURL(b), baja = document.createElement('a');
+          baja.href = url; baja.download = a.getAttribute('download');
+          document.body.appendChild(baja); baja.click(); baja.remove();
+          setTimeout(function(){ URL.revokeObjectURL(url); }, 60000);
+        });
+      });
+    }).catch(directo);
   });
 })();
 

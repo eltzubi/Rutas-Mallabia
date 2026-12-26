@@ -20,6 +20,12 @@ const CONCHA = __CONCHA__;
 const CACHE_CONCHA = 'concha-' + VERSION;
 const CACHE_PAGINAS = 'paginas-v1';
 const CACHE_MEDIOS = 'medios-v1';
+// Los recorridos (data/*.json) y los GPX, aparte de la concha. Estaban dentro
+// de ella y cada publicacion con un css o js cambiado los borraba del movil:
+// quien habia guardado sus rutas llegaba al monte sin ellas (26 dic 2026).
+// app.js escribe en esta y en la de paginas con estos mismos nombres.
+const CACHE_DATOS = 'datos-v1';
+const DATO = /^\/(data\/.*\.json|src\/.*\.(gpx|kml|zip))$/;
 const MAX_MEDIOS = 150;          // ~150 imagenes cacheadas; las mas viejas se van
 const FUERA = 'offline.html';
 
@@ -38,6 +44,35 @@ self.addEventListener('install', function (evento) {
   );
 });
 
+// Lo que las versiones anteriores dejaron en su concha: se pasa antes de
+// tirarla. De una en una, para que de un mismo fichero con dos ?v= quede la
+// ultima. Si algo falla se sigue con lo demas.
+function pasaDatos(vieja) {
+  return Promise.all([caches.open(vieja), caches.open(CACHE_DATOS)]).then(function (cs) {
+    return cs[0].keys().then(function (peticiones) {
+      return peticiones.reduce(function (antes, q) {
+        const camino = new URL(q.url).pathname;
+        if (!DATO.test(camino)) return antes;
+        return antes.then(function () {
+          return cs[0].match(q).then(function (r) { return r && guardaDato(cs[1], q, r); });
+        }).catch(function () { return null; });
+      }, Promise.resolve());
+    });
+  }).catch(function () { return null; });
+}
+
+// De cada fichero, una sola copia: la de otro ?v= es un trazado ya corregido.
+function guardaDato(cache, peticion, respuesta) {
+  const url = new URL(peticion.url);
+  return cache.put(peticion, respuesta).then(function () { return cache.keys(); })
+    .then(function (claves) {
+      return Promise.all(claves.map(function (k) {
+        const otra = new URL(k.url);
+        return otra.pathname === url.pathname && otra.search !== url.search ? cache.delete(k) : null;
+      }));
+    });
+}
+
 self.addEventListener('activate', function (evento) {
   evento.waitUntil(
     caches.keys().then(function (nombres) {
@@ -45,8 +80,9 @@ self.addEventListener('activate', function (evento) {
         // La concha lleva la version dentro del nombre: al cambiar cualquier
         // css o js, la anterior entera se tira. Las paginas y los medios
         // sobreviven, que es lo que hace util seguir teniendolos sin cobertura.
-        if (n === CACHE_PAGINAS || n === CACHE_MEDIOS || n === CACHE_CONCHA) return null;
-        return caches.delete(n);
+        if (n === CACHE_PAGINAS || n === CACHE_MEDIOS || n === CACHE_DATOS || n === CACHE_CONCHA) return null;
+        const antes = n.indexOf('concha-') === 0 ? pasaDatos(n) : Promise.resolve();
+        return antes.then(function () { return caches.delete(n); });
       }));
     }).then(function () { return self.clients.claim(); })
   );
@@ -127,7 +163,12 @@ self.addEventListener('fetch', function (evento) {
         .then(function (r) { return guardar(CACHE_PAGINAS, peticion, r); })
         .catch(function () {
           return caches.match(peticion).then(function (r) {
-            return r || caches.match(FUERA) || Response.error();
+            if (r) return r;
+            // Solo a quien navega. A un fetch() se le dice que ha fallado: con
+            // esta pagina y su 200, «Guardar para el monte» daba por guardada
+            // sin cobertura una ruta que no tenia.
+            if (peticion.mode !== 'navigate') return Response.error();
+            return caches.match(FUERA).then(function (f) { return f || Response.error(); });
           });
         })
     );
@@ -141,12 +182,24 @@ self.addEventListener('fetch', function (evento) {
   // aparto del domicilio del autor -- se corrigio tres veces en el servidor y
   // en el movil se seguia dibujando el de antes. Sin cobertura se sirve la
   // copia, que es lo que hace util tener esto.
-  if (/^\/(data\/.*\.json|src\/.*\.(gpx|kml|zip))$/.test(url.pathname)) {
+  if (DATO.test(url.pathname)) {
     evento.respondWith(
       aLaRed(peticion)
-        .then(function (r) { return guardar(CACHE_CONCHA, peticion, r); })
+        .then(function (r) {
+          if (r.ok) {
+            const copia = r.clone();
+            evento.waitUntil(caches.open(CACHE_DATOS)
+              .then(function (c) { return guardaDato(c, peticion, copia); })
+              .catch(function () { return null; }));
+          }
+          return r;
+        })
         .catch(function () {
-          return caches.match(peticion).then(function (r) { return r || Response.error(); });
+          // Con otro ?v= tambien vale: sin red, el trazado de antes es mejor
+          // que ninguno.
+          return caches.match(peticion).then(function (r) {
+            return r || caches.match(peticion, { ignoreSearch: true });
+          }).then(function (r) { return r || Response.error(); });
         })
     );
     return;
