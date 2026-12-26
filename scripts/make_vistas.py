@@ -142,7 +142,7 @@ def cumbre(lat, lon):
 
 
 def posiciones():
-    """Las cimas de montes.json con su punto exacto de OpenStreetMap."""
+    """Las cimas de montes.json con su punto de OpenStreetMap o de la ficha."""
     with open(os.path.join(ROOT, "data", "montes.json"), encoding="utf-8") as f:
         montes = json.load(f)
     with open(os.path.join(ROOT, "scripts", "osm", "pois.json"), encoding="utf-8") as f:
@@ -150,7 +150,12 @@ def posiciones():
     lat0, lon0 = montes["lat"], montes["lon"]
     kx0 = 111320 * math.cos(math.radians(lat0))
     puntos = {}
+    fichas = build.puntos_de_ficha()
     for c in montes["c"]:
+        if c["n"] in fichas:
+            lat, lon = fichas[c["n"]]
+            puntos[c["n"]] = dict(c, lat=lat, lon=lon)
+            continue
         b = math.radians(c["b"])
         aprox = (lat0 + c["d"] * 1000 * math.cos(b) / 110570, lon0 + c["d"] * 1000 * math.sin(b) / kx0)
         mejor = None

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Añade a data/mirador.json las cimas de la vista anterior que le falten
-(26 dic 2026: el mirador nuevo dejó fuera 33). No toca las que ya están.
+"""Añade a data/mirador.json las cimas que faltan del catálogo completo.
+Incluye las ocultas a ambas alturas. No toca las que ya están.
 Mismos cálculos que make_vistas.py: ojo a 200 m («alto») y a 80 m («cerca»)."""
 import json
 import math
@@ -16,13 +16,14 @@ def main():
     por_nombre = {o["n"]: o for o in todas}
     with open(os.path.join(v.ROOT, "data", "montes.json"), encoding="utf-8") as f:
         montes = json.load(f)
-    with open(os.path.join(v.ROOT, "data", "vista-trabakua.json"), encoding="utf-8") as f:
-        antes = [c["n"] for c in json.load(f)["c"]]
     with open(RUTA, encoding="utf-8") as f:
         modelo = json.load(f)
+    nuevas = [n for n in por_nombre if n not in modelo["cimas"]]
+    if not nuevas:
+        print("El mirador incluye las", len(todas), "cimas del catálogo")
+        return
     lat, lon = montes["lat"], montes["lon"]
     suelo = v.altura(lat, lon)
-    nuevas = [n for n in antes if n not in modelo["cimas"] and n in por_nombre]
     for n in nuevas:
         q = puntos[n]
         dy = (q["lat"] - lat) * 110570

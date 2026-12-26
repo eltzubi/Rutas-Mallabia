@@ -269,6 +269,7 @@ body:has(.tr-full[open], .tr-dialog[open]) {
 }
 :where(#mirador, .tr-dialog, .tr-full) .peak {
   pointer-events: auto;
+  z-index: 1;
   position: absolute;
   display: block;
   transform: translateX(-50%);
@@ -446,6 +447,9 @@ body:has(.tr-full[open], .tr-dialog[open]) {
 #tr-occ {
   font-size: 13px;
   color: #e0e6f4;
+}
+#tr-name.long {
+  font-size: clamp(16px, 10vw - 15px, 26px);
 }
 #tr-routes {
   margin: 0 15px;
@@ -939,4 +943,17 @@ body:has(.tr-full[open], .tr-dialog[open]) {
 }
 #tr-tags .peak-dot.occluded:after {
   background: transparent;
+}
+#tr-tags .peak.occluded .stem {
+  background: repeating-linear-gradient(var(--lime) 0 4px, transparent 4px 7px);
+  background-clip: content-box;
+  box-sizing: border-box;
+  padding-bottom: 4px;
+}
+#tr-tags .peak.occluded .stem:after {
+  background: transparent;
+  border: 2px solid var(--lime);
+  box-sizing: border-box;
+  width: 10px;
+  height: 10px;
 }

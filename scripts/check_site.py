@@ -592,6 +592,16 @@ def main():
                 f'js/agua.js no tiene la capa de map.js: {plantilla[:60]}')
 
     catalogo = json.loads((ROOT / 'data/rutas.json').read_text())
+    # Una cima tapada sigue siendo seleccionable, a las dos alturas.
+    montes = json.loads((ROOT / 'data/montes.json').read_text())['c']
+    mirador = json.loads((ROOT / 'data/mirador.json').read_text())['cimas']
+    for monte in montes:
+        nombre = monte['n']
+        marca = mirador.get(nombre, {})
+        require(all(k in marca for k in ('b', 'd', 'alto', 'cerca')),
+                f'Falta {nombre} en el mirador. Ejecuta scripts/make_mirador_cimas.py y reconstruye la web.')
+        require(monte['r'] and all(s in catalogo['es'] and s in catalogo['eu'] for s in monte['r']),
+                f'Rutas sin ficha en el mirador de {nombre}')
     for gpx in (ROOT / 'src').glob('*.gpx'):
         titulo = catalogo['es'][gpx.stem]['n']
         xml_gpx = ET.parse(gpx)

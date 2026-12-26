@@ -153,15 +153,20 @@
     <dialog class="tr-dialog" id="tr-method" aria-labelledby="tr-infotitle">
      <div class="layout"><h2 id="tr-infotitle">${t('Mirador de Trabakua', 'Trabakuako begiratokia')}</h2>${botonCerrar}</div>
      <p>${t('Gira con un dedo y separa dos dedos para acercarte. Toca dos veces para cambiar el zoom. Con el botón del ojo puedes ocultar los nombres.', 'Mugitu hatz bat biratzeko eta bereizi bi hatz hurbiltzeko. Sakatu bitan zooma aldatzeko. Begiaren botoiarekin izenak ezkuta ditzakezu.')}</p>
-     <p>${t('Toca una cima para centrarla. Pulsa su nombre debajo del paisaje para buscar otro monte. Las flechas recorren las cimas visibles. La distancia se mide en línea recta desde el puerto.', 'Sakatu tontorra erdian jartzeko. Beste mendi bat bilatzeko, sakatu paisaiaren azpian dagoen izena. Geziekin, ikusten diren tontor batetik bestera joan zaitezke. Distantzia mendatetik neurtzen da, lerro zuzenean.')}</p>
+     <p>${t('Toca una cima para centrarla. Pulsa su nombre debajo del paisaje para buscar otro monte. Las flechas recorren todas las cimas. Un círculo hueco indica que otra ladera tapa la cima. La distancia se mide en línea recta desde el puerto.', 'Sakatu tontorra erdian jartzeko. Beste mendi bat bilatzeko, sakatu paisaiaren azpian dagoen izena. Geziekin tontor guztietatik pasa zaitezke. Zirkulu hutsa agertzen bada, beste mendi batek ezkutatzen du tontorra. Distantzia mendatetik neurtzen da, lerro zuzenean.')}</p>
      <p>${t('Cambia la altura en el botón de la vista. A 80 m, una ladera oculta Akarregi. A 200 m se asoma de nuevo. El modo topográfico marca curvas cada 25 m.', 'Aldatu altuera ikuspegiaren botoian. 80 metrora beste mendi batek Akarregi ezkutatzen du. 200 metrora berriz ikusten da. Ikuspegi topografikoan sestra-kurbak 25 metrotik behin ageri dira.')}</p>
      <p>${t('Es una simulación del relieve. La visibilidad estimada no tiene en cuenta árboles, edificios ni el tiempo que hace.', 'Erliebearen simulazioa da. Ikuspena kalkulatzeko ez dira kontuan hartu zuhaitzak, eraikinak eta eguraldia.')}</p>
      <div class="fuentes">MDT05 · MDT25 PNOA-LiDAR © IGN / SCN (CC BY 4.0). geoEuskadi 2025 · Eusko Jaurlaritza / Gobierno Vasco. © OpenStreetMap. <a href="${eu ? 'aviso-legal.eu.html' : 'aviso-legal.html'}">${t('Fuentes y aviso legal', 'Iturriak eta lege-oharra')}</a></div>
     </dialog>`;
         document.body.append(dialogs);
+        const target = normalize(new URLSearchParams(location.search).get('monte') || '');
+        const peakNames = (p) => [p.n, ...(p.alias || [])];
         const scene = $('scene'),
           tags = $('tags'),
-          initial = peaks.find((p) => p.n === 'Mendibil') || peaks[0];
+          initial =
+            (target && peaks.find((p) => peakNames(p).some((n) => normalize(n) === target))) ||
+            peaks.find((p) => p.n === 'Mendibil') ||
+            peaks[0];
         const limit = (v, lo, hi) => Math.max(lo, Math.min(v, hi)),
           wrap = (v) => ((v % 360) + 360) % 360,
           delta = (a, b) => wrap(a - b + 180) - 180;
@@ -183,7 +188,6 @@
           'Urregarai',
           'Intxorta',
           'Egoarbitza',
-          'Kalamendi',
           'Santamañazar',
           'Urkiolamendi',
           'Zapola',
@@ -213,7 +217,7 @@
           zoomTimer,
           s;
         const hidden = (p) => p[height][1];
-        const heading = () => peaks.filter((p) => !p.off && !hidden(p) && !p.sea);
+        const heading = () => peaks.filter((p) => !p.off && !p.sea);
         // Una muestra por columna del panorama. La cota angular se guarda en
         // medios píxeles para recortar las crestas con el cielo de la hora.
         const ridge = {};
@@ -258,6 +262,7 @@
             images = fresh;
             mode = style;
             height = level;
+            peaks.forEach(marker);
             menu();
             weatherLayers();
             textoSol();
@@ -286,6 +291,7 @@
         function panel() {
           const p = selected;
           $('name').textContent = p ? p.n : elegir;
+          $('name').classList.toggle('long', !!p && p.n.length >= 14);
           $('facts').textContent = p
             ? p.sea
               ? t('Horizonte', 'Zerumuga') + ' · ' + degrees(p.b)
@@ -344,7 +350,7 @@
           bloque.hidden = !listado || !peaks.some((p) => !p.sea && !p.off);
           if (bloque.hidden && !wide) return;
           if (selected?.off) {
-            selected = heading()[0] || peaks.find((p) => !p.off && !p.sea);
+            selected = heading()[0];
             if (selected) {
               stop();
               center = selected.b;
@@ -951,7 +957,7 @@
           let found = null,
             dist = Math.min(14, (w * 0.41) / unit());
           for (const p of peaks) {
-            if (hidden(p) || p.off) continue;
+            if (p.off) continue;
             const off = Math.abs(delta(p.b, center)) + (p.sea ? 0.9 : 0);
             if (off < dist) {
               dist = off;
@@ -994,12 +1000,14 @@
           anim = requestAnimationFrame(turn);
         }
         function step(n) {
+          const route = heading();
+          if (!route.length) return;
+          // El índice conserva incluso dos cimas que comparten rumbo.
+          const i = route.indexOf(selected);
+          if (i !== -1) return focusPeak(route[(i + n + route.length) % route.length]);
           const start = selected ? selected.b : center;
-          const route = heading()
-            .map((p) => [wrap((p.b - start) * n), p])
-            .filter(([d]) => d > 0.015)
-            .sort((a, b) => a[0] - b[0]);
-          if (route.length) focusPeak(route[0][1], selected?.sea);
+          const ahead = (p) => wrap((p.b - start) * n);
+          focusPeak(route.reduce((a, b) => (ahead(a) <= ahead(b) ? a : b)), selected?.sea);
         }
         function labels(value) {
           show = value;
@@ -1013,10 +1021,7 @@
           const tag = document.createElement('button');
           tag.className = 'peak' + (p.sea ? ' sea' : '');
           tag.textContent = p.n;
-          tag.setAttribute(
-            'aria-label',
-            p.sea ? t('Mar Cantábrico', 'Kantauri itsasoa') : p.n + ', ' + distance(p)
-          );
+          if (p.sea) tag.setAttribute('aria-label', t('Mar Cantábrico', 'Kantauri itsasoa'));
           const line = document.createElement('span');
           line.className = 'stem';
           tag.append(line);
@@ -1028,11 +1033,11 @@
             p.dot = document.createElement('button');
             p.dot.className = 'peak-dot';
             p.dot.hidden = true;
-            p.dot.setAttribute('aria-label', p.n + ', ' + distance(p));
             p.dot.onclick = (e) => {
               if (!e.detail || !dragged || performance.now() - ended > 350) focusPeak(p);
             };
             tags.append(p.dot);
+            marker(p);
           }
           p.score = preferred.includes(p.n) ? 100 - preferred.indexOf(p.n) : p.e / 1000;
           tag.onclick = (e) => {
@@ -1114,6 +1119,14 @@
           c.lineTo(w / 2, t + 13);
           c.fill();
         }
+        function marker(p) {
+          if (p.sea) return;
+          const label = p.n + ', ' + distance(p) + (hidden(p) ? '. ' + $('occ').textContent : '');
+          for (const button of [p.tag, p.dot]) {
+            button.classList.toggle('occluded', hidden(p));
+            button.setAttribute('aria-label', label);
+          }
+        }
         function place(top) {
           tags.hidden = !show;
           if (!show) return;
@@ -1170,7 +1183,6 @@
               y = (top - p[height][0]) * px;
             p.dot.hidden = chosen.has(p) || p.off || x < 8 || x > w - 8 || y < 54 || y > h - 53;
             if (p.dot.hidden) continue;
-            p.dot.classList.toggle('occluded', hidden(p));
             p.dot.style.left = x + 'px';
             p.dot.style.top = y + 'px';
           }
@@ -1188,7 +1200,7 @@
             highest = Math.max(highest, sky[wrap(i)] - margin * 0.48);
           }
           let top = limit(highest + vert * (h < 260 ? 0.445 : 0.423), vert - 39.97, 31.97);
-          if (selected && !hidden(selected) && Math.abs(delta(center, selected.b)) < span * 0.32) {
+          if (selected && Math.abs(delta(center, selected.b)) < span * 0.32) {
             top = Math.min(top, selected[height][0] + (h - 66) / px);
             top = limit(top, vert - 39.97, 31.97);
           }
@@ -1291,10 +1303,8 @@
         function results() {
           const fragment = document.createDocumentFragment(),
             s = normalize($('search').value);
-          const list = peaks
-            .filter(
-              (p) => !p.off && normalize(p.sea ? t('Mar Cantábrico', 'Kantauri itsasoa') : p.n).includes(s)
-            )
+          const list = heading()
+            .filter((p) => peakNames(p).some((n) => normalize(n).includes(s)))
             .sort((a, b) => a.n.localeCompare(b.n, 'es'));
           for (const p of list) {
             const b = document.createElement('button'),
@@ -1302,9 +1312,10 @@
               sub = document.createElement('small');
             b.setAttribute('aria-current', String(p === selected));
             title.textContent = p.n;
-            sub.textContent = p.sea
-              ? t('Mar · ', 'Itsasoa · ') + degrees(p.b)
-              : p.e + ' m · ' + distance(p) + (hidden(p) ? t(' · Oculto', ' · Ezkutuan') : '');
+            if (!normalize(p.n).includes(s)) {
+              title.textContent += ' · ' + p.alias.find((n) => normalize(n).includes(s));
+            }
+            sub.textContent = p.e + ' m · ' + distance(p) + (hidden(p) ? t(' · Oculto', ' · Ezkutuan') : '');
             title.append(sub);
             b.append(title);
             b.insertAdjacentHTML('beforeend', icon(hidden(p) ? 'noeye' : 'right'));
@@ -1392,7 +1403,7 @@
             dist0 = pair0.dist;
             anchor = center + (pair0.x - w / 2) / unit();
           }
-          if (!e.target.closest('.peak')) scene.setPointerCapture(e.pointerId);
+          if (!e.target.closest('.peak, .peak-dot')) scene.setPointerCapture(e.pointerId);
         });
         window.addEventListener('pointermove', (e) => {
           if (!pts.has(e.pointerId)) return;
@@ -1445,7 +1456,7 @@
             return;
           }
           if (ended - started > 310 || Math.abs(e.clientY - sy) > 10) return;
-          const hit = e.target.closest('.peak');
+          const hit = e.target.closest('.peak, .peak-dot');
           if (lastTap && ended - lastTap.t < 320 && Math.hypot(sx - lastTap.x, sy - lastTap.y) < 30) {
             const target = lastTap.peak,
               z = lastTap.z > 1.3 ? 1 : 2.25;
@@ -1463,7 +1474,7 @@
               y: sy,
               t: ended,
               z: zoom,
-              peak: hit ? peaks.find((p) => p.tag === hit) : null
+              peak: hit ? peaks.find((p) => p.tag === hit || p.dot === hit) : null
             };
         }
         window.addEventListener('pointerup', finish);

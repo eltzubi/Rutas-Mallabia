@@ -68,7 +68,6 @@ import os
 import re
 import subprocess
 import sys
-import unicodedata
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -868,10 +867,9 @@ def escribe_rutas(cards):
 # «Elige un monte» (portada del movil, 19 dic 2026; sustituye a la rosa de
 # trazados del mismo dia): las cimas por las que pasa alguna ruta, con su
 # altura y su rumbo desde el aparcamiento de Trabakua. Salen de la copia de
-# OpenStreetMap que ya usa la web (scripts/osm/pois.json) y de los tracks de
-# data/trailhead.json. La portada no puede pedir trailhead.json (casi 600 kB),
-# asi que aqui se escribe uno pequeno con lo justo.
-MONTE_TOCA_M = 120        # una ruta «sube» a una cima si pasa a menos de esto
+# OpenStreetMap que ya usa la web (scripts/osm/pois.json) y de los puntos y
+# trazados detallados de las fichas. La portada solo pide el catalogo reducido.
+MONTE_TOCA_M = 120        # comprueba la posición de una cima ya documentada
 MONTE_MISMA_M = 300       # dos cimas mas cerca que esto son la misma (OSM duplica)
 # Nombres de OSM que no son los que usa la web en los titulos de sus rutas:
 # se pone el de la web. Pendiente de que el autor repase la lista.
@@ -888,7 +886,69 @@ MONTE_NOMBRE = {
     # En OSM con el nombre del punto de la cima; el autor los llama asi.
     "Arazko gaina": "Aratz",
     "Aizkorriko gurutzea": "Aizkorri",
+    # Puntos identificados en el perfil y las coordenadas de las fichas.
+    "Sarrimendi": "Sarrionamendia",
+    "Baldako txuntxurra": "Baldaburu",
+    "Etxebistako tontorra": "Kobakogane",
+    "Kobauko tontorra": "Ariztieder",
+    "Areatxua": "Arietzu",
+    "Uburuko punta": "Oburu",
+    "Zurkurutzeko gaina": "Zurkutz",
 }
+
+# Cimas documentadas por el autor que no tienen nodo en la copia de OSM.
+# Ficha, número del punto en el perfil y cota que figura en ese perfil.
+MONTE_FICHA = {"Arandomendi": ("urko", 2, 686), "Arno": ("trabakuadeba", 4, 609)}
+# Cimas que el autor describe al recorrer el cordal, sin numerarlas en
+# el perfil. Una mención a un collado, una ermita o una vista no basta.
+CIMAS_EN_TEXTO = {
+    "trabakuadeba": {"Arandomendi", "Egiluz"},
+    "arantzazuaizkorri": {"Larrangoiti", "Trango", "Zurkutz", "Oburu"},
+}
+# Hay perfiles que señalan la ladera o la fuente del mismo nombre.
+PASOS_SIN_CIMA = {
+    "trabakuaondarroa": {"Kalamendi"},  # las laderas, a 273 m
+    "garaimatiena": {"Askako"},         # se bordea la cima
+    "karabieta": {"Arteta"},            # la fuente
+}
+NOMBRE_EN_PERFIL = {
+    "Santa Eufemia (Urregarai)": "Urregarai",
+    "Santa Eufemia": "Urregarai",
+}
+
+
+def nombres_del_perfil(slug):
+    with open(os.path.join(ROOT, "src", slug + "_tail.html"), encoding="utf-8") as f:
+        titulos = re.findall(r'<g class="elev-marker"><title>([^<]+)</title>', f.read())
+    return [html.unescape(titulo).split("·")[0].strip() for titulo in titulos]
+
+
+def puntos_de_ficha():
+    puntos = {}
+    for nombre, (slug, numero, _) in MONTE_FICHA.items():
+        if nombres_del_perfil(slug)[numero - 1] != nombre:
+            raise ValueError(f"Revisa el punto {numero} de {slug} para {nombre}")
+        with open(os.path.join(ROOT, "data", slug + ".json"), encoding="utf-8") as f:
+            puntos[nombre] = json.load(f)["waypoints"][numero - 1][:2]
+    return puntos
+
+
+def rutas_por_cima():
+    """Cruza cada ficha con su propio recorrido, nunca con el de otra ruta."""
+    rutas = {}
+    for tr in _trailhead():
+        slug = route_slug(tr["href"])
+        nombres = set(CIMAS_EN_TEXTO.get(slug, ()))
+        for nombre in nombres_del_perfil(slug):
+            nombres.add(NOMBRE_EN_PERFIL.get(nombre, MONTE_NOMBRE.get(nombre, nombre)))
+        nombres.difference_update(PASOS_SIN_CIMA.get(slug, ()))
+        # La línea simplificada de la portada se salta, por ejemplo, el
+        # paso de Amaraune por Sarrionamendia. Usamos la de la ficha.
+        with open(os.path.join(ROOT, "data", slug + ".json"), encoding="utf-8") as f:
+            puntos = [q for tramo in json.load(f)["tracks"] for q in tramo["points"]]
+        for nombre in nombres:
+            rutas.setdefault(nombre, []).append((slug, puntos))
+    return rutas
 
 
 def escribe_montes():
@@ -896,8 +956,17 @@ def escribe_montes():
         lat0, lon0 = json.load(f)["marker"]["at"]
     with open(os.path.join(ROOT, "scripts", "osm", "pois.json")) as f:
         elementos = json.load(f)["elements"]
-    tracks = _trailhead()
+    por_cima = rutas_por_cima()
     cimas = []
+
+    def anade(nombre, punto, ele, alias):
+        rutas = [slug for slug, puntos in por_cima.get(nombre, ())
+                 if any(_metros(punto, q) < MONTE_TOCA_M for q in puntos)]
+        if rutas:
+            cimas.append({"n": nombre, "e": ele, "p": punto, "r": rutas, "alias": sorted(alias)})
+
+    for nombre, punto in puntos_de_ficha().items():
+        anade(nombre, punto, MONTE_FICHA[nombre][2], [])
     for e in elementos:
         t = e.get("tags", {})
         if t.get("natural") != "peak" or not t.get("name") or "lat" not in e:
@@ -907,11 +976,16 @@ def escribe_montes():
         except (ValueError, IndexError):
             continue
         punto = (e["lat"], e["lon"])
-        rutas = [route_slug(tr["href"]) for tr in tracks
-                 if any(_metros(punto, q) < MONTE_TOCA_M for q in tr["points"])]
-        if rutas:
-            cimas.append({"n": MONTE_NOMBRE.get(t["name"], t["name"]), "e": ele,
-                          "p": punto, "r": rutas})
+        nombre = MONTE_NOMBRE.get(t["name"], t["name"])
+        if nombre not in por_cima:
+            continue
+        alias = {a.strip() for k in ("name", "alt_name", "loc_name", "name:eu", "name:es")
+                 for a in re.split("[,;]", t.get(k, "")) if a.strip() and a.strip() != nombre}
+        if nombre == "Sarrionamendia":
+            alias.add("Sarrimendia")
+        if nombre == "Urregarai":
+            alias.add("Santa Eufemia")
+        anade(nombre, punto, ele, alias)
     # Duplicados de OSM: se queda la que tocan mas rutas (y si empatan, la alta).
     cimas.sort(key=lambda c: (-len(c["r"]), -c["e"]))
     unicas = []
@@ -924,18 +998,6 @@ def escribe_montes():
             # El mismo nombre en dos puntos (Santamañazar): una sola cima,
             # con las rutas de las dos.
             igual["r"] += [r for r in c["r"] if r not in igual["r"]]
-    # Las que nombran tus propias fichas (cabecera y cuerpo de cada ruta):
-    # solo esas se pueden elegir y llevan nombre en la portada. Las demas son
-    # nombres de OpenStreetMap que no siempre se han podido confirmar.
-    def plano(t):
-        return unicodedata.normalize("NFD", t.lower()).encode("ascii", "ignore").decode()
-    fichas = ""
-    for f in sorted(glob.glob(os.path.join(ROOT, "src", "*_head*.html")) +
-                    glob.glob(os.path.join(ROOT, "src", "*_tail*.html"))):
-        if os.path.basename(f).startswith("mallabia_"):
-            continue
-        with open(f, encoding="utf-8") as h:
-            fichas += plano(h.read())
     origen = (lat0, lon0)
     salida = []
     for c in unicas:
@@ -945,9 +1007,9 @@ def escribe_montes():
         salida.append({"n": c["n"], "e": c["e"],
                        "d": round(_metros(origen, c["p"]) / 1000, 1),
                        "b": round(math.degrees(math.atan2(dx, dy)) % 360, 1),
-                       "r": c["r"]})
-        if plano(c["n"]) in fichas:
-            salida[-1]["v"] = 1
+                       "r": c["r"], "v": 1})
+        if c["alias"]:
+            salida[-1]["alias"] = c["alias"]
     salida.sort(key=lambda c: c["b"])
     datos = {"lat": lat0, "lon": lon0, "c": salida}
     # La vista de 360 grados (scripts/make_vistas.py), si esta hecha: su
