@@ -200,10 +200,12 @@ ASSETS = {
     ("fonts", "inline_fonts.css"): "fonts.css",
     ("css", "base.css"): "base.css",
     ("css", "home.css"): "home.css",
+    ("css", "mirador.css"): "mirador.css",
     ("css", "route.css"): "route.css",
     ("js", "app.js"): "js/app.js",
     ("js", "info-panel.js"): "js/info-panel.js",
     ("js", "map.js"): "js/map.js",
+    ("js", "mirador.js"): "js/mirador.js",
     ("js", "filters.js"): "js/filters.js",
     ("js", "webmcp.js"): "js/webmcp.js",
     ("js", "weather.js"): "js/weather.js",
@@ -1396,7 +1398,7 @@ def add_data_cache_busting(page_html):
                 _data_versions[path] = hashlib.sha256(f.read()).hexdigest()[:8]
         return f'{attr}="{path}?v={_data_versions[path]}"'
 
-    return re.sub(r'(data-map-src|data-track|data-montes)="(data/[\w.\-]+\.json)"', repl, page_html)
+    return re.sub(r'(data-map-src|data-track|data-montes|data-mirador)="(data/[\w.\-]+\.json)"', repl, page_html)
 
 
 def sync_trailhead_colors(cards):

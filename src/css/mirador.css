@@ -1,0 +1,914 @@
+/* Trabakua 360°. La vista ampliada y los menús se abren en diálogos
+   nativos por encima de las barras de la portada, también al girar el móvil. */
+#mirador,
+.tr-dialog,
+.tr-full {
+  --lime: #c0fa77;
+  --gold: #ffdf89;
+  --faint: #a5b6cb;
+  --line: #ffffff24;
+  --panel: #101d2e;
+  --mono: 'IBM Plex Mono', monospace;
+  color-scheme: dark;
+  color: #f8fafc;
+  font:
+    16px/1.35 Karla,
+    system-ui,
+    sans-serif;
+}
+#mirador {
+  width: 100%;
+  max-width: 950px;
+  min-width: 0;
+  margin: 6px auto 4px;
+  scroll-margin-block: 82px 100px;
+}
+#mirador[hidden] {
+  display: none;
+}
+#mirador .monte-cabecera {
+  background: #0b1524;
+  border-radius: 20px 20px 0 0;
+}
+#mirador #tr-panel {
+  border-radius: 0 0 20px 20px;
+}
+body:has(.tr-full[open], .tr-dialog[open]) {
+  overflow: hidden;
+}
+.tr-full[open] {
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  overflow: hidden;
+  background: #0b1727;
+  border: 0;
+  border-radius: 0;
+  padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+}
+.tr-full #tr-panel {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  border-radius: 0;
+}
+.tr-full::backdrop {
+  background: #0b1727;
+}
+:where(#mirador, .tr-dialog, .tr-full) [hidden] {
+  display: none !important;
+}
+:where(#mirador, .tr-dialog, .tr-full) button,
+:where(#mirador, .tr-dialog, .tr-full) input {
+  font: inherit;
+  color: inherit;
+}
+:where(#mirador, .tr-dialog, .tr-full) button,
+:where(#mirador, .tr-dialog, .tr-full) summary,
+:where(#mirador, .tr-dialog, .tr-full) a {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+:where(#mirador, .tr-dialog, .tr-full) button,
+:where(#mirador, .tr-dialog, .tr-full) summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 0;
+  background: none;
+  margin: 0;
+  padding: 0;
+}
+:where(#mirador, .tr-dialog, .tr-full) svg {
+  display: block;
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+:where(#mirador, .tr-dialog, .tr-full) button:focus-visible,
+:where(#mirador, .tr-dialog, .tr-full) summary:focus-visible,
+:where(#mirador, .tr-dialog, .tr-full) a:focus-visible,
+:where(#mirador, .tr-dialog, .tr-full) input:focus-visible,
+#tr-scene:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 2px;
+}
+:where(#mirador, .tr-dialog, .tr-full) button:active {
+  filter: brightness(0.88);
+}
+:where(#mirador, .tr-dialog, .tr-full) button:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+:where(#mirador, .tr-dialog, .tr-full) .cab,
+:where(#mirador, .tr-dialog, .tr-full) .fila,
+:where(#mirador, .tr-dialog, .tr-full) .infoBar,
+:where(#mirador, .tr-dialog, .tr-full) .detail,
+:where(#mirador, .tr-dialog, .tr-full) .layout,
+:where(#mirador, .tr-dialog, .tr-full) .settings {
+  display: flex;
+  align-items: center;
+}
+:where(#mirador, .tr-dialog, .tr-full) .cab {
+  margin: 0 3px 10px;
+  gap: 9px;
+}
+:where(#mirador, .tr-dialog, .tr-full) h2,
+:where(#mirador, .tr-dialog, .tr-full) h3,
+:where(#mirador, .tr-dialog, .tr-full) p {
+  margin: 0;
+}
+:where(#mirador, .tr-dialog, .tr-full) .cab h2 {
+  color: #f8fafc;
+  font-size: clamp(23px, 5.3vw, 30px);
+  font-weight: 750;
+  letter-spacing: -0.7px;
+  line-height: 1.15;
+  flex: 1;
+}
+:where(#mirador, .tr-dialog, .tr-full) .cab h2 b,
+:where(#mirador, .tr-dialog, .tr-full) .symbol {
+  color: var(--lime);
+}
+:where(#mirador, .tr-dialog, .tr-full) .symbol {
+  width: 35px;
+  height: 32px;
+  stroke-width: 1.65;
+}
+:where(#mirador, .tr-dialog, .tr-full) .monte-sol,
+:where(#mirador, .tr-dialog, .tr-full) .monte-ahora {
+  display: block;
+  font: 500 12px/1.4 var(--mono);
+  letter-spacing: -0.2px;
+  margin: 2px 0 0;
+}
+:where(#mirador, .tr-dialog, .tr-full) .monte-sol {
+  color: var(--gold);
+}
+:where(#mirador, .tr-dialog, .tr-full) .monte-ahora {
+  color: #c8d6e5;
+}
+:where(#mirador, .tr-dialog, .tr-full) .monte-cabecera {
+  padding: 10px 12px 12px;
+}
+:where(#mirador, .tr-dialog, .tr-full) .monte-cabecera .cab {
+  margin: 0 0 4px;
+}
+:where(#mirador, .tr-dialog, .tr-full) .monte-cielo {
+  background: linear-gradient(#2165ad, #b8d7e9 55%);
+}
+:where(#mirador, .tr-dialog, .tr-full) .monte-cielo[data-fase='ocaso'] {
+  background: linear-gradient(#3c4272, #ecaa72 55%);
+}
+:where(#mirador, .tr-dialog, .tr-full) .monte-cielo[data-fase='noche'] {
+  background: linear-gradient(#08152b, #283d63 55%);
+}
+:where(#mirador, .tr-dialog, .tr-full) .cielo-fondo,
+:where(#mirador, .tr-dialog, .tr-full) .cielo-frente {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+:where(#mirador, .tr-dialog, .tr-full) .cielo-frente {
+  z-index: 1;
+}
+:where(#mirador, .tr-dialog, .tr-full) .monte-cielo[data-fijo] .cielo-frente {
+  display: none;
+}
+:where(#mirador, .tr-dialog, .tr-full) .shading,
+#tr-tape,
+#tr-tags {
+  z-index: 2;
+}
+:where(#mirador, .tr-dialog, .tr-full) .peek,
+#tr-zoomToast {
+  z-index: 3;
+}
+#tr-settings[aria-busy='true'] {
+  color: var(--gold);
+}
+#tr-zoomToast {
+  white-space: nowrap;
+  top: calc(100% - 82px);
+}
+:where(#mirador, .tr-dialog, .tr-full) .round {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #1b2b40;
+  border: 1px solid #ffffff29;
+}
+#tr-info {
+  background: none;
+  border: 0;
+  color: #a6b8cf;
+  width: 38px;
+}
+#tr-info svg {
+  width: 24px;
+  height: 24px;
+}
+#tr-panel {
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--panel);
+  box-shadow:
+    0 10px 32px #0002,
+    inset 0 0 0 1px #abbfee12;
+}
+#tr-scene {
+  position: relative;
+  height: 236px;
+  overflow: hidden;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  cursor: grab;
+}
+#tr-scene:active {
+  cursor: grabbing;
+}
+#tr-view,
+#tr-tape,
+#tr-tags,
+:where(#mirador, .tr-dialog, .tr-full) .shading {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+:where(#mirador, .tr-dialog, .tr-full) .shading {
+  background: linear-gradient(
+    to bottom,
+    #0413249e 0,
+    #09152650 31px,
+    transparent 58px,
+    transparent calc(100% - 85px),
+    #0410202a calc(100% - 64px),
+    #041020aa 100%
+  );
+}
+:where(#mirador, .tr-dialog, .tr-full) .peak {
+  pointer-events: auto;
+  position: absolute;
+  display: block;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  line-height: 1;
+  padding: 6px 9px;
+  border-radius: 20px;
+  font-size: 12px;
+  background: #0b1c2eea;
+  box-shadow: 0 1px 5px #06192f30;
+  color: white;
+  font-weight: 700;
+}
+:where(#mirador, .tr-dialog, .tr-full) .peak:after {
+  content: '';
+  position: absolute;
+  inset: -6px -2px -10px;
+}
+:where(#mirador, .tr-dialog, .tr-full) .peak.selected {
+  background: var(--lime);
+  color: #11270e;
+  font-weight: 800;
+  z-index: 2;
+}
+:where(#mirador, .tr-dialog, .tr-full) .peak.sea:not(.selected) {
+  background: #185475;
+}
+:where(#mirador, .tr-dialog, .tr-full) .stem {
+  position: absolute;
+  left: var(--off);
+  width: 1.4px;
+  top: 100%;
+  transform: translateX(-50%);
+  background: #fff;
+  box-shadow: 0 0 2px #0e233897;
+  pointer-events: none;
+}
+:where(#mirador, .tr-dialog, .tr-full) .stem:after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translate(-50%, 50%);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 0 0 1.3px #0b2134a3;
+}
+:where(#mirador, .tr-dialog, .tr-full) .selected .stem,
+:where(#mirador, .tr-dialog, .tr-full) .selected .stem:after {
+  background: var(--lime);
+}
+:where(#mirador, .tr-dialog, .tr-full) .selected .stem {
+  width: 2px;
+}
+:where(#mirador, .tr-dialog, .tr-full) .selected .stem:after {
+  width: 8px;
+  height: 8px;
+  box-shadow:
+    0 0 0 2px #0b1d30,
+    0 0 0 5px #c0fa7740;
+}
+:where(#mirador, .tr-dialog, .tr-full) .peek {
+  position: absolute;
+  inset: auto 10px 8px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  cursor: default;
+  pointer-events: none;
+}
+:where(#mirador, .tr-dialog, .tr-full) .peek button,
+:where(#mirador, .tr-dialog, .tr-full) .zoomers {
+  height: 39px;
+  background: #071727df;
+  border: 1px solid #ffffff50;
+  box-shadow: 0 2px 7px #020e211a;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  pointer-events: auto;
+}
+:where(#mirador, .tr-dialog, .tr-full) .peek .round {
+  width: 39px;
+}
+#tr-settings {
+  padding: 0 12px 0 11px;
+  border-radius: 22px;
+  font-size: 13px;
+  font-weight: 750;
+  gap: 7px;
+  margin-right: auto;
+}
+#tr-settings svg {
+  color: var(--lime);
+  width: 17px;
+}
+#tr-settings .down {
+  color: #fff;
+  width: 15px;
+  margin-left: -2px;
+}
+#tr-altitude {
+  padding-left: 8px;
+  border-left: 1px solid #ffffff42;
+  line-height: 1.25;
+  color: #eff4fa;
+}
+:where(#mirador, .tr-dialog, .tr-full) .zoomers {
+  border-radius: 24px;
+  align-items: center;
+  display: none;
+}
+:where(#mirador, .tr-dialog, .tr-full) .zoomers button {
+  height: 36px;
+  width: 38px;
+  box-shadow: none;
+  background: none;
+  border: none;
+  backdrop-filter: none;
+}
+:where(#mirador, .tr-dialog, .tr-full) .zoomers svg {
+  width: 16px;
+}
+#tr-reset {
+  font: 500 13px var(--mono);
+  width: 44px;
+}
+#tr-zoomToast {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font: 500 12px var(--mono);
+  background: #0b1c2edc;
+  border-radius: 10px;
+  padding: 4px 8px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+#tr-zoomToast.on {
+  opacity: 1;
+}
+:where(#mirador, .tr-dialog, .tr-full) .detail {
+  padding: 13px 15px 14px;
+  gap: 6px;
+  min-height: 84px;
+}
+#tr-pick {
+  flex: 1;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+:where(#mirador, .tr-dialog, .tr-full) .fila {
+  font-size: clamp(22px, 6.6vw, 27px);
+  line-height: 1.03;
+  font-weight: 750;
+  letter-spacing: -0.65px;
+  gap: 5px;
+}
+:where(#mirador, .tr-dialog, .tr-full) .fila svg {
+  width: 19px;
+  color: #b1c2d7;
+  stroke-width: 2.4;
+}
+#tr-facts {
+  font: 500 12px/1.4 var(--mono);
+  color: var(--gold);
+  letter-spacing: -0.32px;
+}
+#tr-occ {
+  font-size: 13px;
+  color: #e0e6f4;
+}
+#tr-routes {
+  margin: 0 15px;
+  border-top: 1px solid var(--line);
+}
+:where(#mirador, .tr-dialog, .tr-full) summary {
+  justify-content: flex-start;
+  gap: 9px;
+  min-height: 49px;
+  list-style: none;
+  font-weight: 650;
+  font-size: 15px;
+}
+:where(#mirador, .tr-dialog, .tr-full) summary::-webkit-details-marker {
+  display: none;
+}
+:where(#mirador, .tr-dialog, .tr-full) summary > svg:first-child {
+  color: var(--lime);
+  width: 19px;
+}
+:where(#mirador, .tr-dialog, .tr-full) summary > svg:last-child {
+  margin-left: auto;
+  color: var(--faint);
+  width: 18px;
+}
+:where(#mirador, .tr-dialog, .tr-full) details[open] summary > svg:last-child {
+  transform: rotate(180deg);
+}
+#tr-links {
+  padding-bottom: 7px;
+}
+:where(#mirador, .tr-dialog, .tr-full) .monte-rutas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+:where(#mirador, .tr-dialog, .tr-full) .monte-ruta {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 10px;
+  align-items: center;
+  padding: 10px 0 10px 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  color: #fff;
+  text-decoration: none;
+  border-left: 3px solid var(--violet);
+}
+:where(#mirador, .tr-dialog, .tr-full) .monte-ruta[data-act='bici'] {
+  border-left-color: var(--teal);
+}
+:where(#mirador, .tr-dialog, .tr-full) .monte-ruta-nombre {
+  font:
+    700 15px/1.25 'Karla',
+    sans-serif;
+}
+:where(#mirador, .tr-dialog, .tr-full) .monte-ruta-datos {
+  grid-column: 1;
+  font:
+    500 12px 'IBM Plex Mono',
+    monospace;
+  color: #94a3b8;
+}
+:where(#mirador, .tr-dialog, .tr-full) .monte-ruta .fila-esfuerzo {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  margin: 0;
+}
+:where(#mirador, .tr-dialog, .tr-full) .monte-ruta[data-difficulty='facil'] .fila-esfuerzo {
+  background: #a6ff4d;
+  color: #0b1a03;
+}
+:where(#mirador, .tr-dialog, .tr-full) .monte-ruta[data-difficulty='media'] .fila-esfuerzo {
+  background: #ffc94d;
+  color: #2a1c00;
+}
+:where(#mirador, .tr-dialog, .tr-full) .monte-ruta[data-difficulty='dificil'] .fila-esfuerzo {
+  background: #ff6b5b;
+  color: #2a0500;
+}
+:where(#mirador, .tr-dialog, .tr-full) .fila-esfuerzo {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font:
+    700 12px/1.4 Karla,
+    sans-serif;
+}
+#tr-results button {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  text-decoration: none;
+  justify-content: space-between;
+  color: inherit;
+  font-weight: 700;
+  gap: 10px;
+  padding: 11px 1px;
+  width: 100%;
+  border-top: 1px solid var(--line);
+}
+#tr-results span {
+  flex: 1;
+}
+#tr-results small {
+  display: block;
+  font: 500 12px/1.5 var(--mono);
+  color: var(--faint);
+  margin-top: 3px;
+}
+:where(#mirador, .tr-dialog, .tr-full) .infoBar {
+  padding: 14px 0 0;
+  color: #acbdd2;
+  justify-content: center;
+  gap: 7px;
+  font-size: 14px;
+}
+:where(#mirador, .tr-dialog, .tr-full) .infoBar svg {
+  width: 18px;
+}
+.tr-dialog {
+  background: var(--panel);
+  border: 1px solid #ffffff26;
+  border-radius: 23px;
+  width: min(420px, calc(100% - 16px));
+  max-height: calc(100% - 26px);
+  max-height: calc(100dvh - 26px);
+  color: #f8fafc;
+  padding: 16px;
+  box-shadow: 0 12px 65px #03081680;
+  overscroll-behavior: contain;
+}
+.tr-dialog::backdrop {
+  background: #010a1696;
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+.tr-dialog h2 {
+  flex: 1;
+  font-size: 21px;
+  letter-spacing: -0.4px;
+  font-weight: 750;
+}
+.tr-dialog .round {
+  height: 34px;
+  width: 34px;
+  background: #ffffff0b;
+}
+.tr-dialog .round svg {
+  width: 18px;
+}
+:where(#mirador, .tr-dialog, .tr-full) .layout {
+  margin: 0 0 14px;
+}
+:where(#mirador, .tr-dialog, .tr-full) h3 {
+  font-size: 15px;
+  color: #c1d0e1;
+  margin: 17px 0 9px;
+}
+:where(#mirador, .tr-dialog, .tr-full) .styles,
+:where(#mirador, .tr-dialog, .tr-full) .shortcuts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+:where(#mirador, .tr-dialog, .tr-full) .tile {
+  border-radius: 13px;
+  overflow: hidden;
+  flex-direction: column;
+  border: 1.5px solid #ffffff24;
+  background: #18293c;
+  font-size: 14px;
+  font-weight: 700;
+  padding-bottom: 7px;
+  gap: 7px;
+}
+:where(#mirador, .tr-dialog, .tr-full) .tile img {
+  width: 100%;
+  height: 62px;
+  object-fit: cover;
+}
+.tr-dialog [aria-pressed='true'] {
+  background: var(--lime);
+  border-color: var(--lime);
+  color: #10200c;
+}
+:where(#mirador, .tr-dialog, .tr-full) .settings {
+  gap: 7px;
+}
+:where(#mirador, .tr-dialog, .tr-full) .settings button {
+  flex: 1;
+  border: 1px solid #ffffff40;
+  border-radius: 12px;
+  height: 42px;
+  font-weight: 700;
+}
+#tr-method p {
+  font-size: 15px;
+  margin: 9px 0 13px;
+  color: #c5d2e2;
+}
+#tr-method a {
+  color: inherit;
+  text-underline-offset: 2px;
+}
+#tr-method strong {
+  color: white;
+}
+#tr-method .fuentes {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--faint);
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+#tr-chooser[open] {
+  display: flex;
+  flex-direction: column;
+  height: min(630px, 84dvh);
+  overflow: hidden;
+}
+#tr-chooser .shortcuts,
+#tr-chooser .layout,
+#tr-search {
+  flex: none;
+}
+#tr-chooser input {
+  margin: 14px 0 8px;
+  padding: 10px 13px;
+  border: 1px solid #ffffff38;
+  background: #071322;
+  border-radius: 10px;
+  font: inherit;
+  width: 100%;
+  color: white;
+}
+#tr-results {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-right: 3px;
+}
+#tr-results button {
+  padding: 10px 2px;
+  gap: 7px;
+}
+#tr-results button:first-child {
+  border: 0;
+}
+#tr-results button[aria-current='true'],
+#tr-results button[aria-current='true'] small {
+  color: var(--lime);
+}
+#tr-results svg {
+  width: 17px;
+  color: #becde0;
+}
+#tr-results p {
+  padding: 12px 0;
+}
+.tr-full #tr-routes {
+  display: none;
+}
+.tr-full #tr-scene {
+  touch-action: none;
+  height: auto;
+  flex: 1;
+}
+.tr-full .detail,
+.tr-full .peek {
+  padding-inline: max(13px, env(safe-area-inset-left)) max(13px, env(safe-area-inset-right));
+}
+.tr-full .peek {
+  inset: auto 0 13px;
+}
+.tr-full .zoomers {
+  display: flex;
+}
+.tr-full .peak {
+  font-size: 14px;
+  padding: 8px 11px;
+}
+@media (min-width: 660px) {
+  /* El enlace directo debe dejar el título debajo de las dos barras fijas. */
+  #mirador {
+    scroll-margin-block: 144px 12px;
+  }
+  #tr-scene {
+    height: clamp(320px, 40vw, 425px);
+    height: clamp(285px, min(40vw, 100dvh - 424px), 425px);
+  }
+  :where(#mirador, .tr-dialog, .tr-full) .peak {
+    font-size: 14px;
+    padding: 7px 12px;
+  }
+  :where(#mirador, .tr-dialog, .tr-full) .zoomers {
+    display: flex;
+  }
+  :where(#mirador, .tr-dialog, .tr-full) .peek {
+    inset: auto 17px 15px;
+    gap: 10px;
+  }
+  #tr-settings {
+    font-size: 15px;
+    padding-inline: 14px;
+  }
+  :where(#mirador, .tr-dialog, .tr-full) .detail {
+    padding-inline: 22px;
+    gap: 10px;
+    min-height: 94px;
+  }
+  #tr-facts {
+    font-size: 14px;
+  }
+  #tr-routes {
+    margin-inline: 22px;
+  }
+  #tr-results button:hover,
+  :where(#mirador, .tr-dialog, .tr-full) summary:hover {
+    color: var(--lime);
+  }
+  :where(#mirador, .tr-dialog, .tr-full) .round:hover,
+  #tr-settings:hover {
+    border-color: var(--lime);
+  }
+}
+@media (max-width: 659px) {
+  .tr-dialog {
+    margin: auto auto max(9px, env(safe-area-inset-bottom));
+    padding: 15px;
+  }
+  #tr-method {
+    margin: auto;
+  }
+  .tr-full .zoomers {
+    position: absolute;
+    bottom: 54px;
+    right: max(13px, env(safe-area-inset-right));
+    height: auto;
+    flex-direction: column;
+    padding: 2px 0;
+  }
+  .tr-full #tr-reset {
+    width: 40px;
+    height: 28px;
+  }
+  .tr-full #tr-plus {
+    order: -2;
+  }
+  .tr-full #tr-reset {
+    order: -1;
+  }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .tr-full .detail {
+    min-height: 56px;
+    padding-block: 6px;
+  }
+  .tr-full .fila {
+    font-size: 20px;
+  }
+  .tr-full #tr-pick {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+  }
+  .tr-full .peek {
+    bottom: 7px;
+  }
+  .tr-full .peak {
+    font-size: 12px;
+    padding: 6px 9px;
+  }
+  #tr-chooser .shortcuts {
+    display: none;
+  }
+}
+@media (max-width: 359px) {
+  #tr-settings {
+    font-size: 12px;
+    padding-inline: 9px;
+    gap: 5px;
+  }
+  #tr-settings svg:first-child {
+    display: none;
+  }
+  :where(#mirador, .tr-dialog, .tr-full) .tile {
+    font-size: 12px;
+  }
+  :where(#mirador, .tr-dialog, .tr-full) .peak {
+    font-size: 11px;
+    padding-inline: 6px;
+  }
+  :where(#mirador, .tr-dialog, .tr-full) .detail {
+    padding-inline: 10px;
+  }
+  #tr-facts {
+    font-size: 11px;
+  }
+  :where(#mirador, .tr-dialog, .tr-full) .infoBar {
+    font-size: 12px;
+  }
+}
+@media (max-height: 500px) and (orientation: landscape) and (max-width: 659px) {
+  .tr-full .zoomers {
+    position: static;
+    flex-direction: row;
+    height: 39px;
+  }
+  .tr-full #tr-plus,
+  .tr-full #tr-reset {
+    order: initial;
+  }
+}
+@media (max-height: 500px) and (orientation: landscape) and (max-width: 475px) {
+  .tr-full .zoomers {
+    display: none;
+  }
+  .tr-full #tr-pick {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 2px;
+  }
+}
+@media (max-height: 590px) and (orientation: portrait) {
+  #tr-chooser .shortcuts {
+    display: none;
+  }
+}
+@media (max-width: 385px) {
+  :where(#mirador, .tr-dialog, .tr-full) .fila {
+    font-size: 21px;
+  }
+}
+@media (max-width: 335px) {
+  :where(#mirador, .tr-dialog, .tr-full) .fila {
+    font-size: 19px;
+  }
+}
+
+#mirador .infoBar {
+  font-size: clamp(11px, 3.55vw, 14px);
+  padding-top: 10px;
+  color: var(--ink-dim);
+}
+.tr-dialog input::placeholder {
+  color: #acbcd1;
+}
+@media (max-width: 375px) {
+  #tr-settings {
+    font-size: 12px;
+    padding-inline: 9px;
+    gap: 5px;
+  }
+  #tr-settings svg:first-child {
+    display: none;
+  }
+}
+@media (max-width: 335px) {
+  #tr-settings {
+    font-size: 11px;
+    padding-inline: 7px;
+  }
+  #tr-facts {
+    font-size: 10px;
+  }
+}
