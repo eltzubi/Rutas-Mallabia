@@ -428,6 +428,7 @@ body{
   background:var(--ground-raised); color:var(--ink);
   font:600 13px 'IBM Plex Mono',monospace; text-decoration:none; cursor:pointer;
 }
+.mio-accion[hidden]{ display:none; }   /* sin favoritas se seguia viendo, y al tocarlo no hacia nada */
 .mio-accion:hover{ border-color:var(--teal); color:var(--teal); }
 .mio-accion[disabled]{ opacity:.55; cursor:default; }
 .mio-nota{ margin:6px 0 0; font:400 12px/1.4 'Karla',sans-serif; color:var(--ink-dim); }

@@ -137,9 +137,12 @@ def add_navigation_link(page_html, page, lang):
         f'onclick="{html.escape(open_app, quote=True)}" '
         'style="display:inline-flex;align-items:center;gap:8px;'
         'border:1px solid #64dcf4;border-radius:999px;'
-        'padding:11px 17px;background:#102d3b;color:#d7fbff;'
+        'padding:11px var(--gps-lado,17px);background:#102d3b;color:#d7fbff;'
         'font:600 13px system-ui,sans-serif;text-decoration:none">'
-        f'&#10148; {label}</a></div>'
+        f'&#10148; {label}</a>'
+        # Lo pone a la vista app.js, y solo si el navegador puede guardar.
+        f'<button type="button" class="monte-ficha" id="monteFicha" hidden>'
+        f'{"Guardar para el monte" if lang == "es" else "Gorde mendirako"}</button></div>'
     )
     return page_html.replace("<main>", "<main>" + link, 1)
 

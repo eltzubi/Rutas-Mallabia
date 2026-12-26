@@ -595,8 +595,10 @@
   var eu = document.documentElement.lang === 'eu';
   var T = eu
     ? { guardando:'Gordetzen…', hecho:'Mendirako prest', fallo:'Ezin izan dira denak gorde',
+        una:'Mendirako prest', falloUna:'Ezin izan da gorde',
         confirma:'Ziur?' }
     : { guardando:'Guardando…', hecho:'Listas para el monte', fallo:'No se pudieron guardar todas',
+        una:'Lista para el monte', falloUna:'No se pudo guardar',
         confirma:'\u00bfSeguro?' };
 
   function lee(clave){
@@ -742,15 +744,34 @@
       });
     });
   }
-  function guardaRuta(slug){
-    return guardaUno(PAGINAS, rutas[slug].h).then(function(html){
-      var doc = new DOMParser().parseFromString(html, 'text/html');
-      var mapa = doc.querySelector('[data-map-src]');
-      var gpx = doc.querySelector('a[download][href$=".gpx"]');
-      if (!mapa || !gpx) throw new Error(slug + ': sin mapa o sin GPX');
-      return Promise.all([guardaUno(DATOS, mapa.getAttribute('data-map-src')),
-                          guardaUno(DATOS, gpx.getAttribute('href'))]);
+  // Lo que una ficha necesita ademas de su HTML: el recorrido y el GPX.
+  function datosDe(doc){
+    var mapa = doc.querySelector('[data-map-src]');
+    var gpx = doc.querySelector('a[download][href$=".gpx"]');
+    return mapa && gpx ? [mapa.getAttribute('data-map-src'), gpx.getAttribute('href')] : null;
+  }
+  function guardaRuta(ficha){
+    return guardaUno(PAGINAS, ficha).then(function(html){
+      var datos = datosDe(new DOMParser().parseFromString(html, 'text/html'));
+      if (!datos) throw new Error(ficha + ': sin mapa o sin GPX');
+      return Promise.all(datos.map(function(u){ return guardaUno(DATOS, u); }));
     });
+  }
+  // Devuelve cuantas cosas han fallado. Sin service worker en marcha nadie
+  // serviria lo guardado. Y la portada y la lista de rutas, para poder llegar
+  // a las fichas sin red.
+  function guardaFichas(fichas){
+    var fallos = 0;
+    var listo = 'caches' in window && 'serviceWorker' in navigator
+      ? conPlazo(navigator.serviceWorker.ready, 15000) : Promise.reject(new Error('sin service worker'));
+    return listo.then(function(){
+      return Promise.all([
+        guardaUno(PAGINAS, eu ? 'index.eu.html' : './'),
+        guardaUno(DATOS, 'data/rutas.json')
+      ].concat(fichas.map(guardaRuta)).map(function(p){
+        return conPlazo(p, 30000).catch(function(){ fallos++; });
+      }));
+    }).catch(function(){ fallos++; }).then(function(){ return fallos; });
   }
 
   if (guardar) guardar.addEventListener('click', function(){
@@ -758,23 +779,33 @@
     if (!favs.length) return;
     guardar.disabled = true;
     if (nota) { nota.hidden = false; nota.textContent = T.guardando; }
-    // Sin service worker en marcha nadie serviria lo guardado. Y la portada y
-    // la lista de rutas, para poder llegar a las fichas desde este panel.
-    var fallos = 0;
-    var listo = 'caches' in window && 'serviceWorker' in navigator
-      ? conPlazo(navigator.serviceWorker.ready, 15000) : Promise.reject(new Error('sin service worker'));
-    listo.then(function(){
-      return Promise.all([
-        guardaUno(PAGINAS, eu ? 'index.eu.html' : './'),
-        guardaUno(DATOS, 'data/rutas.json')
-      ].concat(favs.map(guardaRuta)).map(function(p){
-        return conPlazo(p, 30000).catch(function(){ fallos++; });
-      }));
-    }).catch(function(){ fallos++; }).then(function(){
+    guardaFichas(favs.map(function(s){ return rutas[s].h; })).then(function(fallos){
       guardar.disabled = false;
       if (nota) nota.textContent = fallos ? T.fallo : T.hecho;
     });
   });
+
+  /* El mismo, en la ficha y solo para ella. Al abrirla mira si ya esta todo
+     guardado, para no decir «guardar» de algo que se tiene. Tocarlo otra vez
+     la vuelve a bajar. */
+  var enFicha = document.getElementById('monteFicha');
+  if (enFicha && 'caches' in window && 'serviceWorker' in navigator && datosDe(document)) {
+    var ficha = location.pathname.split('/').pop();
+    enFicha.setAttribute('aria-live', 'polite');
+    enFicha.hidden = false;
+    var pon = function(texto, esta){ enFicha.textContent = (esta ? '\u2713 ' : '') + texto; enFicha.classList.toggle('esta', !!esta); };
+    Promise.all([ficha].concat(datosDe(document)).map(function(u, i){
+      return caches.open(i ? DATOS : PAGINAS).then(function(c){ return c.match(u); });
+    })).then(function(hay){ if (hay.every(Boolean) && !enFicha.disabled) pon(T.una, true); }).catch(function(){});
+    enFicha.addEventListener('click', function(){
+      enFicha.disabled = true;
+      pon(T.guardando);
+      guardaFichas([ficha]).then(function(fallos){
+        enFicha.disabled = false;
+        pon(fallos ? T.falloUna : T.una, !fallos);
+      });
+    });
+  }
 })();
 
 /* El GPX, tambien sin cobertura. Un enlace con «download» no pasa por el
@@ -964,10 +995,11 @@
   // Con la barra a la vista, «Navegar con la app» de arriba sobra: hace lo
   // mismo que «Navegar» (lo pidio el autor el 20 dic 2026). Solo en la app;
   // en pantalla ancha, sin barra, vuelve a salir.
-  var arriba = enlace && enlace.closest('.gps-nav-entry');
+  // Se quita el enlace y no la fila entera: en ella va «Guardar para el monte».
+  var arriba = enlace;
   function avisa(){
     var conBarra = getComputedStyle(barra).display !== 'none';
-    if (arriba) arriba.hidden = conBarra;
+    if (arriba) arriba.style.display = conBarra ? 'none' : 'inline-flex';
     if (typeof puente.barraPropia !== 'function') return;
     try { puente.barraPropia(conBarra); } catch (e) {}
   }

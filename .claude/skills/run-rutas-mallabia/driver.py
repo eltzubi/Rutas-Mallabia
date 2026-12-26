@@ -741,6 +741,26 @@ def cmd_monte(a):
                                      " && k.filter(n => n.startsWith('concha-')).length === 1; }",
                                      timeout=20000)
                 sin_red(pg, "arteta" + fin, f"[{idioma}] tras publicar")
+                # El boton de la ficha, y el de «Lo mio» sin ninguna favorita.
+                una = "Lista para el monte" if idioma == "es" else "Mendirako prest"
+                pg.evaluate("localStorage.removeItem('trabakutik_favs')")
+                pg.goto(f"{base}/maguna{fin}", wait_until="load")
+                pg.click("#mioAbrir")
+                pg.wait_for_timeout(700)
+                mira(not pg.is_visible("#mioGuardar"), f"[{idioma}] sin favoritas, el de «Lo mio» no se ve")
+                pg.click("#mioCerrar")
+
+                def toca():
+                    pg.click("#monteFicha")
+                    pg.wait_for_function("() => !document.getElementById('monteFicha').disabled", timeout=40000)
+                    return pg.text_content("#monteFicha")
+                estado["corta"] = True
+                mira(una not in toca(), f"[{idioma}] la ficha, sin red, no dice que este lista")
+                estado["corta"] = False
+                mira(una in toca(), f"[{idioma}] la ficha, con red, lista")
+                sin_red(pg, "maguna" + fin, f"[{idioma}] desde la ficha")
+                pg.wait_for_timeout(600)
+                mira(una in pg.text_content("#monteFicha"), f"[{idioma}] y al volver a abrirla lo sigue diciendo")
                 ctx.close()
             nav.close()
     finally:
