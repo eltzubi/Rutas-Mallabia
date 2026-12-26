@@ -9417,9 +9417,9 @@ PAGE_STRINGS['arantzazuaizkorri'].update({
 
 # Trabakua – Mendibil, bajada por su cara noroeste (24 dic 2026). Los dos textos son del autor.
 PAGE_STRINGS['mendibilatzetik'] = {
+    '<h1>Trabakua – Mendibil,<br><em>bajada por su cara noroeste</em></h1>': '<h1>Trabakua – Mendibil,<br><em>jaitsiera ipar-mendebaldeko aurpegitik</em></h1>',
     'alt="Foto ampliada del recorrido de Trabakua Mendibil"': 'alt="Trabakua Mendibilgo ibilbidearen argazki handitua"',
     '<span>Circuito</span></p>': '<span>Zirkuitua</span></p>',
-    '<h1>Trabakua<br><em>Mendibil</em></h1>': '<h1>Trabakua<br><em>Mendibil</em></h1>',
     '<h2>Senderismo</h2>': '<h2>Oinez</h2>',
     'download="Trabakua Mendibil noroeste.gpx"': 'download="Trabakua Mendibil ipar-mendebaldetik.gpx"',
     'download="Trabakua Mendibil noroeste.kml"': 'download="Trabakua Mendibil ipar-mendebaldetik.kml"',
