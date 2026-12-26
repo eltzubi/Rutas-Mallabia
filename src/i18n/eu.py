@@ -9417,6 +9417,7 @@ PAGE_STRINGS['arantzazuaizkorri'].update({
 
 # Trabakua – DH Bide – Ermua – Lixibaeta – Arandomendi – Asuntza (26 dic 2026). Los dos textos son del autor.
 PAGE_STRINGS['dhbide'] = {
+    '<p>Vuelta en e-bike de algo menos de 20 kilómetros, con un descenso técnico que ofrece alternativas para distintos niveles y una larga subida desde Ermua. Quien no quiera hacer el DH Bide puede seguir por la pista hasta la zona de los chalés y bajar desde allí a Ermua.</p>': '<p>Bizikleta elektrikoan egiteko itzulia, 20 kilometro baino gutxiagokoa, maila bakoitzerako aukerak eskaintzen dituen jaitsiera teknikoarekin eta Ermuatik gorako igoera luzearekin. DH Bide jaitsiera egin nahi ez duenak pista beretik jarrai dezake txaleten ingurura iritsi arte, eta handik Ermuarantz jaitsi.</p>',
     '<h1>Trabakua – DH&nbsp;Bide – Ermua –<br><em style="hyphens:manual">Lixibaeta – Arandomendi – Asuntza</em></h1>': '<h1>Trabakua – DH&nbsp;Bide – Ermua –<br><em style="hyphens:manual">Lixibaeta – Arandomendi – Asuntza</em></h1>',
     '<span>Ermua y Urko</span>': '<span>Ermua eta Urko</span>',
     '<p class="full-name">Nueva vuelta en e-bike en la que combinamos caminos que ya conocemos con el descenso del DH Bide y la subida desde Ermua hacia las faldas de Urko.</p>': '<p class="full-name">Beste itzuli bat bizikleta elektrikoan, lehendik ezagutzen ditugun bideak DH Bide jaitsierarekin eta Ermuatik Urkoko magaletara doan igoerarekin uztartuz.</p>',
