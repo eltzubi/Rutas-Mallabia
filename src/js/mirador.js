@@ -80,7 +80,7 @@
           ])
         );
         const peaks = datos.c
-          .filter((c) => c.v && modelo.cimas[c.n])
+          .filter((c) => modelo.cimas[c.n])
           .map((c) => ({
             ...c,
             ...modelo.cimas[c.n],
@@ -1023,6 +1023,17 @@
           tags.append(tag);
           p.line = line;
           p.tag = tag;
+          // Punto para las cimas sin nombre puesto; hueco si no se ve.
+          if (!p.sea) {
+            p.dot = document.createElement('button');
+            p.dot.className = 'peak-dot';
+            p.dot.hidden = true;
+            p.dot.setAttribute('aria-label', p.n + ', ' + distance(p));
+            p.dot.onclick = (e) => {
+              if (!e.detail || !dragged || performance.now() - ended > 350) focusPeak(p);
+            };
+            tags.append(p.dot);
+          }
           p.score = preferred.includes(p.n) ? 100 - preferred.indexOf(p.n) : p.e / 1000;
           tag.onclick = (e) => {
             if (!e.detail || !dragged || performance.now() - ended > 350) focusPeak(p);
@@ -1110,7 +1121,7 @@
             boxes = [],
             max = w < 490 ? 3 : w < 820 ? 4 : 6;
           const sorted = peaks
-            .filter((p) => !hidden(p) && !p.off)
+            .filter((p) => (!hidden(p) || p === selected) && !p.off)
             .sort((a, b) => (b === selected ? 1000 : b.score) - (a === selected ? 1000 : a.score));
           for (const p of sorted) {
             if (chosen.size === max) break;
@@ -1153,6 +1164,16 @@
             chosen.add(p);
           }
           for (const p of peaks) if (!chosen.has(p)) p.tag.hidden = true;
+          for (const p of peaks) {
+            if (!p.dot) continue;
+            const x = w / 2 + delta(p.b, center) * px,
+              y = (top - p[height][0]) * px;
+            p.dot.hidden = chosen.has(p) || p.off || x < 8 || x > w - 8 || y < 54 || y > h - 53;
+            if (p.dot.hidden) continue;
+            p.dot.classList.toggle('occluded', hidden(p));
+            p.dot.style.left = x + 'px';
+            p.dot.style.top = y + 'px';
+          }
         }
         function draw() {
           frame = 0;

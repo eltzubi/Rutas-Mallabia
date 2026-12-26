@@ -912,3 +912,31 @@ body:has(.tr-full[open], .tr-dialog[open]) {
     font-size: 10px;
   }
 }
+
+/* Cimas sin nombre puesto: punto lleno si se ve, hueco si la tapa el relieve. */
+#tr-tags .peak-dot {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  margin: -13px 0 0 -13px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+}
+#tr-tags .peak-dot:after {
+  content: '';
+  position: absolute;
+  left: 9px;
+  top: 9px;
+  width: 5px;
+  height: 5px;
+  border: 1.5px solid #fff;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 3px #000c;
+}
+#tr-tags .peak-dot.occluded:after {
+  background: transparent;
+}
