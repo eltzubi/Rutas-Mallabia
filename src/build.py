@@ -2154,8 +2154,11 @@ def mapa_de_la_tarjeta(href):
         with open(os.path.join(ROOT, rel), "rb") as f:
             _data_versions[rel] = hashlib.sha256(f.read()).hexdigest()[:8]
     rel = f"{rel}?v={_data_versions[rel]}"
-    return (f'<img class="route-card-shape" src="{rel}" alt="" aria-hidden="true" '
-            f'width="320" height="200" loading="lazy" decoding="async">')
+    # loading va ANTES que src a proposito: filters.js clona las tarjetas para
+    # las filas del movil y, al clonar, el navegador lee los atributos en
+    # orden; con src delante se bajaba los 84 mapas (3,3 MB) sin enseñarlos.
+    return (f'<img class="route-card-shape" loading="lazy" src="{rel}" alt="" aria-hidden="true" '
+            f'width="320" height="200" decoding="async">')
 
 
 def _nombre_y_desc(src_suffix):
