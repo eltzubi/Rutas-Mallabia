@@ -51,15 +51,15 @@
     indice = (i + fotos.length) % fotos.length;
     var el = fotos[indice], src = fuente(el);
     // data-lightbox-src es el .webp de tamano completo, que es lo que ve
-    // casi todo el mundo. El respaldo es el -800.jpg, lo unico que puede
-    // abrir un navegador sin WebP: el original de 1600 ya no se publica
-    // (vive en img/orig/, ver _config.yml).
+    // casi todo el mundo. El respaldo es el -800.jpg de la miniatura: lo unico
+    // que puede abrir un navegador sin WebP, y sigue en este sitio aunque la
+    // grande viva en trabakutik-fotos (ver scripts/saca_fotos.py).
+    var triggerImg = el.querySelector('img');
     boxImg.onerror = function(){
       boxImg.onerror = null;
-      boxImg.src = src.replace(/\.webp$/i, '-800.jpg');
+      if (triggerImg) boxImg.src = triggerImg.src;
     };
     boxImg.src = src;
-    var triggerImg = el.querySelector('img');
     boxImg.alt = (triggerImg && triggerImg.alt) || '';
     lastTrigger = el;
     if (cuenta) cuenta.textContent = (indice + 1) + ' ' + T.de + ' ' + fotos.length;

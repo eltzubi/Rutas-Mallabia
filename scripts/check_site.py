@@ -103,8 +103,8 @@ def text(node):
 NO_RUTA = ('mallabia', 'preguntas', 'agua', 'aviso-legal')
 
 # GitHub Pages no publica un sitio de mas de 1 GB. Con 900 MB avisa con tiempo
-# (19 dic 2026: unos 0,7 GB, casi todo fotos). Lo primero que se puede quitar
-# son las copias -800.jpg, el respaldo para navegadores sin WebP.
+# (27 dic 2026: 0,43 GB, con las fotos grandes ya en trabakutik-fotos). Las copias
+# -800.jpg se quedan: lo decidio el autor ese dia (las usa ademas Google Imagenes).
 LIMITE_PAGES_MB = 1024
 ALARMA_PAGES_MB = 900
 
@@ -375,15 +375,36 @@ def main():
     for lang in build.LANGS:
         for page in build.PAGES:
             html = (ROOT / build.out_name(page, lang)).read_text()
-            fotos = set(re.findall(r'(?:src|data-lightbox-src)="(img/[^"]+)"', html))
+            fotos = set(re.findall(r'(?:src|data-lightbox-src)="((?:' + re.escape(build.FOTOS_URL)
+                                   + r')?img/[^"]+)"', html))
             for trozo in re.findall(r'srcset="([^"]+)"', html):
                 fotos.update(t.strip().split()[0] for t in trozo.split(',') if t.strip())
             fotos = {f.split('?')[0] for f in fotos}   # algunas llevan ?v=
             for foto in sorted(fotos):
+                if foto.startswith(build.FOTOS_URL):
+                    require(foto[len(build.FOTOS_URL + 'img/'):] in build.FOTOS_FUERA,
+                            f'{build.out_name(page, lang)}: {foto} no esta en scripts/fotos-fuera.json')
+                    continue
                 require((ROOT / foto).exists(),
                         f'{build.out_name(page, lang)}: falta {foto}')
                 require(not any(foto.startswith(x + '/') for x in sin_publicar),
                         f'{build.out_name(page, lang)}: {foto} no se publica')
+
+    # Las grandes viven en trabakutik-fotos: que esten alli, y que sean las mismas.
+    apuntadas = json.loads((ROOT / 'scripts/fotos-fuera.json').read_text())
+    dobles = [n for n in apuntadas if (ROOT / 'img' / n).exists()]
+    if dobles:
+        avisos.append(f'{len(dobles)} fotos estan en img/ y en trabakutik-fotos '
+                      f'({dobles[0]}...): scripts/saca_fotos.py --quita')
+    otro = Path(os.environ.get('TRABAKUTIK_FOTOS') or ROOT.parent / 'trabakutik-fotos')
+    if (otro / 'img').is_dir():
+        for nombre, huella in apuntadas.items():
+            foto = otro / 'img' / nombre
+            require(foto.is_file() and hashlib.sha256(foto.read_bytes()).hexdigest() == huella,
+                    f'trabakutik-fotos: {nombre} falta o no es la apuntada (scripts/saca_fotos.py)')
+    else:
+        avisos.append('NO se han comprobado las fotos grandes: no encuentro el repositorio '
+                      'trabakutik-fotos al lado de este (o TRABAKUTIK_FOTOS=<ruta>).')
 
     # --- agua.html: la lista contra sus datos -----------------------------
     # La lista la escribe el build desde data/fuentes.json, y el mapa la lee de
@@ -691,7 +712,7 @@ def main():
             avisos.append(
                 f'La web publicada ocupa {mb:.0f} MB y GitHub Pages no pasa de '
                 f'{LIMITE_PAGES_MB}. Antes de subir mas fotos, hay que hacer sitio: '
-                'lo primero, las copias -800.jpg (respaldo sin WebP).')
+                'scripts/saca_fotos.py lleva las grandes a trabakutik-fotos.')
 
     for aviso in avisos:
         print(f'AVISO: {aviso}')

@@ -112,6 +112,8 @@ def process(path, webp_path):
 def main():
     forzar = "--force" in sys.argv
     registro = {} if forzar else lee_registro()
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fotos-fuera.json"), encoding="utf-8") as f:
+        fuera = json.load(f)
     total_before = total_after = total_webp = 0
     hechas = saltadas = 0
     originales = []
@@ -135,6 +137,17 @@ def main():
         webp_path = os.path.join(IMG_DIR, os.path.splitext(name)[0] + ".webp")
         apunte = registro.get(name)
         if not forzar:
+            # La .webp ya esta en trabakutik-fotos (ver saca_fotos.py): si el
+            # original no ha cambiado, no hay que rehacerla aqui.
+            grande = os.path.basename(webp_path)
+            if grande in fuera and not os.path.exists(webp_path):
+                if apunte is None:
+                    with Image.open(path) as im:
+                        if max(im.size) <= MAX_SIDE:
+                            apunte = registro[name] = {"jpg": sha(path), "webp": fuera[grande]}
+                if apunte and apunte.get("jpg") == sha(path):
+                    saltadas += 1
+                    continue
             if apunte and os.path.exists(webp_path) \
                     and apunte.get("jpg") == sha(path) \
                     and apunte.get("webp") == sha(webp_path):

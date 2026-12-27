@@ -28,6 +28,8 @@ const CACHE_DATOS = 'datos-v1';
 const DATO = /^\/(data\/.*\.json|src\/.*\.(gpx|kml|zip))$/;
 const MAX_MEDIOS = 150;          // ~150 imagenes cacheadas; las mas viejas se van
 const FUERA = 'offline.html';
+// Las fotos grandes de las fichas: son nuestras, pero en otro repositorio.
+const FOTOS = 'https://eltzubi.github.io/trabakutik-fotos/img/';
 
 const MEDIO = /\.(webp|jpg|jpeg|png|svg|woff2)$/i;
 // Solo las FOTOS se vuelven a pedir por detras. Las .woff2 entran en MEDIO
@@ -109,15 +111,34 @@ function guardar(nombreCache, peticion, respuesta, maximo) {
   return respuesta;
 }
 
-function refresca(peticion) {
+function refresca(peticion, comoPedirla) {
   // Vuelve a pedir una foto por detras y deja la copia al dia si ha cambiado.
   // Va con el fetch normal, no con aLaRed(): asi la peticion pasa por la cache
   // del propio navegador, que con el max-age=600 de GitHub Pages hace que lo
   // normal sea no tocar la red siquiera, y cuando la toca sea un 304 de nada.
   // Si no hay cobertura falla en silencio: la copia guardada ya se ha servido.
-  return fetch(peticion)
+  return fetch(comoPedirla || peticion)
     .then(function (r) { return guardar(CACHE_MEDIOS, peticion, r, MAX_MEDIOS); })
     .catch(function () { return null; });
+}
+
+function fotoGrande(evento) {
+  // Como las demas fotos: la guardada al instante y otra vez por detras. Se
+  // piden con cors para poder guardarlas (una opaca no se guarda). Si no hay
+  // copia ni red, la de 800 px de este sitio antes que un hueco.
+  const peticion = evento.request;
+  const red = refresca(peticion, new Request(peticion.url, { mode: 'cors', credentials: 'omit' }));
+  evento.waitUntil(red);
+  evento.respondWith(
+    caches.match(peticion).then(function (guardado) {
+      return guardado || red.then(function (r) {
+        if (r && r.ok) return r;
+        const chica = new URL('img/' + new URL(peticion.url).pathname.split('/').pop()
+          .replace(/\.webp$/i, '-800.webp'), self.registration.scope).href;
+        return caches.match(chica).then(function (c) { return c || fetch(chica); });
+      });
+    })
+  );
 }
 
 function aLaRed(peticion) {
@@ -140,6 +161,7 @@ self.addEventListener('fetch', function (evento) {
   if (peticion.method !== 'GET') return;
   const url = new URL(peticion.url);
   if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
+  if (peticion.url.indexOf(FOTOS) === 0) { fotoGrande(evento); return; }
   // Solo lo que sirve este mismo sitio. Lo unico de fuera son los tiles del
   // mapa, y esos van a la red sin pasar por aqui: son de OpenStreetMap,
   // CyclOSM y el IGN; los dos primeros, servidores de voluntarios cuya

@@ -46,6 +46,14 @@ one of two places and the scripts look in both (`optimize_images.py`, `make_wide
 **and is not inside an excluded path** — a reference to a master would work locally and 404 on the
 real site, which is exactly the mistake this guards against.
 
+**Las fotos grandes, en `trabakutik-fotos` (27 dic 2026).** La web iba por 761 MB de 1.024 y las `.webp` de
+1600 px eran 333. El autor creó `eltzubi/trabakutik-fotos`, con su propio GitHub Pages, y allí viven 1.048; la
+web se quedó en 428 MB. En `src/` no cambia nada: `build.py` (`pon_fotos_fuera`) pone la dirección de las
+apuntadas en `scripts/fotos-fuera.json`, solo en `data-lightbox-src` y `srcset`. Se quedan en `img/` las que no
+tienen `-800.webp` (las pide el navegador GPS) y las que salen en `og:image` o JSON-LD. `sw.js` las guarda igual
+que las demás y, si no hay copia ni red, enseña la de 800. **Las `-800.jpg` no se borran**: el autor lo
+descartó ese día, por lo poco que libera; las usan el `<img src>` y los navegadores sin WebP.
+
 `make_card_thumbs.py` is the one to re-run when a route joins the home page: the card `<picture>` points at
 `img/<name>-card.webp` (a 1100 px, 16:10 centre crop — the same crop `object-fit:cover` was doing in the
 browser), not at the full 1600 px photo. Without it the new card has no image. Everything below the first two

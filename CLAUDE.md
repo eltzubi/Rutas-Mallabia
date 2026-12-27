@@ -36,6 +36,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - `PAGES` en `src/build.py` y `ROUTE_PAGES`/`PAGES` en `src/i18n/make_eu.py`.
 - `scripts/make_map_data.py` → luego `scripts/make_alturas.py`.
 - `scripts/make_card_thumbs.py`, `scripts/make_card_maps.py`, `scripts/make_places.py`.
+- Fotos: `optimize_images.py` y `make_wide_variants.py`, luego `scripts/saca_fotos.py` (lleva las grandes al repositorio **trabakutik-fotos**, al lado de este), push allí **antes** que aquí, y `saca_fotos.py --quita`. En `src/` se sigue escribiendo `img/<foto>.webp`.
 - Tarjeta arriba de la rejilla (las seis primeras alternan bici/a pie) y `ULTIMA_ENTRADA` en `build.py`.
 - Copiar `data/trailhead.json` y `data/rutas.json` al repositorio **trabakutik-gps-pruebas** y subirlos.
 - Si la ruta es una carrera, añadirla a la lista de carreras de `preguntas.html` (y su clave en `eu.py`).

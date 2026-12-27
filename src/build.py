@@ -1506,6 +1506,20 @@ def compact_route_header(page_html):
     return page_html.replace('<div class="hero-chart">', '<div class="hero-chart">\n' + label_html + '\n' + facts_html, 1)
 
 
+# Las fotos grandes de las fichas, en su propio repositorio (27 dic 2026): ver
+# scripts/saca_fotos.py. En src/ siguen escritas como img/<foto>.webp.
+FOTOS_URL = "https://eltzubi.github.io/trabakutik-fotos/"
+with open(os.path.join(ROOT, "scripts", "fotos-fuera.json"), encoding="utf-8") as _f:
+    FOTOS_FUERA = frozenset(json.load(_f))
+
+
+def pon_fotos_fuera(page_html):
+    def foto(m):
+        return FOTOS_URL + m.group(0) if m.group(1) in FOTOS_FUERA else m.group(0)
+    return re.sub(r'(?:data-lightbox-src|srcset)="[^"]*"',
+                  lambda a: re.sub(r'img/([\w-]+\.webp)', foto, a.group(0)), page_html)
+
+
 def write_alternative_home(page_html, lang):
     """Genera la prueba visual a partir de la portada ya construida.
 
@@ -1615,6 +1629,7 @@ def main():
             page_html = add_cache_busting(page_html, versions)
             page_html = add_data_cache_busting(page_html)
             page_html = pon_cuantas_rutas(page_html)
+            page_html = pon_fotos_fuera(page_html)
             if MARCA_RUTAS[:2] in page_html:
                 raise SystemExit(f"{name} [{lang}]: ha quedado una marca sin sustituir")
             out_path = os.path.join(ROOT, out_name(name, lang))
